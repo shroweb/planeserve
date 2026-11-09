@@ -83,6 +83,66 @@ export const BLOG_POSTS = [
     displayDate: "30 October 2026",
     icon: "scale",
   },
+  {
+    slug: "rotable-vs-expendable-aircraft-parts",
+    title: "Rotable vs Expendable Aircraft Parts: How Each Category Is Sourced",
+    cardTitle: "Rotable vs Expendable Aircraft Parts",
+    description:
+      "Rotable, repairable, expendable and consumable aircraft parts differ in price, lead time and paperwork. Learn how each category is sourced and why small items ground jets.",
+    published: "2026-11-09",
+    displayDate: "9 November 2026",
+    icon: "wrench",
+  },
+  {
+    slug: "aircraft-parts-traceability",
+    title: "Aircraft Parts Traceability: Why Back-to-Birth Trace and NIS Matter",
+    cardTitle: "Aircraft Parts Traceability",
+    description:
+      "What aircraft parts traceability means, how back-to-birth trace and non-incident statements work, and how to avoid suspected unapproved parts.",
+    published: "2026-11-09",
+    displayDate: "9 November 2026",
+    icon: "docs",
+  },
+  {
+    slug: "aircraft-parts-exchange-vs-purchase",
+    title: "Aircraft Parts Exchange vs Outright Purchase vs Loan: Choosing Under Pressure",
+    cardTitle: "Exchange vs Purchase vs Loan",
+    description:
+      "Compare aircraft parts exchange, outright purchase and loan structures, plus the core return terms that cause surprise invoices after an AOG.",
+    published: "2026-11-09",
+    displayDate: "9 November 2026",
+    icon: "scale",
+  },
+  {
+    slug: "pma-vs-oem-aircraft-parts",
+    title: "PMA vs OEM Aircraft Parts: What Operators Should Know",
+    cardTitle: "PMA vs OEM Aircraft Parts",
+    description:
+      "What an FAA PMA part is, why operators consider it, and what to check on registry, lease, warranty and resale before choosing PMA over OEM.",
+    published: "2026-11-09",
+    displayDate: "9 November 2026",
+    icon: "checklist",
+  },
+  {
+    slug: "private-jet-aog-prevention",
+    title: "Private Jet AOG Prevention: Fly-Away Kit and Route Planning",
+    cardTitle: "Private Jet AOG Prevention",
+    description:
+      "A practical checklist for reducing remote-airfield AOG risk: pre-trip review, route support, a sensible fly-away kit and a ready response plan.",
+    published: "2026-11-09",
+    displayDate: "9 November 2026",
+    icon: "truck",
+  },
+  {
+    slug: "aviation-speed-tape",
+    title: "Aviation Speed Tape: What It Is and When It Is Used",
+    cardTitle: "Aviation Speed Tape Explained",
+    description:
+      "What aviation speed tape is, when engineers use it as a temporary repair, why it is not duct tape, and why the right consumables matter for AOG.",
+    published: "2026-11-09",
+    displayDate: "9 November 2026",
+    icon: "cost",
+  },
 ] as const satisfies readonly BlogPost[];
 
 export function getPost(slug: string): BlogPost | undefined {
