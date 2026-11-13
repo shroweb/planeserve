@@ -55,14 +55,24 @@ import { Route as BlogRotableVsExpendableAircraftPartsRouteImport } from './rout
 import { Route as BlogRetainedAogProcurementRouteImport } from './routes/blog/retained-aog-procurement'
 import { Route as BlogPrivateJetAogPreventionRouteImport } from './routes/blog/private-jet-aog-prevention'
 import { Route as BlogPmaVsOemAircraftPartsRouteImport } from './routes/blog/pma-vs-oem-aircraft-parts'
+import { Route as BlogMelDeferralAndAogRouteImport } from './routes/blog/mel-deferral-and-aog'
+import { Route as BlogKingAirAogPartsGuideRouteImport } from './routes/blog/king-air-aog-parts-guide'
+import { Route as BlogHelicopterAogPartsSupportRouteImport } from './routes/blog/helicopter-aog-parts-support'
+import { Route as BlogFalconAogPartsGuideRouteImport } from './routes/blog/falcon-aog-parts-guide'
 import { Route as BlogEasaForm1VsFaa81303RouteImport } from './routes/blog/easa-form-1-vs-faa-8130-3'
+import { Route as BlogDigitalPartsPassportResaleValueRouteImport } from './routes/blog/digital-parts-passport-resale-value'
 import { Route as BlogCostOfAogRouteImport } from './routes/blog/cost-of-aog'
+import { Route as BlogCitationAogPartsGuideRouteImport } from './routes/blog/citation-aog-parts-guide'
+import { Route as BlogChallengerAogPartsGuideRouteImport } from './routes/blog/challenger-aog-parts-guide'
 import { Route as BlogAviationSpeedTapeRouteImport } from './routes/blog/aviation-speed-tape'
+import { Route as BlogAviationSealantsGuideRouteImport } from './routes/blog/aviation-sealants-guide'
 import { Route as BlogAogResponseChecklistRouteImport } from './routes/blog/aog-response-checklist'
 import { Route as BlogAogLogisticsRouteImport } from './routes/blog/aog-logistics'
 import { Route as BlogAogDeskVsPartsBrokerRouteImport } from './routes/blog/aog-desk-vs-parts-broker'
+import { Route as BlogAogCustomsClearanceForAircraftPartsRouteImport } from './routes/blog/aog-customs-clearance-for-aircraft-parts'
 import { Route as BlogAircraftPartsTraceabilityRouteImport } from './routes/blog/aircraft-parts-traceability'
 import { Route as BlogAircraftPartsExchangeVsPurchaseRouteImport } from './routes/blog/aircraft-parts-exchange-vs-purchase'
+import { Route as BlogAircraftBatteryAogSourcingRouteImport } from './routes/blog/aircraft-battery-aog-sourcing'
 import { Route as AogIdRouteImport } from './routes/aog.$id'
 import { Route as AdminSuppliersRouteImport } from './routes/admin/suppliers'
 import { Route as AdminRevenueRouteImport } from './routes/admin/revenue'
@@ -315,21 +325,67 @@ const BlogPmaVsOemAircraftPartsRoute =
     path: '/blog/pma-vs-oem-aircraft-parts',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogMelDeferralAndAogRoute = BlogMelDeferralAndAogRouteImport.update({
+  id: '/blog/mel-deferral-and-aog',
+  path: '/blog/mel-deferral-and-aog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogKingAirAogPartsGuideRoute =
+  BlogKingAirAogPartsGuideRouteImport.update({
+    id: '/blog/king-air-aog-parts-guide',
+    path: '/blog/king-air-aog-parts-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogHelicopterAogPartsSupportRoute =
+  BlogHelicopterAogPartsSupportRouteImport.update({
+    id: '/blog/helicopter-aog-parts-support',
+    path: '/blog/helicopter-aog-parts-support',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogFalconAogPartsGuideRoute = BlogFalconAogPartsGuideRouteImport.update({
+  id: '/blog/falcon-aog-parts-guide',
+  path: '/blog/falcon-aog-parts-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogEasaForm1VsFaa81303Route = BlogEasaForm1VsFaa81303RouteImport.update({
   id: '/blog/easa-form-1-vs-faa-8130-3',
   path: '/blog/easa-form-1-vs-faa-8130-3',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogDigitalPartsPassportResaleValueRoute =
+  BlogDigitalPartsPassportResaleValueRouteImport.update({
+    id: '/blog/digital-parts-passport-resale-value',
+    path: '/blog/digital-parts-passport-resale-value',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogCostOfAogRoute = BlogCostOfAogRouteImport.update({
   id: '/blog/cost-of-aog',
   path: '/blog/cost-of-aog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogCitationAogPartsGuideRoute =
+  BlogCitationAogPartsGuideRouteImport.update({
+    id: '/blog/citation-aog-parts-guide',
+    path: '/blog/citation-aog-parts-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogChallengerAogPartsGuideRoute =
+  BlogChallengerAogPartsGuideRouteImport.update({
+    id: '/blog/challenger-aog-parts-guide',
+    path: '/blog/challenger-aog-parts-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogAviationSpeedTapeRoute = BlogAviationSpeedTapeRouteImport.update({
   id: '/blog/aviation-speed-tape',
   path: '/blog/aviation-speed-tape',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogAviationSealantsGuideRoute =
+  BlogAviationSealantsGuideRouteImport.update({
+    id: '/blog/aviation-sealants-guide',
+    path: '/blog/aviation-sealants-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogAogResponseChecklistRoute =
   BlogAogResponseChecklistRouteImport.update({
     id: '/blog/aog-response-checklist',
@@ -347,6 +403,12 @@ const BlogAogDeskVsPartsBrokerRoute =
     path: '/blog/aog-desk-vs-parts-broker',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogAogCustomsClearanceForAircraftPartsRoute =
+  BlogAogCustomsClearanceForAircraftPartsRouteImport.update({
+    id: '/blog/aog-customs-clearance-for-aircraft-parts',
+    path: '/blog/aog-customs-clearance-for-aircraft-parts',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogAircraftPartsTraceabilityRoute =
   BlogAircraftPartsTraceabilityRouteImport.update({
     id: '/blog/aircraft-parts-traceability',
@@ -357,6 +419,12 @@ const BlogAircraftPartsExchangeVsPurchaseRoute =
   BlogAircraftPartsExchangeVsPurchaseRouteImport.update({
     id: '/blog/aircraft-parts-exchange-vs-purchase',
     path: '/blog/aircraft-parts-exchange-vs-purchase',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogAircraftBatteryAogSourcingRoute =
+  BlogAircraftBatteryAogSourcingRouteImport.update({
+    id: '/blog/aircraft-battery-aog-sourcing',
+    path: '/blog/aircraft-battery-aog-sourcing',
     getParentRoute: () => rootRouteImport,
   } as any)
 const AogIdRoute = AogIdRouteImport.update({
@@ -486,14 +554,24 @@ export interface FileRoutesByFullPath {
   '/admin/revenue': typeof AdminRevenueRoute
   '/admin/suppliers': typeof AdminSuppliersRoute
   '/aog/$id': typeof AogIdRoute
+  '/blog/aircraft-battery-aog-sourcing': typeof BlogAircraftBatteryAogSourcingRoute
   '/blog/aircraft-parts-exchange-vs-purchase': typeof BlogAircraftPartsExchangeVsPurchaseRoute
   '/blog/aircraft-parts-traceability': typeof BlogAircraftPartsTraceabilityRoute
+  '/blog/aog-customs-clearance-for-aircraft-parts': typeof BlogAogCustomsClearanceForAircraftPartsRoute
   '/blog/aog-desk-vs-parts-broker': typeof BlogAogDeskVsPartsBrokerRoute
   '/blog/aog-logistics': typeof BlogAogLogisticsRoute
   '/blog/aog-response-checklist': typeof BlogAogResponseChecklistRoute
+  '/blog/aviation-sealants-guide': typeof BlogAviationSealantsGuideRoute
   '/blog/aviation-speed-tape': typeof BlogAviationSpeedTapeRoute
+  '/blog/challenger-aog-parts-guide': typeof BlogChallengerAogPartsGuideRoute
+  '/blog/citation-aog-parts-guide': typeof BlogCitationAogPartsGuideRoute
   '/blog/cost-of-aog': typeof BlogCostOfAogRoute
+  '/blog/digital-parts-passport-resale-value': typeof BlogDigitalPartsPassportResaleValueRoute
   '/blog/easa-form-1-vs-faa-8130-3': typeof BlogEasaForm1VsFaa81303Route
+  '/blog/falcon-aog-parts-guide': typeof BlogFalconAogPartsGuideRoute
+  '/blog/helicopter-aog-parts-support': typeof BlogHelicopterAogPartsSupportRoute
+  '/blog/king-air-aog-parts-guide': typeof BlogKingAirAogPartsGuideRoute
+  '/blog/mel-deferral-and-aog': typeof BlogMelDeferralAndAogRoute
   '/blog/pma-vs-oem-aircraft-parts': typeof BlogPmaVsOemAircraftPartsRoute
   '/blog/private-jet-aog-prevention': typeof BlogPrivateJetAogPreventionRoute
   '/blog/retained-aog-procurement': typeof BlogRetainedAogProcurementRoute
@@ -558,14 +636,24 @@ export interface FileRoutesByTo {
   '/admin/revenue': typeof AdminRevenueRoute
   '/admin/suppliers': typeof AdminSuppliersRoute
   '/aog/$id': typeof AogIdRoute
+  '/blog/aircraft-battery-aog-sourcing': typeof BlogAircraftBatteryAogSourcingRoute
   '/blog/aircraft-parts-exchange-vs-purchase': typeof BlogAircraftPartsExchangeVsPurchaseRoute
   '/blog/aircraft-parts-traceability': typeof BlogAircraftPartsTraceabilityRoute
+  '/blog/aog-customs-clearance-for-aircraft-parts': typeof BlogAogCustomsClearanceForAircraftPartsRoute
   '/blog/aog-desk-vs-parts-broker': typeof BlogAogDeskVsPartsBrokerRoute
   '/blog/aog-logistics': typeof BlogAogLogisticsRoute
   '/blog/aog-response-checklist': typeof BlogAogResponseChecklistRoute
+  '/blog/aviation-sealants-guide': typeof BlogAviationSealantsGuideRoute
   '/blog/aviation-speed-tape': typeof BlogAviationSpeedTapeRoute
+  '/blog/challenger-aog-parts-guide': typeof BlogChallengerAogPartsGuideRoute
+  '/blog/citation-aog-parts-guide': typeof BlogCitationAogPartsGuideRoute
   '/blog/cost-of-aog': typeof BlogCostOfAogRoute
+  '/blog/digital-parts-passport-resale-value': typeof BlogDigitalPartsPassportResaleValueRoute
   '/blog/easa-form-1-vs-faa-8130-3': typeof BlogEasaForm1VsFaa81303Route
+  '/blog/falcon-aog-parts-guide': typeof BlogFalconAogPartsGuideRoute
+  '/blog/helicopter-aog-parts-support': typeof BlogHelicopterAogPartsSupportRoute
+  '/blog/king-air-aog-parts-guide': typeof BlogKingAirAogPartsGuideRoute
+  '/blog/mel-deferral-and-aog': typeof BlogMelDeferralAndAogRoute
   '/blog/pma-vs-oem-aircraft-parts': typeof BlogPmaVsOemAircraftPartsRoute
   '/blog/private-jet-aog-prevention': typeof BlogPrivateJetAogPreventionRoute
   '/blog/retained-aog-procurement': typeof BlogRetainedAogProcurementRoute
@@ -631,14 +719,24 @@ export interface FileRoutesById {
   '/admin/revenue': typeof AdminRevenueRoute
   '/admin/suppliers': typeof AdminSuppliersRoute
   '/aog/$id': typeof AogIdRoute
+  '/blog/aircraft-battery-aog-sourcing': typeof BlogAircraftBatteryAogSourcingRoute
   '/blog/aircraft-parts-exchange-vs-purchase': typeof BlogAircraftPartsExchangeVsPurchaseRoute
   '/blog/aircraft-parts-traceability': typeof BlogAircraftPartsTraceabilityRoute
+  '/blog/aog-customs-clearance-for-aircraft-parts': typeof BlogAogCustomsClearanceForAircraftPartsRoute
   '/blog/aog-desk-vs-parts-broker': typeof BlogAogDeskVsPartsBrokerRoute
   '/blog/aog-logistics': typeof BlogAogLogisticsRoute
   '/blog/aog-response-checklist': typeof BlogAogResponseChecklistRoute
+  '/blog/aviation-sealants-guide': typeof BlogAviationSealantsGuideRoute
   '/blog/aviation-speed-tape': typeof BlogAviationSpeedTapeRoute
+  '/blog/challenger-aog-parts-guide': typeof BlogChallengerAogPartsGuideRoute
+  '/blog/citation-aog-parts-guide': typeof BlogCitationAogPartsGuideRoute
   '/blog/cost-of-aog': typeof BlogCostOfAogRoute
+  '/blog/digital-parts-passport-resale-value': typeof BlogDigitalPartsPassportResaleValueRoute
   '/blog/easa-form-1-vs-faa-8130-3': typeof BlogEasaForm1VsFaa81303Route
+  '/blog/falcon-aog-parts-guide': typeof BlogFalconAogPartsGuideRoute
+  '/blog/helicopter-aog-parts-support': typeof BlogHelicopterAogPartsSupportRoute
+  '/blog/king-air-aog-parts-guide': typeof BlogKingAirAogPartsGuideRoute
+  '/blog/mel-deferral-and-aog': typeof BlogMelDeferralAndAogRoute
   '/blog/pma-vs-oem-aircraft-parts': typeof BlogPmaVsOemAircraftPartsRoute
   '/blog/private-jet-aog-prevention': typeof BlogPrivateJetAogPreventionRoute
   '/blog/retained-aog-procurement': typeof BlogRetainedAogProcurementRoute
@@ -705,14 +803,24 @@ export interface FileRouteTypes {
     | '/admin/revenue'
     | '/admin/suppliers'
     | '/aog/$id'
+    | '/blog/aircraft-battery-aog-sourcing'
     | '/blog/aircraft-parts-exchange-vs-purchase'
     | '/blog/aircraft-parts-traceability'
+    | '/blog/aog-customs-clearance-for-aircraft-parts'
     | '/blog/aog-desk-vs-parts-broker'
     | '/blog/aog-logistics'
     | '/blog/aog-response-checklist'
+    | '/blog/aviation-sealants-guide'
     | '/blog/aviation-speed-tape'
+    | '/blog/challenger-aog-parts-guide'
+    | '/blog/citation-aog-parts-guide'
     | '/blog/cost-of-aog'
+    | '/blog/digital-parts-passport-resale-value'
     | '/blog/easa-form-1-vs-faa-8130-3'
+    | '/blog/falcon-aog-parts-guide'
+    | '/blog/helicopter-aog-parts-support'
+    | '/blog/king-air-aog-parts-guide'
+    | '/blog/mel-deferral-and-aog'
     | '/blog/pma-vs-oem-aircraft-parts'
     | '/blog/private-jet-aog-prevention'
     | '/blog/retained-aog-procurement'
@@ -777,14 +885,24 @@ export interface FileRouteTypes {
     | '/admin/revenue'
     | '/admin/suppliers'
     | '/aog/$id'
+    | '/blog/aircraft-battery-aog-sourcing'
     | '/blog/aircraft-parts-exchange-vs-purchase'
     | '/blog/aircraft-parts-traceability'
+    | '/blog/aog-customs-clearance-for-aircraft-parts'
     | '/blog/aog-desk-vs-parts-broker'
     | '/blog/aog-logistics'
     | '/blog/aog-response-checklist'
+    | '/blog/aviation-sealants-guide'
     | '/blog/aviation-speed-tape'
+    | '/blog/challenger-aog-parts-guide'
+    | '/blog/citation-aog-parts-guide'
     | '/blog/cost-of-aog'
+    | '/blog/digital-parts-passport-resale-value'
     | '/blog/easa-form-1-vs-faa-8130-3'
+    | '/blog/falcon-aog-parts-guide'
+    | '/blog/helicopter-aog-parts-support'
+    | '/blog/king-air-aog-parts-guide'
+    | '/blog/mel-deferral-and-aog'
     | '/blog/pma-vs-oem-aircraft-parts'
     | '/blog/private-jet-aog-prevention'
     | '/blog/retained-aog-procurement'
@@ -849,14 +967,24 @@ export interface FileRouteTypes {
     | '/admin/revenue'
     | '/admin/suppliers'
     | '/aog/$id'
+    | '/blog/aircraft-battery-aog-sourcing'
     | '/blog/aircraft-parts-exchange-vs-purchase'
     | '/blog/aircraft-parts-traceability'
+    | '/blog/aog-customs-clearance-for-aircraft-parts'
     | '/blog/aog-desk-vs-parts-broker'
     | '/blog/aog-logistics'
     | '/blog/aog-response-checklist'
+    | '/blog/aviation-sealants-guide'
     | '/blog/aviation-speed-tape'
+    | '/blog/challenger-aog-parts-guide'
+    | '/blog/citation-aog-parts-guide'
     | '/blog/cost-of-aog'
+    | '/blog/digital-parts-passport-resale-value'
     | '/blog/easa-form-1-vs-faa-8130-3'
+    | '/blog/falcon-aog-parts-guide'
+    | '/blog/helicopter-aog-parts-support'
+    | '/blog/king-air-aog-parts-guide'
+    | '/blog/mel-deferral-and-aog'
     | '/blog/pma-vs-oem-aircraft-parts'
     | '/blog/private-jet-aog-prevention'
     | '/blog/retained-aog-procurement'
@@ -921,14 +1049,24 @@ export interface RootRouteChildren {
   AdminPartsRequestsRoute: typeof AdminPartsRequestsRoute
   AdminRevenueRoute: typeof AdminRevenueRoute
   AdminSuppliersRoute: typeof AdminSuppliersRoute
+  BlogAircraftBatteryAogSourcingRoute: typeof BlogAircraftBatteryAogSourcingRoute
   BlogAircraftPartsExchangeVsPurchaseRoute: typeof BlogAircraftPartsExchangeVsPurchaseRoute
   BlogAircraftPartsTraceabilityRoute: typeof BlogAircraftPartsTraceabilityRoute
+  BlogAogCustomsClearanceForAircraftPartsRoute: typeof BlogAogCustomsClearanceForAircraftPartsRoute
   BlogAogDeskVsPartsBrokerRoute: typeof BlogAogDeskVsPartsBrokerRoute
   BlogAogLogisticsRoute: typeof BlogAogLogisticsRoute
   BlogAogResponseChecklistRoute: typeof BlogAogResponseChecklistRoute
+  BlogAviationSealantsGuideRoute: typeof BlogAviationSealantsGuideRoute
   BlogAviationSpeedTapeRoute: typeof BlogAviationSpeedTapeRoute
+  BlogChallengerAogPartsGuideRoute: typeof BlogChallengerAogPartsGuideRoute
+  BlogCitationAogPartsGuideRoute: typeof BlogCitationAogPartsGuideRoute
   BlogCostOfAogRoute: typeof BlogCostOfAogRoute
+  BlogDigitalPartsPassportResaleValueRoute: typeof BlogDigitalPartsPassportResaleValueRoute
   BlogEasaForm1VsFaa81303Route: typeof BlogEasaForm1VsFaa81303Route
+  BlogFalconAogPartsGuideRoute: typeof BlogFalconAogPartsGuideRoute
+  BlogHelicopterAogPartsSupportRoute: typeof BlogHelicopterAogPartsSupportRoute
+  BlogKingAirAogPartsGuideRoute: typeof BlogKingAirAogPartsGuideRoute
+  BlogMelDeferralAndAogRoute: typeof BlogMelDeferralAndAogRoute
   BlogPmaVsOemAircraftPartsRoute: typeof BlogPmaVsOemAircraftPartsRoute
   BlogPrivateJetAogPreventionRoute: typeof BlogPrivateJetAogPreventionRoute
   BlogRetainedAogProcurementRoute: typeof BlogRetainedAogProcurementRoute
@@ -1272,11 +1410,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogPmaVsOemAircraftPartsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/mel-deferral-and-aog': {
+      id: '/blog/mel-deferral-and-aog'
+      path: '/blog/mel-deferral-and-aog'
+      fullPath: '/blog/mel-deferral-and-aog'
+      preLoaderRoute: typeof BlogMelDeferralAndAogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/king-air-aog-parts-guide': {
+      id: '/blog/king-air-aog-parts-guide'
+      path: '/blog/king-air-aog-parts-guide'
+      fullPath: '/blog/king-air-aog-parts-guide'
+      preLoaderRoute: typeof BlogKingAirAogPartsGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/helicopter-aog-parts-support': {
+      id: '/blog/helicopter-aog-parts-support'
+      path: '/blog/helicopter-aog-parts-support'
+      fullPath: '/blog/helicopter-aog-parts-support'
+      preLoaderRoute: typeof BlogHelicopterAogPartsSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/falcon-aog-parts-guide': {
+      id: '/blog/falcon-aog-parts-guide'
+      path: '/blog/falcon-aog-parts-guide'
+      fullPath: '/blog/falcon-aog-parts-guide'
+      preLoaderRoute: typeof BlogFalconAogPartsGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/easa-form-1-vs-faa-8130-3': {
       id: '/blog/easa-form-1-vs-faa-8130-3'
       path: '/blog/easa-form-1-vs-faa-8130-3'
       fullPath: '/blog/easa-form-1-vs-faa-8130-3'
       preLoaderRoute: typeof BlogEasaForm1VsFaa81303RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/digital-parts-passport-resale-value': {
+      id: '/blog/digital-parts-passport-resale-value'
+      path: '/blog/digital-parts-passport-resale-value'
+      fullPath: '/blog/digital-parts-passport-resale-value'
+      preLoaderRoute: typeof BlogDigitalPartsPassportResaleValueRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/cost-of-aog': {
@@ -1286,11 +1459,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogCostOfAogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/citation-aog-parts-guide': {
+      id: '/blog/citation-aog-parts-guide'
+      path: '/blog/citation-aog-parts-guide'
+      fullPath: '/blog/citation-aog-parts-guide'
+      preLoaderRoute: typeof BlogCitationAogPartsGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/challenger-aog-parts-guide': {
+      id: '/blog/challenger-aog-parts-guide'
+      path: '/blog/challenger-aog-parts-guide'
+      fullPath: '/blog/challenger-aog-parts-guide'
+      preLoaderRoute: typeof BlogChallengerAogPartsGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/aviation-speed-tape': {
       id: '/blog/aviation-speed-tape'
       path: '/blog/aviation-speed-tape'
       fullPath: '/blog/aviation-speed-tape'
       preLoaderRoute: typeof BlogAviationSpeedTapeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/aviation-sealants-guide': {
+      id: '/blog/aviation-sealants-guide'
+      path: '/blog/aviation-sealants-guide'
+      fullPath: '/blog/aviation-sealants-guide'
+      preLoaderRoute: typeof BlogAviationSealantsGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/aog-response-checklist': {
@@ -1314,6 +1508,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogAogDeskVsPartsBrokerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/aog-customs-clearance-for-aircraft-parts': {
+      id: '/blog/aog-customs-clearance-for-aircraft-parts'
+      path: '/blog/aog-customs-clearance-for-aircraft-parts'
+      fullPath: '/blog/aog-customs-clearance-for-aircraft-parts'
+      preLoaderRoute: typeof BlogAogCustomsClearanceForAircraftPartsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/aircraft-parts-traceability': {
       id: '/blog/aircraft-parts-traceability'
       path: '/blog/aircraft-parts-traceability'
@@ -1326,6 +1527,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/aircraft-parts-exchange-vs-purchase'
       fullPath: '/blog/aircraft-parts-exchange-vs-purchase'
       preLoaderRoute: typeof BlogAircraftPartsExchangeVsPurchaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/aircraft-battery-aog-sourcing': {
+      id: '/blog/aircraft-battery-aog-sourcing'
+      path: '/blog/aircraft-battery-aog-sourcing'
+      fullPath: '/blog/aircraft-battery-aog-sourcing'
+      preLoaderRoute: typeof BlogAircraftBatteryAogSourcingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aog/$id': {
@@ -1498,15 +1706,27 @@ const rootRouteChildren: RootRouteChildren = {
   AdminPartsRequestsRoute: AdminPartsRequestsRoute,
   AdminRevenueRoute: AdminRevenueRoute,
   AdminSuppliersRoute: AdminSuppliersRoute,
+  BlogAircraftBatteryAogSourcingRoute: BlogAircraftBatteryAogSourcingRoute,
   BlogAircraftPartsExchangeVsPurchaseRoute:
     BlogAircraftPartsExchangeVsPurchaseRoute,
   BlogAircraftPartsTraceabilityRoute: BlogAircraftPartsTraceabilityRoute,
+  BlogAogCustomsClearanceForAircraftPartsRoute:
+    BlogAogCustomsClearanceForAircraftPartsRoute,
   BlogAogDeskVsPartsBrokerRoute: BlogAogDeskVsPartsBrokerRoute,
   BlogAogLogisticsRoute: BlogAogLogisticsRoute,
   BlogAogResponseChecklistRoute: BlogAogResponseChecklistRoute,
+  BlogAviationSealantsGuideRoute: BlogAviationSealantsGuideRoute,
   BlogAviationSpeedTapeRoute: BlogAviationSpeedTapeRoute,
+  BlogChallengerAogPartsGuideRoute: BlogChallengerAogPartsGuideRoute,
+  BlogCitationAogPartsGuideRoute: BlogCitationAogPartsGuideRoute,
   BlogCostOfAogRoute: BlogCostOfAogRoute,
+  BlogDigitalPartsPassportResaleValueRoute:
+    BlogDigitalPartsPassportResaleValueRoute,
   BlogEasaForm1VsFaa81303Route: BlogEasaForm1VsFaa81303Route,
+  BlogFalconAogPartsGuideRoute: BlogFalconAogPartsGuideRoute,
+  BlogHelicopterAogPartsSupportRoute: BlogHelicopterAogPartsSupportRoute,
+  BlogKingAirAogPartsGuideRoute: BlogKingAirAogPartsGuideRoute,
+  BlogMelDeferralAndAogRoute: BlogMelDeferralAndAogRoute,
   BlogPmaVsOemAircraftPartsRoute: BlogPmaVsOemAircraftPartsRoute,
   BlogPrivateJetAogPreventionRoute: BlogPrivateJetAogPreventionRoute,
   BlogRetainedAogProcurementRoute: BlogRetainedAogProcurementRoute,

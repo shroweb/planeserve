@@ -143,6 +143,106 @@ export const BLOG_POSTS = [
     displayDate: "9 November 2026",
     icon: "cost",
   },
+  {
+    slug: "mel-deferral-and-aog",
+    title: "MEL Deferral and AOG: What Can Fly With a Defect and What Cannot",
+    cardTitle: "MEL Deferral and AOG",
+    description:
+      "How a minimum equipment list works, what the repair interval categories mean, and when a defect that cannot be deferred turns into an AOG.",
+    published: "2026-11-13",
+    displayDate: "13 November 2026",
+    icon: "checklist",
+  },
+  {
+    slug: "aircraft-battery-aog-sourcing",
+    title: "Aircraft Battery AOG: Emergency Sourcing and Shipping Guide",
+    cardTitle: "Aircraft Battery AOG Sourcing",
+    description:
+      "Why aircraft batteries cause AOG events, how lead-acid, nickel-cadmium and lithium-ion types differ, and how dangerous goods rules shape emergency delivery.",
+    published: "2026-11-13",
+    displayDate: "13 November 2026",
+    icon: "truck",
+  },
+  {
+    slug: "king-air-aog-parts-guide",
+    title: "King Air AOG Parts Guide: Fast-Tracking Critical Turboprop Components",
+    cardTitle: "King Air AOG Parts Guide",
+    description:
+      "A practical guide to sourcing King Air AOG parts: engine accessories, landing gear, de-ice and electrical components, plus core exchange and documentation tips.",
+    published: "2026-11-13",
+    displayDate: "13 November 2026",
+    icon: "wrench",
+  },
+  {
+    slug: "citation-aog-parts-guide",
+    title: "Citation AOG Parts Guide: Avionics, Actuators and Brakes",
+    cardTitle: "Citation AOG Parts Guide",
+    description:
+      "How to approach a Citation AOG: common component areas, how to handle backorders with independent stock and rotable pools, and what documentation to ask for.",
+    published: "2026-11-13",
+    displayDate: "13 November 2026",
+    icon: "wrench",
+  },
+  {
+    slug: "challenger-aog-parts-guide",
+    title: "Challenger AOG Parts Guide: Overcoming Supply Bottlenecks",
+    cardTitle: "Challenger AOG Parts Guide",
+    description:
+      "A guide to Challenger AOG parts procurement: APU, avionics and engine accessories, exchange versus repair-and-return, and traceability on older components.",
+    published: "2026-11-13",
+    displayDate: "13 November 2026",
+    icon: "wrench",
+  },
+  {
+    slug: "falcon-aog-parts-guide",
+    title: "Falcon AOG Parts Guide: Sourcing for Falcon 900, 2000 and 7X",
+    cardTitle: "Falcon AOG Parts Guide",
+    description:
+      "Sourcing Falcon AOG parts: avionics, hydraulic and thrust reverser components, cross-border documentation and customs considerations.",
+    published: "2026-11-13",
+    displayDate: "13 November 2026",
+    icon: "wrench",
+  },
+  {
+    slug: "helicopter-aog-parts-support",
+    title: "Helicopter AOG Support: Sourcing Critical Gearbox, Rotor and Engine Spares",
+    cardTitle: "Helicopter AOG Support",
+    description:
+      "How helicopter AOG differs from fixed-wing, which components commonly drive requests, and how to source rotor, gearbox and engine spares for corporate and VIP aircraft.",
+    published: "2026-11-13",
+    displayDate: "13 November 2026",
+    icon: "wrench",
+  },
+  {
+    slug: "digital-parts-passport-resale-value",
+    title: "The Digital Parts Passport: How Living Parts Records Protect Resale Value",
+    cardTitle: "Digital Parts Passport and Resale Value",
+    description:
+      "Why missing release paperwork can slow a pre-purchase inspection, and how a digital parts record keeps documents together for audits and sale.",
+    published: "2026-11-13",
+    displayDate: "13 November 2026",
+    icon: "docs",
+  },
+  {
+    slug: "aog-customs-clearance-for-aircraft-parts",
+    title: "AOG Customs Clearance for Aircraft Parts: A Planning Guide",
+    cardTitle: "AOG Customs Clearance for Aircraft Parts",
+    description:
+      "How to plan customs for urgent aircraft parts: paperwork, descriptions and values, returned cores, and why clearance can delay an AOG more than the flight.",
+    published: "2026-11-13",
+    displayDate: "13 November 2026",
+    icon: "truck",
+  },
+  {
+    slug: "aviation-sealants-guide",
+    title: "Aviation Sealants Guide: Classes, Work Life, Cure Time and Shelf Life",
+    cardTitle: "Aviation Sealants Guide",
+    description:
+      "How aircraft sealants are classified, what work life and cure time mean, why shelf life matters, and how a missing sealant can hold up an aircraft.",
+    published: "2026-11-13",
+    displayDate: "13 November 2026",
+    icon: "wrench",
+  },
 ] as const satisfies readonly BlogPost[];
 
 export function getPost(slug: string): BlogPost | undefined {
