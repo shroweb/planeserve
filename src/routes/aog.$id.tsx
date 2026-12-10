@@ -11,6 +11,7 @@ import {
 import { CheckCircle2, Clock, Package } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { ShipmentTimeline } from "@/components/app/ShipmentTimeline";
 
 export const Route = createFileRoute("/aog/$id")({
   beforeLoad: async () => {
@@ -202,6 +203,8 @@ function AogCasePage() {
           )}
 
           {/* Timeline */}
+          <ShipmentCard requestId={r.id} />
+
           <Card>
             <SectionTitle>Status timeline</SectionTitle>
             <StatusTimeline events={statusEvents ?? []} current={r.status} />
@@ -236,10 +239,12 @@ function AogCasePage() {
                   coordinate the supplier.
                 </p>
               )}
+              {r.quotes.length > 1 && <CompareOptions quotes={r.quotes} />}
               <div className="space-y-4">
-                {r.quotes.map((q) => (
+                {r.quotes.map((q, i) => (
                   <OptionCard
                     key={q.id}
+                    optionNumber={r.quotes.length > 1 ? i + 1 : undefined}
                     quote={q}
                     canApprove={canApprove}
                     onApprove={() => approveMutation.mutate(q.id)}
@@ -271,12 +276,106 @@ function AogCasePage() {
   );
 }
 
+function ShipmentCard({ requestId }: { requestId: string }) {
+  return (
+    <ShipmentTimelineCard>
+      <ShipmentTimeline requestId={requestId} hideWhenEmpty />
+    </ShipmentTimelineCard>
+  );
+}
+
+// Renders the card only when the timeline has steps.
+function ShipmentTimelineCard({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="empty:hidden [&:not(:has(ol))]:hidden">
+      <Card>
+        <SectionTitle>Shipment &amp; customs</SectionTitle>
+        {children}
+      </Card>
+    </div>
+  );
+}
+
+function CompareOptions({ quotes }: { quotes: SupplierQuoteRecord[] }) {
+  const sameCurrency = quotes.every((q) => q.currency === quotes[0].currency);
+  const cheapest = sameCurrency ? Math.min(...quotes.map((q) => q.priceCents)) : null;
+  const fmt = (q: SupplierQuoteRecord) =>
+    (q.priceCents / 100).toLocaleString("en-US", {
+      style: "currency",
+      currency: q.currency.toUpperCase(),
+    });
+  const rows: { label: string; value: (q: SupplierQuoteRecord) => React.ReactNode }[] = [
+    {
+      label: "Price",
+      value: (q) => (
+        <span className="font-semibold">
+          {fmt(q)}
+          {cheapest !== null && q.priceCents === cheapest && (
+            <span className="ml-1.5 rounded-sm bg-accent/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-accent">
+              Lowest
+            </span>
+          )}
+        </span>
+      ),
+    },
+    { label: "Condition", value: (q) => q.condition },
+    { label: "Lead time", value: (q) => q.leadTime || "TBC" },
+    { label: "Paperwork", value: (q) => q.paperwork || "—" },
+    { label: "Freight", value: (q) => q.freightRoute || "—" },
+    {
+      label: "Valid until",
+      value: (q) =>
+        q.validUntil
+          ? new Date(q.validUntil).toLocaleDateString("en-GB", { day: "numeric", month: "short" })
+          : "—",
+    },
+  ];
+  return (
+    <div className="mb-5 overflow-x-auto rounded-sm border border-border">
+      <table className="w-full min-w-[480px] text-sm">
+        <thead>
+          <tr className="border-b border-border bg-muted/30">
+            <th className="px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+              Compare
+            </th>
+            {quotes.map((q, i) => (
+              <th
+                key={q.id}
+                className="px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-widest text-muted-foreground"
+              >
+                Option {i + 1}
+                {q.approvedAt && (
+                  <span className="ml-1 text-[oklch(0.38_0.11_150)]">· Approved</span>
+                )}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.label} className="border-b border-border last:border-0">
+              <td className="px-3 py-2 text-xs text-muted-foreground">{row.label}</td>
+              {quotes.map((q) => (
+                <td key={q.id} className="px-3 py-2 align-top">
+                  {row.value(q)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function OptionCard({
+  optionNumber,
   quote,
   canApprove,
   onApprove,
   pending,
 }: {
+  optionNumber?: number;
   quote: SupplierQuoteRecord;
   canApprove: boolean;
   onApprove: () => void;
@@ -299,7 +398,9 @@ function OptionCard({
         <div className="flex-1">
           <div className="flex items-center gap-3">
             <Package className="h-4 w-4 text-muted-foreground" />
-            <span className="font-semibold text-sm">Aircraft Program approved source</span>
+            <span className="font-semibold text-sm">
+              {optionNumber ? `Option ${optionNumber} · ` : ""}Aircraft Program approved source
+            </span>
             <span className="rounded-sm bg-accent/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-accent">
               Released by Aircraft Program
             </span>

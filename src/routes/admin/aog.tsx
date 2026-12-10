@@ -2,6 +2,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
 import { StatusPill, statusTone } from "@/components/app/ui";
+import { ShipmentTimeline } from "@/components/app/ShipmentTimeline";
 import {
   ensureAdminSession,
   getAdminAogWithQuotes,
@@ -302,9 +303,16 @@ function CaseDetailPanel({
 
   const sendRfqMutation = useMutation({
     mutationFn: (data: Parameters<typeof sendSupplierRfq>[0]["data"]) => sendSupplierRfq({ data }),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ["admin-aog-with-quotes"] });
-      toast.success("RFQ sent to supplier portal.");
+      setRfqForm((f) => ({ ...f, supplierCompanyIds: [] }));
+      if (res.sent === 0) toast.info("Those suppliers already have this request.");
+      else
+        toast.success(
+          `RFQ sent to ${res.sent} supplier${res.sent === 1 ? "" : "s"}` +
+            (res.skipped ? ` (${res.skipped} already had it)` : "") +
+            ".",
+        );
     },
     onError: () => toast.error("Could not send RFQ."),
   });
@@ -378,7 +386,7 @@ function CaseDetailPanel({
     notes: "",
   });
   const [rfqForm, setRfqForm] = useState({
-    supplierCompanyId: "",
+    supplierCompanyIds: [] as string[],
     partDescription: case_.affectedSystem,
     partNumber: case_.partNumber ?? "",
     aircraftType: case_.aircraftType ?? "",
@@ -424,7 +432,7 @@ function CaseDetailPanel({
 
   async function submitRfq(e: React.FormEvent) {
     e.preventDefault();
-    if (!rfqForm.supplierCompanyId) return;
+    if (rfqForm.supplierCompanyIds.length === 0) return;
     await sendRfqMutation.mutateAsync({
       requestId: case_.id,
       ...rfqForm,
@@ -728,6 +736,10 @@ function CaseDetailPanel({
       </Section>
 
       {/* Freight tracking */}
+      <Section title="Shipment & customs timeline">
+        <ShipmentTimeline requestId={r.id} editable />
+      </Section>
+
       <Section title="Freight tracking">
         <div className="grid gap-3">
           <div className="grid grid-cols-2 gap-3">
@@ -804,14 +816,31 @@ function CaseDetailPanel({
                       </p>
                       <p className="text-xs text-muted-foreground">
                         {rfq.partNumber || rfq.partDescription || "Part request"} · sent{" "}
-                        {new Date(rfq.sentAt).toLocaleDateString("en-GB", {
+                        {new Date(rfq.sentAt).toLocaleString("en-GB", {
                           day: "numeric",
                           month: "short",
+                          hour: "2-digit",
+                          minute: "2-digit",
                         })}
+                        {rfq.respondedAt
+                          ? ` · replied in ${formatWait(rfq.sentAt, rfq.respondedAt)}`
+                          : rfq.status === "sent"
+                            ? ` · waiting ${formatWait(rfq.sentAt)}`
+                            : ""}
                       </p>
                     </div>
-                    <StatusPill tone={rfq.quoteSubmitted ? "green" : "gold"}>
-                      {rfq.quoteSubmitted ? "Quote received" : "Awaiting quote"}
+                    <StatusPill
+                      tone={
+                        rfq.quoteSubmitted ? "green" : rfq.status === "sent" ? "gold" : "neutral"
+                      }
+                    >
+                      {rfq.quoteSubmitted
+                        ? "Quote received"
+                        : rfq.status === "declined"
+                          ? "Declined"
+                          : rfq.status === "expired"
+                            ? "Expired"
+                            : "Awaiting quote"}
                     </StatusPill>
                   </div>
                 );
@@ -821,21 +850,67 @@ function CaseDetailPanel({
 
           <form onSubmit={submitRfq} className="grid gap-3">
             <div className="grid gap-3 md:grid-cols-2">
-              <QField label="Supplier">
-                <select
-                  required
-                  value={rfqForm.supplierCompanyId}
-                  onChange={(e) => setRfqForm((f) => ({ ...f, supplierCompanyId: e.target.value }))}
-                  className={adminInputCls}
-                >
-                  <option value="">Select supplier…</option>
-                  {supplierCompanies.map((supplier: any) => (
-                    <option key={supplier.id} value={supplier.id}>
-                      {supplier.name}
-                    </option>
-                  ))}
-                </select>
-              </QField>
+              <div className="md:col-span-2">
+                <div className="mb-1.5 flex items-center justify-between">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Suppliers ({rfqForm.supplierCompanyIds.length} selected)
+                  </span>
+                  {supplierCompanies.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setRfqForm((f) => ({
+                          ...f,
+                          supplierCompanyIds:
+                            f.supplierCompanyIds.length === supplierCompanies.length
+                              ? []
+                              : supplierCompanies.map((s: any) => s.id),
+                        }))
+                      }
+                      className="text-xs font-medium text-muted-foreground underline hover:text-foreground"
+                    >
+                      {rfqForm.supplierCompanyIds.length === supplierCompanies.length
+                        ? "Clear"
+                        : "Select all"}
+                    </button>
+                  )}
+                </div>
+                <div className="grid max-h-48 gap-1 overflow-y-auto rounded-sm border border-border p-2 sm:grid-cols-2">
+                  {supplierCompanies.length === 0 && (
+                    <span className="px-1 text-xs text-muted-foreground">No suppliers yet.</span>
+                  )}
+                  {supplierCompanies.map((supplier: any) => {
+                    const alreadySent = case_.rfqs?.some(
+                      (r) => r.supplierCompanyId === supplier.id,
+                    );
+                    const checked = rfqForm.supplierCompanyIds.includes(supplier.id);
+                    return (
+                      <label
+                        key={supplier.id}
+                        className={`flex items-center gap-2 rounded-sm px-1.5 py-1 text-sm ${
+                          alreadySent ? "text-muted-foreground" : "cursor-pointer hover:bg-muted"
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          disabled={alreadySent}
+                          checked={checked}
+                          onChange={() =>
+                            setRfqForm((f) => ({
+                              ...f,
+                              supplierCompanyIds: checked
+                                ? f.supplierCompanyIds.filter((id) => id !== supplier.id)
+                                : [...f.supplierCompanyIds, supplier.id],
+                            }))
+                          }
+                        />
+                        <span className="truncate">{supplier.name}</span>
+                        {alreadySent && <span className="ml-auto text-[10px]">sent</span>}
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
               <QField label="Part number">
                 <input
                   value={rfqForm.partNumber}
@@ -880,10 +955,14 @@ function CaseDetailPanel({
             </div>
             <button
               type="submit"
-              disabled={!rfqForm.supplierCompanyId || sendRfqMutation.isPending}
+              disabled={rfqForm.supplierCompanyIds.length === 0 || sendRfqMutation.isPending}
               className="self-start rounded-sm bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground hover:bg-accent/90 disabled:opacity-60"
             >
-              {sendRfqMutation.isPending ? "Sending…" : "Send RFQ to supplier"}
+              {sendRfqMutation.isPending
+                ? "Sending…"
+                : rfqForm.supplierCompanyIds.length > 1
+                  ? `Send RFQ to ${rfqForm.supplierCompanyIds.length} suppliers`
+                  : "Send RFQ to supplier"}
             </button>
           </form>
         </div>
@@ -1127,6 +1206,19 @@ function QuoteCard({ quote, onRemove }: { quote: SupplierQuoteRecord; onRemove: 
       )}
     </div>
   );
+}
+
+function formatWait(fromIso: string, toIso?: string) {
+  const mins = Math.max(
+    0,
+    Math.round(
+      ((toIso ? new Date(toIso) : new Date()).getTime() - new Date(fromIso).getTime()) / 60000,
+    ),
+  );
+  if (mins < 60) return `${mins} min`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 48) return `${hrs} h ${mins % 60} min`;
+  return `${Math.floor(hrs / 24)} days`;
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {

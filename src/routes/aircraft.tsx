@@ -15,6 +15,9 @@ import {
   activateCoverSelf,
 } from "@/lib/app.functions";
 import { uploadBrowserFile } from "@/lib/file-upload";
+import { PlanningTab } from "@/components/app/PlanningTab";
+import { getPartsPassport, setDocumentExpiry } from "@/lib/planning.functions";
+import { StatusPill } from "@/components/app/ui";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -35,6 +38,7 @@ export const Route = createFileRoute("/aircraft")({
 
 type Tab =
   | "overview"
+  | "planning"
   | "engine"
   | "contacts"
   | "documents"
@@ -135,6 +139,7 @@ function AircraftDetail({ aircraft }: { aircraft: AircraftRecord }) {
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "overview", label: "Overview" },
+    { id: "planning", label: "Maintenance planning" },
     { id: "engine", label: "Engine & Maintenance" },
     { id: "contacts", label: "Contacts" },
     { id: "documents", label: "Documents" },
@@ -178,6 +183,7 @@ function AircraftDetail({ aircraft }: { aircraft: AircraftRecord }) {
 
       <div className="min-w-0 p-4 sm:p-6">
         {tab === "overview" && <OverviewTab aircraft={aircraft} />}
+        {tab === "planning" && <PlanningTab aircraft={aircraft} />}
         {tab === "engine" && <EngineTab aircraft={aircraft} />}
         {tab === "contacts" && <ContactsTab aircraft={aircraft} />}
         {tab === "documents" && <DocumentsTab aircraft={aircraft} />}
@@ -568,6 +574,17 @@ function DocumentsTab({ aircraft }: { aircraft: AircraftRecord }) {
       toast.error(err instanceof Error ? err.message : "Upload failed. Please try again."),
   });
 
+  const expiry = useMutation({
+    mutationFn: (input: { id: string; expiresAt: string | null }) =>
+      setDocumentExpiry({ data: input }),
+    onSuccess: () => {
+      toast.success("Expiry date saved.");
+      qc.invalidateQueries({ queryKey: ["aircraft-documents", aircraft.id] });
+      qc.invalidateQueries({ queryKey: ["fleet-planning"] });
+    },
+    onError: () => toast.error("Could not save expiry date."),
+  });
+
   function handleFile(documentType: string, file: File | undefined) {
     if (!file) return;
     upload.mutate({ documentType, file });
@@ -607,10 +624,8 @@ function DocumentsTab({ aircraft }: { aircraft: AircraftRecord }) {
             {uploaded.length > 0 && (
               <ul className="mt-2 space-y-1 border-t border-border pt-2">
                 {uploaded.map((d) => (
-                  <li
-                    key={d.id}
-                    className="flex items-center justify-between gap-3 text-xs text-muted-foreground"
-                  >
+                  <li key={d.id} className="text-xs text-muted-foreground">
+                    <div className="flex items-center justify-between gap-3">
                     {d.storageKey ? (
                       <a
                         href={`/api/files/${d.storageKey}`}
@@ -630,6 +645,29 @@ function DocumentsTab({ aircraft }: { aircraft: AircraftRecord }) {
                         year: "numeric",
                       })}
                     </span>
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                      <StatusPill tone={reviewTone(d.reviewStatus)}>{d.reviewStatus}</StatusPill>
+                      <ExpiryPill expiresAt={d.expiresAt} />
+                      <label className="ml-auto flex items-center gap-1.5">
+                        Expires
+                        <input
+                          type="date"
+                          defaultValue={d.expiresAt?.slice(0, 10) ?? ""}
+                          onBlur={(e) => {
+                            const v = e.target.value || null;
+                            if (v !== (d.expiresAt?.slice(0, 10) ?? null))
+                              expiry.mutate({ id: d.id, expiresAt: v });
+                          }}
+                          className="h-7 rounded-sm border border-border bg-background px-1.5 text-xs"
+                        />
+                      </label>
+                    </div>
+                    {d.reviewNote && (
+                      <div className="mt-1 rounded-sm bg-muted/50 px-2 py-1">
+                        Desk note: {d.reviewNote}
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -639,6 +677,22 @@ function DocumentsTab({ aircraft }: { aircraft: AircraftRecord }) {
       })}
     </div>
   );
+}
+
+function reviewTone(status: string) {
+  if (status === "Accepted") return "green" as const;
+  if (status === "Customer action needed") return "red" as const;
+  if (status === "Being checked") return "blue" as const;
+  return "neutral" as const;
+}
+
+function ExpiryPill({ expiresAt }: { expiresAt: string | null }) {
+  if (!expiresAt) return null;
+  const days = Math.ceil((new Date(expiresAt).getTime() - Date.now()) / 86400000);
+  const label =
+    days < 0 ? "Expired" : days === 0 ? "Expires today" : days <= 60 ? `Expires in ${days} days` : null;
+  if (!label) return null;
+  return <StatusPill tone={days <= 14 ? "red" : "gold"}>{label}</StatusPill>;
 }
 
 function VerificationTab({ aircraft }: { aircraft: AircraftRecord }) {
@@ -1040,15 +1094,18 @@ function QuickEditTab({ aircraft }: { aircraft: AircraftRecord }) {
 }
 
 function PartsPassportTab({ aircraft }: { aircraft: AircraftRecord }) {
-  const { data: cases, isLoading } = useQuery({
-    queryKey: ["aircraft-resolved", aircraft.id],
-    queryFn: () => getAircraftCaseHistory({ data: { aircraftId: aircraft.id } }),
+  const { data: rows, isLoading } = useQuery({
+    queryKey: ["parts-passport", aircraft.id],
+    queryFn: () => getPartsPassport({ data: { aircraftId: aircraft.id } }),
   });
 
   if (isLoading) return <div className="text-sm text-muted-foreground">Loading…</div>;
 
+  const fmt = (d: string) =>
+    new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
   function handleExport() {
-    if (!cases || cases.length === 0) return;
+    if (!rows || rows.length === 0) return;
     const esc = (s: string) =>
       String(s ?? "").replace(
         /[&<>"]/g,
@@ -1059,37 +1116,37 @@ function PartsPassportTab({ aircraft }: { aircraft: AircraftRecord }) {
       month: "long",
       year: "numeric",
     });
-    const rows = cases
-      .map((c) => {
-        const date = new Date(c.updatedAt).toLocaleDateString("en-GB", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        });
-        return `<tr><td>${esc(date)}</td><td>${esc(c.affectedSystem)}</td><td class="mono">${esc(
-          c.partNumber || "—",
-        )}</td></tr>`;
-      })
+    const body = rows
+      .map(
+        (c) => `<tr><td>${esc(fmt(c.date))}</td><td>${esc(c.affectedSystem)}${
+          c.ataChapter ? `<div class="sub2">ATA ${esc(c.ataChapter)}</div>` : ""
+        }</td><td class="mono">${esc(c.partNumber || "—")}</td><td>${esc(c.condition || "—")}</td><td>${esc(
+          c.paperwork || "—",
+        )}</td><td class="mono">${esc(c.awbNumber || "—")}</td><td>${
+          c.documents.length ? c.documents.map((d) => esc(d.fileName)).join("<br/>") : "—"
+        }</td></tr>`,
+      )
       .join("");
     const html = `<!doctype html><html><head><meta charset="utf-8" />
       <title>Parts Passport — ${esc(aircraft.registration)}</title>
       <style>
-        body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1a1f2b;margin:40px;}
+        body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1a1f2b;margin:32px;}
         h1{font-size:20px;margin:0 0 4px;}
-        .sub{color:#666;font-size:12px;margin:0 0 24px;}
-        table{width:100%;border-collapse:collapse;font-size:13px;}
-        th{text-align:left;text-transform:uppercase;font-size:10px;letter-spacing:.05em;color:#666;border-bottom:2px solid #ddd;padding:8px 10px;}
-        td{padding:8px 10px;border-bottom:1px solid #eee;}
-        .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;}
-        .foot{margin-top:32px;color:#999;font-size:10px;}
+        .sub{color:#666;font-size:12px;margin:0 0 20px;}
+        .sub2{color:#888;font-size:10px;}
+        table{width:100%;border-collapse:collapse;font-size:11px;}
+        th{text-align:left;text-transform:uppercase;font-size:9px;letter-spacing:.05em;color:#666;border-bottom:2px solid #ddd;padding:6px 8px;}
+        td{padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top;}
+        .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+        .foot{margin-top:28px;color:#999;font-size:10px;}
       </style></head><body>
       <h1>Parts Passport — ${esc(aircraft.registration)}</h1>
-      <p class="sub">${esc(aircraft.makeModel)} · ${cases.length} resolved AOG case${
-        cases.length === 1 ? "" : "s"
-      } sourced through Aircraft Program · Generated ${esc(generated)}</p>
-      <table><thead><tr><th>Date</th><th>Affected system</th><th>Part number</th></tr></thead>
-      <tbody>${rows}</tbody></table>
-      <p class="foot">Aircraft Program AOG Support · This document lists AOG cases resolved through Aircraft Program for the above aircraft.</p>
+      <p class="sub">${esc(aircraft.makeModel)}${
+        aircraft.serialNumber ? ` · MSN ${esc(aircraft.serialNumber)}` : ""
+      } · ${rows.length} resolved AOG case${rows.length === 1 ? "" : "s"} sourced through Aircraft Program · Generated ${esc(generated)}</p>
+      <table><thead><tr><th>Date</th><th>System</th><th>Part number</th><th>Condition</th><th>Certificate / paperwork</th><th>AWB</th><th>Trace documents</th></tr></thead>
+      <tbody>${body}</tbody></table>
+      <p class="foot">Aircraft Program AOG Support · Lists AOG cases resolved through Aircraft Program for the above aircraft. Certificates and trace documents are held on file; this summary does not replace them.</p>
       <script>window.onload=function(){window.print();}</script>
       </body></html>`;
     const w = window.open("", "_blank");
@@ -1106,51 +1163,68 @@ function PartsPassportTab({ aircraft }: { aircraft: AircraftRecord }) {
       <div className="flex items-center justify-between">
         <div>
           <p className="text-sm font-medium">Parts Passport — {aircraft.registration}</p>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            All resolved AOG cases sourced through Aircraft Program
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Resolved AOG cases sourced through Aircraft Program, with condition, paperwork and trace
+            documents
           </p>
         </div>
         <button
           onClick={handleExport}
-          disabled={!cases || cases.length === 0}
-          className="px-3 py-1.5 rounded-sm border border-border text-xs font-medium hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed"
+          disabled={!rows || rows.length === 0}
+          className="rounded-sm border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
         >
           Download PDF
         </button>
       </div>
 
-      {!cases || cases.length === 0 ? (
-        <div className="py-8 text-center text-sm text-muted-foreground border border-dashed border-border rounded-sm">
+      {!rows || rows.length === 0 ? (
+        <div className="rounded-sm border border-dashed border-border py-8 text-center text-sm text-muted-foreground">
           No resolved cases yet. Parts Passport will populate as AOG cases are resolved.
         </div>
       ) : (
-        <div className="border border-border rounded-sm overflow-hidden">
-          <table className="w-full text-sm">
+        <div className="overflow-x-auto rounded-sm border border-border">
+          <table className="w-full min-w-[720px] text-sm">
             <thead>
-              <tr className="border-b border-border bg-muted/30">
-                <th className="text-left px-4 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                  Date
-                </th>
-                <th className="text-left px-4 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                  Affected system
-                </th>
-                <th className="text-left px-4 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                  Part number
-                </th>
+              <tr className="border-b border-border bg-muted/30 text-left text-[10px] uppercase tracking-wide text-muted-foreground">
+                <th className="px-3 py-2.5 font-medium">Date</th>
+                <th className="px-3 py-2.5 font-medium">System</th>
+                <th className="px-3 py-2.5 font-medium">Part number</th>
+                <th className="px-3 py-2.5 font-medium">Condition</th>
+                <th className="px-3 py-2.5 font-medium">Paperwork</th>
+                <th className="px-3 py-2.5 font-medium">AWB</th>
+                <th className="px-3 py-2.5 font-medium">Trace docs</th>
               </tr>
             </thead>
             <tbody>
-              {cases.map((c) => (
-                <tr key={c.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3 text-xs text-muted-foreground">
-                    {new Date(c.updatedAt).toLocaleDateString("en-GB", {
-                      day: "numeric",
-                      month: "short",
-                      year: "numeric",
-                    })}
+              {rows.map((c) => (
+                <tr key={c.id} className="border-b border-border align-top last:border-0">
+                  <td className="px-3 py-2.5 text-xs text-muted-foreground">{fmt(c.date)}</td>
+                  <td className="px-3 py-2.5 font-medium">{c.affectedSystem}</td>
+                  <td className="px-3 py-2.5 font-mono text-xs">{c.partNumber || "—"}</td>
+                  <td className="px-3 py-2.5 text-xs">{c.condition || "—"}</td>
+                  <td className="px-3 py-2.5 text-xs">{c.paperwork || "—"}</td>
+                  <td className="px-3 py-2.5 font-mono text-xs">{c.awbNumber || "—"}</td>
+                  <td className="px-3 py-2.5 text-xs">
+                    {c.documents.length === 0
+                      ? "—"
+                      : c.documents.map((d) =>
+                          d.storageKey ? (
+                            <a
+                              key={d.storageKey}
+                              href={`/api/files/${d.storageKey}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="block truncate text-primary hover:underline"
+                            >
+                              {d.fileName}
+                            </a>
+                          ) : (
+                            <span key={d.fileName} className="block truncate">
+                              {d.fileName}
+                            </span>
+                          ),
+                        )}
                   </td>
-                  <td className="px-4 py-3 font-medium">{c.affectedSystem}</td>
-                  <td className="px-4 py-3 font-mono text-xs">{c.partNumber || "—"}</td>
                 </tr>
               ))}
             </tbody>

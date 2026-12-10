@@ -2,6 +2,8 @@ import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
 import { createAogRequest, ensureSession, getAogFormData } from "@/lib/app.functions";
+import { linkMaintenanceSourcing } from "@/lib/planning.functions";
+import { z } from "zod";
 import { componentsFor } from "@/lib/aircraft-components";
 import { Urgency } from "@/lib/db/schema";
 import { useEffect, useState } from "react";
@@ -9,6 +11,13 @@ import { toast } from "sonner";
 import { ArrowRight, CheckCircle2, Clock3, MessageCircle, Phone, Zap } from "lucide-react";
 
 export const Route = createFileRoute("/submit-aog")({
+  // Prefill from a planned maintenance requirement (plan item 8).
+  validateSearch: z.object({
+    aircraftId: z.string().optional(),
+    maintenanceItemId: z.string().optional(),
+    partNumber: z.string().optional(),
+    description: z.string().optional(),
+  }),
   beforeLoad: async () => {
     const user = await ensureSession().catch(() => {
       throw redirect({ to: "/login" });
@@ -82,6 +91,7 @@ type AogForm = {
 };
 
 function SubmitAog() {
+  const prefill = Route.useSearch();
   const { data } = useQuery({
     queryKey: ["aog-form"],
     queryFn: () => getAogFormData(),
@@ -114,15 +124,23 @@ function SubmitAog() {
 
   useEffect(() => {
     if (!aircraft.length || form.aircraftId) return;
+    const chosen = aircraft.find((a) => a.id === prefill.aircraftId) ?? aircraft[0];
     setForm((f) => ({
       ...f,
-      aircraftId: aircraft[0].id,
-      location: aircraft[0].baseAirport ?? "",
+      aircraftId: chosen.id,
+      location: chosen.baseAirport ?? "",
+      ...(prefill.maintenanceItemId
+        ? {
+            urgency: "Planned sourcing" as Urgency,
+            issueDescription: prefill.description ?? "",
+            partNumber: prefill.partNumber ?? "",
+          }
+        : {}),
       contactName: user?.name ?? "",
       contactPhone: user?.phone ?? "",
       contactEmail: user?.email ?? "",
     }));
-  }, [aircraft, form.aircraftId, user]);
+  }, [aircraft, form.aircraftId, user, prefill]);
 
   const selectedAircraft = aircraft.find((x) => x.id === form.aircraftId);
 
@@ -155,6 +173,11 @@ function SubmitAog() {
           amoAware: amoStatus,
         },
       });
+      if (prefill.maintenanceItemId) {
+        await linkMaintenanceSourcing({
+          data: { itemId: prefill.maintenanceItemId, requestId: result.id },
+        }).catch(() => undefined);
+      }
       setSubmitted({ caseReference: result.caseReference });
     } catch {
       toast.error("Unable to submit AOG request.");

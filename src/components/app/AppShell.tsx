@@ -51,6 +51,9 @@ const memberSections: { title: string; items: NavItem[] }[] = [
       { to: "/aog-cases", label: "AOG Cases", icon: TraceIcon },
       { to: "/aircraft", label: "My Aircraft", icon: TakeoffIcon },
       { to: "/enrol", label: "Enrol Aircraft", icon: AircraftIcon },
+      { to: "/tasks", label: "Team Tasks", icon: TechLogIcon },
+      { to: "/spares", label: "Spares", icon: PartIcon },
+      { to: "/pre-positioning", label: "Pre-positioning", icon: NetworkIcon },
       { to: "/notifications", label: "Notifications", icon: BellIcon },
       { to: "/messages", label: "Messages", icon: MessageIcon },
     ],
@@ -86,6 +89,8 @@ const adminSections: { title: string; items: NavItem[] }[] = [
       { to: "/admin/comms", label: "Messages", icon: MessageIcon },
       { to: "/admin/enrolments", label: "Enrolments", icon: TechLogIcon },
       { to: "/admin/aircraft", label: "Aircraft", icon: AircraftIcon },
+      { to: "/admin/documents", label: "Document review", icon: TechLogIcon },
+      { to: "/admin/reports", label: "Reports", icon: GaugeIcon },
     ],
   },
   {

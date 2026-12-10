@@ -4,6 +4,7 @@ import { AppShell } from "@/components/app/AppShell";
 import { StatCard, StatusPill, RoleChip, BarMeter, statusTone } from "@/components/app/ui";
 import { ensureSession, getDashboardData, type AogRecord } from "@/lib/app.functions";
 import { AogIcon, ArrowRightIcon, AircraftIcon } from "@/components/app/PlaneServeIcons";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 export const Route = createFileRoute("/dashboard")({
   beforeLoad: async () => {
@@ -269,7 +270,122 @@ function Dashboard() {
           </div>
         </div>
       </div>
+
+      {requests.length > 0 && (
+        <CaseActivity requests={requests} eventsByRequest={eventsByRequest} />
+      )}
     </AppShell>
+  );
+}
+
+function CaseActivity({
+  requests,
+  eventsByRequest,
+}: {
+  requests: AogRecord[];
+  eventsByRequest: Record<string, { status: string; note: string; at: string }[]>;
+}) {
+  // Last six calendar months, oldest first.
+  const now = new Date();
+  const months = Array.from({ length: 6 }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - 5 + i, 1);
+    return {
+      key: `${d.getFullYear()}-${d.getMonth()}`,
+      label: d.toLocaleDateString("en-GB", { month: "short" }),
+      cases: 0,
+    };
+  });
+  for (const r of requests) {
+    const d = new Date(r.createdAt);
+    const m = months.find((x) => x.key === `${d.getFullYear()}-${d.getMonth()}`);
+    if (m) m.cases += 1;
+  }
+
+  // Time to resolve: submitted → first "Resolved" status event.
+  const hours: number[] = [];
+  for (const r of requests) {
+    const done = (eventsByRequest[r.id] ?? []).find((e) => e.status === "Resolved");
+    if (done) hours.push((new Date(done.at).getTime() - new Date(r.createdAt).getTime()) / 3600000);
+  }
+  hours.sort((a, b) => a - b);
+  const median = hours.length ? hours[Math.floor(hours.length / 2)] : null;
+  const medianLabel =
+    median == null
+      ? "—"
+      : median < 48
+        ? `${Math.round(median)} h`
+        : `${Math.round(median / 24)} days`;
+
+  const bySystem = new Map<string, number>();
+  for (const r of requests) {
+    const k = r.affectedSystem || "Other";
+    bySystem.set(k, (bySystem.get(k) ?? 0) + 1);
+  }
+  const topSystems = [...bySystem.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const maxSystem = topSystems[0]?.[1] ?? 1;
+
+  return (
+    <div className="mt-6 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <div className="rounded-lg border border-border bg-card">
+        <div className="flex items-center justify-between border-b border-border px-5 py-3">
+          <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+            AOG cases · last 6 months
+          </span>
+          <span className="text-xs text-muted-foreground">
+            Median time to resolve{" "}
+            <span className="font-semibold text-foreground">{medianLabel}</span>
+          </span>
+        </div>
+        <div className="h-56 px-2 py-4">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={months} margin={{ top: 4, right: 12, left: -16, bottom: 0 }}>
+              <CartesianGrid vertical={false} stroke="var(--border)" />
+              <XAxis
+                dataKey="label"
+                tickLine={false}
+                axisLine={false}
+                tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
+              />
+              <YAxis
+                allowDecimals={false}
+                tickLine={false}
+                axisLine={false}
+                tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
+              />
+              <Tooltip
+                cursor={{ fill: "var(--muted)" }}
+                formatter={(v: number) => [v, "Cases"]}
+                contentStyle={{ fontSize: 12, borderRadius: 6, border: "1px solid var(--border)" }}
+              />
+              <Bar dataKey="cases" fill="var(--accent)" radius={[3, 3, 0, 0]} maxBarSize={36} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-border bg-card">
+        <div className="border-b border-border px-5 py-3">
+          <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+            Most requested systems
+          </span>
+        </div>
+        <ul className="space-y-3 p-5">
+          {topSystems.map(([system, count]) => (
+            <li key={system}>
+              <div className="flex items-center justify-between gap-3 text-sm">
+                <span className="truncate">{system}</span>
+                <span className="shrink-0 font-semibold">{count}</span>
+              </div>
+              <BarMeter
+                value={Math.round((count / maxSystem) * 100)}
+                tone="gold"
+                className="mt-1.5"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
 

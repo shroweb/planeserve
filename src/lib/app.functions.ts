@@ -188,7 +188,7 @@ export type AogRecord = {
 const loadServerAuth = createServerOnlyFn(async () => {
   const [
     { getRequestHeaders },
-    { eq, and, ne, inArray, isNull, asc, desc },
+    { eq, and, ne, lt, inArray, isNull, asc, desc },
     { auth },
     { db, schema },
   ] = await Promise.all([
@@ -198,7 +198,7 @@ const loadServerAuth = createServerOnlyFn(async () => {
     import("./db/index.server"),
   ]);
 
-  return { getRequestHeaders, eq, and, ne, inArray, isNull, asc, desc, auth, db, schema };
+  return { getRequestHeaders, eq, and, ne, lt, inArray, isNull, asc, desc, auth, db, schema };
 });
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -704,6 +704,9 @@ export const getAircraftDocuments = createServerFn({ method: "GET" })
       documentType: r.documentType,
       fileName: r.fileName,
       storageKey: r.storageKey,
+      expiresAt: r.expiresAt?.toISOString() ?? null,
+      reviewStatus: r.reviewStatus,
+      reviewNote: r.reviewNote,
       createdAt: r.createdAt.toISOString(),
     }));
   });
@@ -1049,14 +1052,15 @@ export const getAdminOverview = createServerFn({ method: "GET" }).handler(async 
   await currentAdmin();
   const { inArray, asc, desc, db, schema } = await loadServerAuth();
 
-  const [profileRows, aircraftRows, requestRows, subRows, supplierRows, partsRequestsRows] = await Promise.all([
-    db.select().from(schema.profiles).orderBy(desc(schema.profiles.createdAt)),
-    db.select().from(schema.aircraft).orderBy(desc(schema.aircraft.createdAt)),
-    db.select().from(schema.aogRequests).orderBy(desc(schema.aogRequests.createdAt)),
-    db.select().from(schema.subscriptions),
-    db.select().from(schema.supplierCompanies),
-    db.select().from(schema.partsRequests).orderBy(desc(schema.partsRequests.createdAt)),
-  ]);
+  const [profileRows, aircraftRows, requestRows, subRows, supplierRows, partsRequestsRows] =
+    await Promise.all([
+      db.select().from(schema.profiles).orderBy(desc(schema.profiles.createdAt)),
+      db.select().from(schema.aircraft).orderBy(desc(schema.aircraft.createdAt)),
+      db.select().from(schema.aogRequests).orderBy(desc(schema.aogRequests.createdAt)),
+      db.select().from(schema.subscriptions),
+      db.select().from(schema.supplierCompanies),
+      db.select().from(schema.partsRequests).orderBy(desc(schema.partsRequests.createdAt)),
+    ]);
 
   const requestIds = requestRows.map((r) => r.id);
   const attMap = await attachmentsByRequest(db, schema, inArray, requestIds);
@@ -1304,13 +1308,21 @@ export const adminUpdateAircraftDossier = createServerFn({ method: "POST" })
         ...(data.yearOfManufacture !== undefined && { yearOfManufacture: data.yearOfManufacture }),
         ...(data.typeOfOperations !== undefined && { typeOfOperations: data.typeOfOperations }),
         ...(data.ownerOperatorName !== undefined && { ownerOperatorName: data.ownerOperatorName }),
-        ...(data.engineManufacturer !== undefined && { engineManufacturer: data.engineManufacturer }),
+        ...(data.engineManufacturer !== undefined && {
+          engineManufacturer: data.engineManufacturer,
+        }),
         ...(data.engineType !== undefined && { engineType: data.engineType }),
         ...(data.engineProgram !== undefined && { engineProgram: data.engineProgram }),
-        ...(data.engineSerialNumbers !== undefined && { engineSerialNumbers: data.engineSerialNumbers }),
-        ...(data.totalAirframeHours !== undefined && { totalAirframeHours: data.totalAirframeHours }),
+        ...(data.engineSerialNumbers !== undefined && {
+          engineSerialNumbers: data.engineSerialNumbers,
+        }),
+        ...(data.totalAirframeHours !== undefined && {
+          totalAirframeHours: data.totalAirframeHours,
+        }),
         ...(data.apuMakeModel !== undefined && { apuMakeModel: data.apuMakeModel }),
-        ...(data.maintenanceProgramme !== undefined && { maintenanceProgramme: data.maintenanceProgramme }),
+        ...(data.maintenanceProgramme !== undefined && {
+          maintenanceProgramme: data.maintenanceProgramme,
+        }),
         ...(data.amoName !== undefined && { amoName: data.amoName }),
         ...(data.amoPhone !== undefined && { amoPhone: data.amoPhone }),
         ...(data.amoEmergencyPhone !== undefined && { amoEmergencyPhone: data.amoEmergencyPhone }),
@@ -1739,7 +1751,11 @@ export const getSupplierQuotes = createServerFn({ method: "GET" })
     return quotes.map((quote, index) => {
       const record = toQuoteRecord(quote);
       if (user.isAdmin) return record;
-      return { ...record, supplierName: `Aircraft Program approved source ${index + 1}` };
+      return {
+        ...record,
+        supplierName: `Aircraft Program approved source ${index + 1}`,
+        netPriceCents: 0,
+      };
     });
   });
 
@@ -2385,7 +2401,11 @@ export const getAogCaseDetail = createServerFn({ method: "GET" })
       quotes: quoteRows.map((quote, index) => {
         const record = toQuoteRecord(quote);
         if (user.isAdmin) return record;
-        return { ...record, supplierName: `Aircraft Program approved source ${index + 1}` };
+        return {
+          ...record,
+          supplierName: `Aircraft Program approved source ${index + 1}`,
+          netPriceCents: 0,
+        };
       }),
     };
   });
@@ -3337,7 +3357,7 @@ export const sendSupplierRfq = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({
       requestId: z.string().min(1),
-      supplierCompanyId: z.string().min(1),
+      supplierCompanyIds: z.array(z.string().min(1)).min(1).max(50),
       partDescription: z.string().default(""),
       partNumber: z.string().default(""),
       aircraftType: z.string().default(""),
@@ -3347,25 +3367,48 @@ export const sendSupplierRfq = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     await currentAdmin();
-    const { eq, db, schema } = await loadServerAuth();
-    await db.insert(schema.supplierRfqs).values({
-      id: `rfq_${crypto.randomUUID()}`,
-      ...data,
-      status: "sent",
-      sentAt: new Date(),
-      quoteSubmitted: false,
-    });
+    const { eq, and, inArray, db, schema } = await loadServerAuth();
+    const { supplierCompanyIds, ...details } = data;
+    const ids = [...new Set(supplierCompanyIds)];
 
-    const [supplier] = await db
+    // Don't send the same request to a supplier twice.
+    const existing = await db
+      .select({ supplierCompanyId: schema.supplierRfqs.supplierCompanyId })
+      .from(schema.supplierRfqs)
+      .where(
+        and(
+          eq(schema.supplierRfqs.requestId, data.requestId),
+          inArray(schema.supplierRfqs.supplierCompanyId, ids),
+        ),
+      );
+    const already = new Set(existing.map((r) => r.supplierCompanyId));
+    const toSend = ids.filter((id) => !already.has(id));
+    if (toSend.length === 0) return { sent: 0, skipped: ids.length };
+
+    const now = new Date();
+    await db.insert(schema.supplierRfqs).values(
+      toSend.map((supplierCompanyId) => ({
+        id: `rfq_${crypto.randomUUID()}`,
+        ...details,
+        supplierCompanyId,
+        status: "sent" as const,
+        sentAt: now,
+        quoteSubmitted: false,
+      })),
+    );
+
+    const suppliers = await db
       .select()
       .from(schema.supplierCompanies)
-      .where(eq(schema.supplierCompanies.id, data.supplierCompanyId));
+      .where(inArray(schema.supplierCompanies.id, toSend));
 
-    await sendJourneyEmail(
-      supplier?.contactEmail,
-      `New Aircraft Program RFQ — ${data.partDescription || data.partNumber || data.aircraftType}`,
-      "New sourcing request",
-      `<p>Aircraft Program has sent a sourcing request matching your supplier profile.</p>
+    await Promise.all(
+      suppliers.map((supplier) =>
+        sendJourneyEmail(
+          supplier.contactEmail,
+          `New Aircraft Program RFQ — ${data.partDescription || data.partNumber || data.aircraftType}`,
+          "New sourcing request",
+          `<p>Aircraft Program has sent a sourcing request matching your supplier profile.</p>
        <p><strong>Aircraft:</strong> ${escapeHtml(data.aircraftType || "Not specified")}<br />
        <strong>Part:</strong> ${escapeHtml(data.partDescription || "Not specified")}<br />
        <strong>Part number:</strong> ${escapeHtml(data.partNumber || "Not supplied")}<br />
@@ -3373,9 +3416,11 @@ export const sendSupplierRfq = createServerFn({ method: "POST" })
        <strong>Documentation:</strong> ${escapeHtml(data.documentationRequired || "Not specified")}</p>
        <p>Please respond through the supplier portal so the desk can review your quote.</p>
        <p><a href="${appUrl("/supplier")}">Open supplier portal</a></p>`,
+        ),
+      ),
     );
 
-    return { ok: true };
+    return { sent: toSend.length, skipped: ids.length - toSend.length };
   });
 
 // ── Supplier portal auth helper ───────────────────────────────────────────────
@@ -4778,7 +4823,9 @@ export const getStripeAdminData = createServerFn({ method: "GET" }).handler(asyn
       pdfUrl: inv.invoice_pdf,
       hostedUrl: inv.hosted_invoice_url,
       created: inv.created,
-      customerEmail: inv.customer_email || (typeof inv.customer === "object" ? (inv.customer as any)?.email : null),
+      customerEmail:
+        inv.customer_email ||
+        (typeof inv.customer === "object" ? (inv.customer as any)?.email : null),
       customerName: inv.customer_name || inv.customer_email,
     })),
     mrrCents,
@@ -4966,7 +5013,9 @@ export const submitOneOffPartRequest = createServerFn({ method: "POST" })
       });
     } catch (err) {
       console.error("Failed to insert parts request into database:", err);
-      throw new Error("Unable to record your request in the database. Please contact ops@aircraftprogram.com or try again.");
+      throw new Error(
+        "Unable to record your request in the database. Please contact ops@aircraftprogram.com or try again.",
+      );
     }
 
     const adminBody = `
@@ -5169,4 +5218,5 @@ export const sendPartsRequestQuote = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-
+// Shared with planning.functions.ts (server-only helpers).
+export { loadServerAuth, currentUser, currentAdmin, assertOwnsAircraft, escapeHtml };

@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ValueSummaryRouteImport } from './routes/value-summary'
 import { Route as TeamRouteImport } from './routes/team'
+import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as SupplierTermsRouteImport } from './routes/supplier-terms'
 import { Route as SubscriberAgreementRouteImport } from './routes/subscriber-agreement'
 import { Route as SubmitAogRouteImport } from './routes/submit-aog'
+import { Route as SparesRouteImport } from './routes/spares'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SetPasswordRouteImport } from './routes/set-password'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -76,9 +78,11 @@ import { Route as BlogAircraftBatteryAogSourcingRouteImport } from './routes/blo
 import { Route as AogIdRouteImport } from './routes/aog.$id'
 import { Route as AdminSuppliersRouteImport } from './routes/admin/suppliers'
 import { Route as AdminRevenueRouteImport } from './routes/admin/revenue'
+import { Route as AdminReportsRouteImport } from './routes/admin/reports'
 import { Route as AdminPartsRequestsRouteImport } from './routes/admin/parts-requests'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminEnrolmentsRouteImport } from './routes/admin/enrolments'
+import { Route as AdminDocumentsRouteImport } from './routes/admin/documents'
 import { Route as AdminDataRouteImport } from './routes/admin/data'
 import { Route as AdminCustomersRouteImport } from './routes/admin/customers'
 import { Route as AdminCommsRouteImport } from './routes/admin/comms'
@@ -100,6 +104,11 @@ const TeamRoute = TeamRouteImport.update({
   path: '/team',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TasksRoute = TasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SupplierTermsRoute = SupplierTermsRouteImport.update({
   id: '/supplier-terms',
   path: '/supplier-terms',
@@ -113,6 +122,11 @@ const SubscriberAgreementRoute = SubscriberAgreementRouteImport.update({
 const SubmitAogRoute = SubmitAogRouteImport.update({
   id: '/submit-aog',
   path: '/submit-aog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SparesRoute = SparesRouteImport.update({
+  id: '/spares',
+  path: '/spares',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignupRoute = SignupRouteImport.update({
@@ -442,6 +456,11 @@ const AdminRevenueRoute = AdminRevenueRouteImport.update({
   path: '/admin/revenue',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/admin/reports',
+  path: '/admin/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminPartsRequestsRoute = AdminPartsRequestsRouteImport.update({
   id: '/admin/parts-requests',
   path: '/admin/parts-requests',
@@ -455,6 +474,11 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
 const AdminEnrolmentsRoute = AdminEnrolmentsRouteImport.update({
   id: '/admin/enrolments',
   path: '/admin/enrolments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDocumentsRoute = AdminDocumentsRouteImport.update({
+  id: '/admin/documents',
+  path: '/admin/documents',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminDataRoute = AdminDataRouteImport.update({
@@ -537,9 +561,11 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/set-password': typeof SetPasswordRoute
   '/signup': typeof SignupRoute
+  '/spares': typeof SparesRoute
   '/submit-aog': typeof SubmitAogRoute
   '/subscriber-agreement': typeof SubscriberAgreementRoute
   '/supplier-terms': typeof SupplierTermsRoute
+  '/tasks': typeof TasksRoute
   '/team': typeof TeamRoute
   '/value-summary': typeof ValueSummaryRoute
   '/admin/aircraft': typeof AdminAircraftRoute
@@ -548,9 +574,11 @@ export interface FileRoutesByFullPath {
   '/admin/comms': typeof AdminCommsRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/data': typeof AdminDataRoute
+  '/admin/documents': typeof AdminDocumentsRoute
   '/admin/enrolments': typeof AdminEnrolmentsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/parts-requests': typeof AdminPartsRequestsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/revenue': typeof AdminRevenueRoute
   '/admin/suppliers': typeof AdminSuppliersRoute
   '/aog/$id': typeof AogIdRoute
@@ -619,9 +647,11 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/set-password': typeof SetPasswordRoute
   '/signup': typeof SignupRoute
+  '/spares': typeof SparesRoute
   '/submit-aog': typeof SubmitAogRoute
   '/subscriber-agreement': typeof SubscriberAgreementRoute
   '/supplier-terms': typeof SupplierTermsRoute
+  '/tasks': typeof TasksRoute
   '/team': typeof TeamRoute
   '/value-summary': typeof ValueSummaryRoute
   '/admin/aircraft': typeof AdminAircraftRoute
@@ -630,9 +660,11 @@ export interface FileRoutesByTo {
   '/admin/comms': typeof AdminCommsRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/data': typeof AdminDataRoute
+  '/admin/documents': typeof AdminDocumentsRoute
   '/admin/enrolments': typeof AdminEnrolmentsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/parts-requests': typeof AdminPartsRequestsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/revenue': typeof AdminRevenueRoute
   '/admin/suppliers': typeof AdminSuppliersRoute
   '/aog/$id': typeof AogIdRoute
@@ -702,9 +734,11 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/set-password': typeof SetPasswordRoute
   '/signup': typeof SignupRoute
+  '/spares': typeof SparesRoute
   '/submit-aog': typeof SubmitAogRoute
   '/subscriber-agreement': typeof SubscriberAgreementRoute
   '/supplier-terms': typeof SupplierTermsRoute
+  '/tasks': typeof TasksRoute
   '/team': typeof TeamRoute
   '/value-summary': typeof ValueSummaryRoute
   '/admin/aircraft': typeof AdminAircraftRoute
@@ -713,9 +747,11 @@ export interface FileRoutesById {
   '/admin/comms': typeof AdminCommsRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/data': typeof AdminDataRoute
+  '/admin/documents': typeof AdminDocumentsRoute
   '/admin/enrolments': typeof AdminEnrolmentsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/parts-requests': typeof AdminPartsRequestsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/revenue': typeof AdminRevenueRoute
   '/admin/suppliers': typeof AdminSuppliersRoute
   '/aog/$id': typeof AogIdRoute
@@ -786,9 +822,11 @@ export interface FileRouteTypes {
     | '/services'
     | '/set-password'
     | '/signup'
+    | '/spares'
     | '/submit-aog'
     | '/subscriber-agreement'
     | '/supplier-terms'
+    | '/tasks'
     | '/team'
     | '/value-summary'
     | '/admin/aircraft'
@@ -797,9 +835,11 @@ export interface FileRouteTypes {
     | '/admin/comms'
     | '/admin/customers'
     | '/admin/data'
+    | '/admin/documents'
     | '/admin/enrolments'
     | '/admin/login'
     | '/admin/parts-requests'
+    | '/admin/reports'
     | '/admin/revenue'
     | '/admin/suppliers'
     | '/aog/$id'
@@ -868,9 +908,11 @@ export interface FileRouteTypes {
     | '/services'
     | '/set-password'
     | '/signup'
+    | '/spares'
     | '/submit-aog'
     | '/subscriber-agreement'
     | '/supplier-terms'
+    | '/tasks'
     | '/team'
     | '/value-summary'
     | '/admin/aircraft'
@@ -879,9 +921,11 @@ export interface FileRouteTypes {
     | '/admin/comms'
     | '/admin/customers'
     | '/admin/data'
+    | '/admin/documents'
     | '/admin/enrolments'
     | '/admin/login'
     | '/admin/parts-requests'
+    | '/admin/reports'
     | '/admin/revenue'
     | '/admin/suppliers'
     | '/aog/$id'
@@ -950,9 +994,11 @@ export interface FileRouteTypes {
     | '/services'
     | '/set-password'
     | '/signup'
+    | '/spares'
     | '/submit-aog'
     | '/subscriber-agreement'
     | '/supplier-terms'
+    | '/tasks'
     | '/team'
     | '/value-summary'
     | '/admin/aircraft'
@@ -961,9 +1007,11 @@ export interface FileRouteTypes {
     | '/admin/comms'
     | '/admin/customers'
     | '/admin/data'
+    | '/admin/documents'
     | '/admin/enrolments'
     | '/admin/login'
     | '/admin/parts-requests'
+    | '/admin/reports'
     | '/admin/revenue'
     | '/admin/suppliers'
     | '/aog/$id'
@@ -1033,9 +1081,11 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   SetPasswordRoute: typeof SetPasswordRoute
   SignupRoute: typeof SignupRoute
+  SparesRoute: typeof SparesRoute
   SubmitAogRoute: typeof SubmitAogRoute
   SubscriberAgreementRoute: typeof SubscriberAgreementRoute
   SupplierTermsRoute: typeof SupplierTermsRoute
+  TasksRoute: typeof TasksRoute
   TeamRoute: typeof TeamRoute
   ValueSummaryRoute: typeof ValueSummaryRoute
   AdminAircraftRoute: typeof AdminAircraftRoute
@@ -1044,9 +1094,11 @@ export interface RootRouteChildren {
   AdminCommsRoute: typeof AdminCommsRoute
   AdminCustomersRoute: typeof AdminCustomersRoute
   AdminDataRoute: typeof AdminDataRoute
+  AdminDocumentsRoute: typeof AdminDocumentsRoute
   AdminEnrolmentsRoute: typeof AdminEnrolmentsRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminPartsRequestsRoute: typeof AdminPartsRequestsRoute
+  AdminReportsRoute: typeof AdminReportsRoute
   AdminRevenueRoute: typeof AdminRevenueRoute
   AdminSuppliersRoute: typeof AdminSuppliersRoute
   BlogAircraftBatteryAogSourcingRoute: typeof BlogAircraftBatteryAogSourcingRoute
@@ -1102,6 +1154,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tasks': {
+      id: '/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof TasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/supplier-terms': {
       id: '/supplier-terms'
       path: '/supplier-terms'
@@ -1121,6 +1180,13 @@ declare module '@tanstack/react-router' {
       path: '/submit-aog'
       fullPath: '/submit-aog'
       preLoaderRoute: typeof SubmitAogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spares': {
+      id: '/spares'
+      path: '/spares'
+      fullPath: '/spares'
+      preLoaderRoute: typeof SparesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signup': {
@@ -1557,6 +1623,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRevenueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/reports': {
+      id: '/admin/reports'
+      path: '/admin/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/parts-requests': {
       id: '/admin/parts-requests'
       path: '/admin/parts-requests'
@@ -1576,6 +1649,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/enrolments'
       fullPath: '/admin/enrolments'
       preLoaderRoute: typeof AdminEnrolmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/documents': {
+      id: '/admin/documents'
+      path: '/admin/documents'
+      fullPath: '/admin/documents'
+      preLoaderRoute: typeof AdminDocumentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/data': {
@@ -1690,9 +1770,11 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   SetPasswordRoute: SetPasswordRoute,
   SignupRoute: SignupRoute,
+  SparesRoute: SparesRoute,
   SubmitAogRoute: SubmitAogRoute,
   SubscriberAgreementRoute: SubscriberAgreementRoute,
   SupplierTermsRoute: SupplierTermsRoute,
+  TasksRoute: TasksRoute,
   TeamRoute: TeamRoute,
   ValueSummaryRoute: ValueSummaryRoute,
   AdminAircraftRoute: AdminAircraftRoute,
@@ -1701,9 +1783,11 @@ const rootRouteChildren: RootRouteChildren = {
   AdminCommsRoute: AdminCommsRoute,
   AdminCustomersRoute: AdminCustomersRoute,
   AdminDataRoute: AdminDataRoute,
+  AdminDocumentsRoute: AdminDocumentsRoute,
   AdminEnrolmentsRoute: AdminEnrolmentsRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminPartsRequestsRoute: AdminPartsRequestsRoute,
+  AdminReportsRoute: AdminReportsRoute,
   AdminRevenueRoute: AdminRevenueRoute,
   AdminSuppliersRoute: AdminSuppliersRoute,
   BlogAircraftBatteryAogSourcingRoute: BlogAircraftBatteryAogSourcingRoute,

@@ -1,5 +1,6 @@
 import {
   boolean,
+  doublePrecision,
   index,
   integer,
   pgEnum,
@@ -239,6 +240,10 @@ export const aircraftDocuments = pgTable(
     documentType: text("document_type").notNull(), // e.g., 'Insurance', 'Registration'
     fileName: text("file_name").notNull(),
     storageKey: text("storage_key").notNull().default(""),
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
+    // Received → Being checked → Customer action needed → Accepted
+    reviewStatus: text("review_status").notNull().default("Received"),
+    reviewNote: text("review_note").notNull().default(""),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [index("aircraft_documents_aircraft_id_idx").on(table.aircraftId)],
@@ -584,3 +589,126 @@ export type SupplierCondition = (typeof supplierConditionEnum.enumValues)[number
 export type NotificationCategory = (typeof notificationCategoryEnum.enumValues)[number];
 export type MessageSenderType = (typeof messageSenderTypeEnum.enumValues)[number];
 export type RfqStatus = (typeof rfqStatusEnum.enumValues)[number];
+
+// ── Planning, tasks, spares (Phase 2–5 plan items) ───────────────────────────
+
+// Dated hours/cycles readings per aircraft component (Airframe, Engine 1, APU…).
+export const aircraftUtilisation = pgTable(
+  "aircraft_utilisation",
+  {
+    id: text("id").primaryKey(),
+    aircraftId: text("aircraft_id").notNull(),
+    userId: text("user_id").notNull(),
+    component: text("component").notNull().default("Airframe"),
+    recordedOn: timestamp("recorded_on", { withTimezone: true }).notNull(),
+    hours: doublePrecision("hours").notNull().default(0),
+    cycles: integer("cycles"),
+    note: text("note").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("aircraft_utilisation_aircraft_id_idx").on(table.aircraftId)],
+);
+
+// Upcoming maintenance requirements entered by the operator / their AMO.
+// A planning aid only — the approved maintenance records stay authoritative.
+export const maintenanceItems = pgTable(
+  "maintenance_items",
+  {
+    id: text("id").primaryKey(),
+    aircraftId: text("aircraft_id").notNull(),
+    userId: text("user_id").notNull(),
+    title: text("title").notNull(),
+    component: text("component").notNull().default("Airframe"),
+    ataChapter: text("ata_chapter").notNull().default(""),
+    partNumber: text("part_number").notNull().default(""),
+    dueDate: timestamp("due_date", { withTimezone: true }),
+    dueHours: doublePrecision("due_hours"),
+    dueCycles: integer("due_cycles"),
+    status: text("status").notNull().default("Open"),
+    notes: text("notes").notNull().default(""),
+    sourcingRequestId: text("sourcing_request_id"),
+    completedAt: timestamp("completed_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("maintenance_items_aircraft_id_idx").on(table.aircraftId)],
+);
+
+export const teamTasks = pgTable(
+  "team_tasks",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull(), // account that owns the task list
+    title: text("title").notNull(),
+    assignee: text("assignee").notNull().default(""),
+    nextAction: text("next_action").notNull().default(""),
+    dueDate: timestamp("due_date", { withTimezone: true }),
+    status: text("status").notNull().default("To do"),
+    aircraftId: text("aircraft_id"),
+    requestId: text("request_id"),
+    completedAt: timestamp("completed_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("team_tasks_user_id_idx").on(table.userId)],
+);
+
+// Step-by-step shipment / customs timeline for a case, kept by the desk.
+export const shipmentEvents = pgTable(
+  "shipment_events",
+  {
+    id: text("id").primaryKey(),
+    requestId: text("request_id").notNull(),
+    stage: text("stage").notNull(),
+    location: text("location").notNull().default(""),
+    note: text("note").notNull().default(""),
+    occurredAt: timestamp("occurred_at", { withTimezone: true }).notNull(),
+    createdByUserId: text("created_by_user_id").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("shipment_events_request_id_idx").on(table.requestId)],
+);
+
+export const spareComponents = pgTable(
+  "spare_components",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    partNumber: text("part_number").notNull(),
+    serialNumber: text("serial_number").notNull().default(""),
+    description: text("description").notNull().default(""),
+    aircraftType: text("aircraft_type").notNull().default(""),
+    location: text("location").notNull().default(""),
+    status: text("status").notNull().default("Serviceable"),
+    traceDocs: text("trace_docs").notNull().default(""),
+    notes: text("notes").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("spare_components_user_id_idx").on(table.userId)],
+);
+
+export const spareComponentEvents = pgTable(
+  "spare_component_events",
+  {
+    id: text("id").primaryKey(),
+    componentId: text("component_id").notNull(),
+    event: text("event").notNull(),
+    note: text("note").notNull().default(""),
+    occurredAt: timestamp("occurred_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("spare_component_events_component_id_idx").on(table.componentId)],
+);
+
+// Parts Aircraft Program offers publicly on the website parts list.
+export const websiteParts = pgTable("website_parts", {
+  id: text("id").primaryKey(),
+  partNumber: text("part_number").notNull(),
+  description: text("description").notNull().default(""),
+  aircraftTypes: text("aircraft_types").notNull().default(""),
+  condition: text("condition").notNull().default(""),
+  certStatus: text("cert_status").notNull().default(""),
+  quantity: integer("quantity").notNull().default(1),
+  location: text("location").notNull().default(""),
+  published: boolean("published").notNull().default(false),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
