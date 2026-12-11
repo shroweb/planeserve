@@ -108,6 +108,7 @@ const adminSections: { title: string; items: NavItem[] }[] = [
     items: [
       { to: "/admin/data", label: "AOG Risk Signals", icon: GaugeIcon },
       { to: "/admin/amo", label: "AMO Network", icon: NetworkIcon },
+      { to: "/admin/website-parts", label: "Website parts", icon: PartIcon },
     ],
   },
 ];

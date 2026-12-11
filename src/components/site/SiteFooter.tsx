@@ -27,6 +27,8 @@ export function SiteFooter() {
               { to: "/services", label: "Services" },
               { to: "/parts-sourcing", label: "Parts Sourcing Desk" },
               { to: "/parts-passport", label: "Parts Passport" },
+              { to: "/parts-list", label: "Parts in stock" },
+              { to: "/aog-support", label: "AOG support by airport" },
               { to: "/parts-sourcing", label: "Surplus Inventory Purchasing" },
               { to: "/pricing", label: "Pricing" },
               { to: "/enrol", label: "Enrol aircraft" },
@@ -82,7 +84,10 @@ export function SiteFooter() {
                 { to: "/contact", label: "Contact" },
               ].map((i) => (
                 <li key={i.label}>
-                  <Link to={i.to} className="text-sm text-white/55 hover:text-white transition-colors">
+                  <Link
+                    to={i.to}
+                    className="text-sm text-white/55 hover:text-white transition-colors"
+                  >
                     {i.label}
                   </Link>
                 </li>

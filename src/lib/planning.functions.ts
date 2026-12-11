@@ -3,12 +3,8 @@
 // performance, Parts Passport, spares, pre-positioning and the website parts list.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import {
-  loadServerAuth,
-  currentUser,
-  currentAdmin,
-  assertOwnsAircraft,
-} from "@/lib/app.functions";
+import { loadServerAuth, currentUser, currentAdmin, assertOwnsAircraft } from "@/lib/app.functions";
+import { partSlug } from "@/lib/website-parts";
 
 const iso = (d: Date | null | undefined) => (d ? d.toISOString() : null);
 const optDate = z
@@ -91,16 +87,14 @@ export const getAircraftPlanning = createServerFn({ method: "GET" })
         .orderBy(asc(schema.maintenanceItems.dueDate)),
     ]);
     return {
-      utilisation: util.map(
-        (u): UtilisationRecord => ({
-          id: u.id,
-          component: u.component,
-          recordedOn: u.recordedOn.toISOString(),
-          hours: u.hours,
-          cycles: u.cycles,
-          note: u.note,
-        }),
-      ),
+      utilisation: util.map((u): UtilisationRecord => ({
+        id: u.id,
+        component: u.component,
+        recordedOn: u.recordedOn.toISOString(),
+        hours: u.hours,
+        cycles: u.cycles,
+        note: u.note,
+      })),
       items: items.map(toMaintenanceRecord),
     };
   });
@@ -421,14 +415,12 @@ export const getTasks = createServerFn({ method: "GET" }).handler(async () => {
   ]);
   return {
     me: user.name,
-    tasks: tasks.map(
-      (t): TaskRecord => ({
-        ...t,
-        dueDate: iso(t.dueDate),
-        completedAt: iso(t.completedAt),
-        createdAt: t.createdAt.toISOString(),
-      }),
-    ),
+    tasks: tasks.map((t): TaskRecord => ({
+      ...t,
+      dueDate: iso(t.dueDate),
+      completedAt: iso(t.completedAt),
+      createdAt: t.createdAt.toISOString(),
+    })),
     people: [user.name, ...members.map((m) => m.name)].filter(Boolean),
     aircraft,
     cases: cases.filter((c) => !["Resolved", "Cancelled"].includes(c.status)),
@@ -462,7 +454,9 @@ export const saveTask = createServerFn({ method: "POST" })
       return { id };
     }
     const taskId = newId("task");
-    await db.insert(schema.teamTasks).values({ id: taskId, userId: user.id, ...fields, completedAt });
+    await db
+      .insert(schema.teamTasks)
+      .values({ id: taskId, userId: user.id, ...fields, completedAt });
     return { id: taskId };
   });
 
@@ -504,15 +498,13 @@ export const getShipmentEvents = createServerFn({ method: "GET" })
       .from(schema.shipmentEvents)
       .where(eq(schema.shipmentEvents.requestId, data.requestId))
       .orderBy(asc(schema.shipmentEvents.occurredAt));
-    return rows.map(
-      (r): ShipmentEventRecord => ({
-        id: r.id,
-        stage: r.stage,
-        location: r.location,
-        note: r.note,
-        occurredAt: r.occurredAt.toISOString(),
-      }),
-    );
+    return rows.map((r): ShipmentEventRecord => ({
+      id: r.id,
+      stage: r.stage,
+      location: r.location,
+      note: r.note,
+      occurredAt: r.occurredAt.toISOString(),
+    }));
   });
 
 export const addShipmentEvent = createServerFn({ method: "POST" })
@@ -601,7 +593,10 @@ export const getAdminReports = createServerFn({ method: "GET" }).handler(async (
     const list = byRequest.get(r.id) ?? [];
     for (let i = 0; i < list.length - 1; i++) {
       const mins = (list[i + 1].at.getTime() - list[i].at.getTime()) / 60000;
-      if (mins >= 0) (stageMins.get(list[i].status) ?? stageMins.set(list[i].status, []).get(list[i].status)!).push(mins);
+      if (mins >= 0)
+        (
+          stageMins.get(list[i].status) ?? stageMins.set(list[i].status, []).get(list[i].status)!
+        ).push(mins);
     }
     const last = list[list.length - 1];
     if (last && !["Resolved", "Cancelled"].includes(r.status)) {
@@ -644,9 +639,7 @@ export const getAdminReports = createServerFn({ method: "GET" }).handler(async (
     .map((s) => {
       const theirs = rfqs.filter((r) => r.supplierCompanyId === s.id);
       const replied = theirs.filter((r) => r.respondedAt);
-      const replyMins = replied.map(
-        (r) => (r.respondedAt!.getTime() - r.sentAt.getTime()) / 60000,
-      );
+      const replyMins = replied.map((r) => (r.respondedAt!.getTime() - r.sentAt.getTime()) / 60000);
       const theirQuotes = quotes.filter((q) => q.supplierName === s.name);
       return {
         id: s.id,
@@ -698,7 +691,10 @@ export const getPartsPassport = createServerFn({ method: "GET" })
     const ids = cases.map((c) => c.id);
     const [quotes, attachments] = ids.length
       ? await Promise.all([
-          db.select().from(schema.supplierQuotes).where(inArray(schema.supplierQuotes.requestId, ids)),
+          db
+            .select()
+            .from(schema.supplierQuotes)
+            .where(inArray(schema.supplierQuotes.requestId, ids)),
           db
             .select()
             .from(schema.aogRequestAttachments)
@@ -759,28 +755,26 @@ export const getSpares = createServerFn({ method: "GET" }).handler(async () => {
         )
         .orderBy(desc(schema.spareComponentEvents.occurredAt))
     : [];
-  return spares.map(
-    (s): SpareRecord => ({
-      id: s.id,
-      partNumber: s.partNumber,
-      serialNumber: s.serialNumber,
-      description: s.description,
-      aircraftType: s.aircraftType,
-      location: s.location,
-      status: s.status,
-      traceDocs: s.traceDocs,
-      notes: s.notes,
-      updatedAt: s.updatedAt.toISOString(),
-      events: events
-        .filter((e) => e.componentId === s.id)
-        .map((e) => ({
-          id: e.id,
-          event: e.event,
-          note: e.note,
-          occurredAt: e.occurredAt.toISOString(),
-        })),
-    }),
-  );
+  return spares.map((s): SpareRecord => ({
+    id: s.id,
+    partNumber: s.partNumber,
+    serialNumber: s.serialNumber,
+    description: s.description,
+    aircraftType: s.aircraftType,
+    location: s.location,
+    status: s.status,
+    traceDocs: s.traceDocs,
+    notes: s.notes,
+    updatedAt: s.updatedAt.toISOString(),
+    events: events
+      .filter((e) => e.componentId === s.id)
+      .map((e) => ({
+        id: e.id,
+        event: e.event,
+        note: e.note,
+        occurredAt: e.occurredAt.toISOString(),
+      })),
+  }));
 });
 
 export const saveSpare = createServerFn({ method: "POST" })
@@ -812,7 +806,8 @@ export const saveSpare = createServerFn({ method: "POST" })
         .set({ ...fields, updatedAt: new Date() })
         .where(eq(schema.spareComponents.id, id));
       const changes: string[] = [];
-      if (before.status !== fields.status) changes.push(`Status: ${before.status} → ${fields.status}`);
+      if (before.status !== fields.status)
+        changes.push(`Status: ${before.status} → ${fields.status}`);
       if (before.location !== fields.location)
         changes.push(`Moved: ${before.location || "—"} → ${fields.location || "—"}`);
       if (changes.length) {
@@ -866,7 +861,9 @@ export const deleteSpare = createServerFn({ method: "POST" })
     const { eq, and, db, schema } = await loadServerAuth();
     const deleted = await db
       .delete(schema.spareComponents)
-      .where(and(eq(schema.spareComponents.id, data.id), eq(schema.spareComponents.userId, user.id)))
+      .where(
+        and(eq(schema.spareComponents.id, data.id), eq(schema.spareComponents.userId, user.id)),
+      )
       .returning({ id: schema.spareComponents.id });
     if (deleted.length) {
       await db
@@ -975,21 +972,59 @@ const toWebsitePart = (p: WebsitePartRecord & Record<string, unknown>): WebsiteP
   published: p.published,
 });
 
-export const getPublishedParts = createServerFn({ method: "GET" }).handler(async () => {
-  const { eq, asc, db, schema } = await loadServerAuth();
-  const rows = await db
-    .select()
-    .from(schema.websiteParts)
-    .where(eq(schema.websiteParts.published, true))
-    .orderBy(asc(schema.websiteParts.partNumber));
-  // Location is internal; don't publish it.
-  return rows.map((r) => ({ ...toWebsitePart(r), location: "" }));
-});
+async function loadPublishedParts() {
+  try {
+    const { eq, asc, db, schema } = await loadServerAuth();
+    const rows = await db
+      .select()
+      .from(schema.websiteParts)
+      .where(eq(schema.websiteParts.published, true))
+      .orderBy(asc(schema.websiteParts.partNumber));
+    // Location is internal; don't publish it.
+    return rows.map((r) => ({
+      ...toWebsitePart(r),
+      location: "",
+      updatedAt: iso(r.updatedAt),
+    }));
+  } catch (err) {
+    // Public pages must not break if the table is missing or the database is down.
+    console.error("[website-parts] could not load published parts", err);
+    return [];
+  }
+}
+
+export const getPublishedParts = createServerFn({ method: "GET" }).handler(() =>
+  loadPublishedParts(),
+);
+
+export const getPublishedPart = createServerFn({ method: "GET" })
+  .inputValidator(z.object({ slug: z.string().min(1).max(120) }))
+  .handler(async ({ data }) => {
+    const parts = await loadPublishedParts();
+    const part = parts.find((p) => partSlug(p.partNumber) === data.slug.toLowerCase());
+    if (!part) return null;
+    const related = parts
+      .filter((p) => p.id !== part.id)
+      .map((p) => ({
+        p,
+        score: p.aircraftTypes
+          .toLowerCase()
+          .split(/[,/;]+/)
+          .filter((t) => t.trim() && part.aircraftTypes.toLowerCase().includes(t.trim())).length,
+      }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 6)
+      .map(({ p }) => p);
+    return { part, related };
+  });
 
 export const getWebsitePartsAdmin = createServerFn({ method: "GET" }).handler(async () => {
   await currentAdmin();
   const { desc, db, schema } = await loadServerAuth();
-  const rows = await db.select().from(schema.websiteParts).orderBy(desc(schema.websiteParts.updatedAt));
+  const rows = await db
+    .select()
+    .from(schema.websiteParts)
+    .orderBy(desc(schema.websiteParts.updatedAt));
   return rows.map(toWebsitePart);
 });
 

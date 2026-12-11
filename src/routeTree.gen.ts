@@ -9,257 +9,103 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ValueSummaryRouteImport } from './routes/value-summary'
-import { Route as TeamRouteImport } from './routes/team'
-import { Route as TasksRouteImport } from './routes/tasks'
-import { Route as SupplierTermsRouteImport } from './routes/supplier-terms'
-import { Route as SubscriberAgreementRouteImport } from './routes/subscriber-agreement'
-import { Route as SubmitAogRouteImport } from './routes/submit-aog'
-import { Route as SparesRouteImport } from './routes/spares'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as SetPasswordRouteImport } from './routes/set-password'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as PrePositioningRouteImport } from './routes/pre-positioning'
-import { Route as PartsSourcingRouteImport } from './routes/parts-sourcing'
-import { Route as PartsPassportRouteImport } from './routes/parts-passport'
-import { Route as PartsIntelligenceRouteImport } from './routes/parts-intelligence'
-import { Route as NotificationsRouteImport } from './routes/notifications'
-import { Route as MessagesRouteImport } from './routes/messages'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as HowItWorksRouteImport } from './routes/how-it-works'
-import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
-import { Route as FleetNetworkRouteImport } from './routes/fleet-network'
-import { Route as EnrolRouteImport } from './routes/enrol'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as BrandGuidelinesRouteImport } from './routes/brand-guidelines'
-import { Route as BillingRouteImport } from './routes/billing'
-import { Route as AogRiskIndexRouteImport } from './routes/aog-risk-index'
-import { Route as AogRequestRouteImport } from './routes/aog-request'
-import { Route as AogCasesRouteImport } from './routes/aog-cases'
-import { Route as AogRouteImport } from './routes/aog'
-import { Route as AircraftRouteImport } from './routes/aircraft'
-import { Route as AccountRouteImport } from './routes/account'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SupplierIndexRouteImport } from './routes/supplier/index'
-import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as AircraftRouteImport } from './routes/aircraft'
+import { Route as AogRouteImport } from './routes/aog'
+import { Route as AogCasesRouteImport } from './routes/aog-cases'
+import { Route as AogRequestRouteImport } from './routes/aog-request'
+import { Route as AogRiskIndexRouteImport } from './routes/aog-risk-index'
+import { Route as BillingRouteImport } from './routes/billing'
+import { Route as BrandGuidelinesRouteImport } from './routes/brand-guidelines'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as EnrolRouteImport } from './routes/enrol'
+import { Route as FleetNetworkRouteImport } from './routes/fleet-network'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MessagesRouteImport } from './routes/messages'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as PartsIntelligenceRouteImport } from './routes/parts-intelligence'
+import { Route as PartsPassportRouteImport } from './routes/parts-passport'
+import { Route as PartsSourcingRouteImport } from './routes/parts-sourcing'
+import { Route as PrePositioningRouteImport } from './routes/pre-positioning'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SetPasswordRouteImport } from './routes/set-password'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as SitemapPartsDotxmlRouteImport } from './routes/sitemap-parts[.]xml'
+import { Route as SparesRouteImport } from './routes/spares'
+import { Route as SubmitAogRouteImport } from './routes/submit-aog'
+import { Route as SubscriberAgreementRouteImport } from './routes/subscriber-agreement'
+import { Route as SupplierTermsRouteImport } from './routes/supplier-terms'
+import { Route as TasksRouteImport } from './routes/tasks'
+import { Route as TeamRouteImport } from './routes/team'
+import { Route as ValueSummaryRouteImport } from './routes/value-summary'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
-import { Route as SuppliersApplyRouteImport } from './routes/suppliers/apply'
-import { Route as SupplierQuoteHistoryRouteImport } from './routes/supplier/quote-history'
-import { Route as SupplierProfileRouteImport } from './routes/supplier/profile'
-import { Route as SupplierLoginRouteImport } from './routes/supplier/login'
-import { Route as PartsAirframeRouteImport } from './routes/parts.$airframe'
-import { Route as BlogWhatDoesAogMeanInAviationRouteImport } from './routes/blog/what-does-aog-mean-in-aviation'
-import { Route as BlogRotableVsExpendableAircraftPartsRouteImport } from './routes/blog/rotable-vs-expendable-aircraft-parts'
-import { Route as BlogRetainedAogProcurementRouteImport } from './routes/blog/retained-aog-procurement'
-import { Route as BlogPrivateJetAogPreventionRouteImport } from './routes/blog/private-jet-aog-prevention'
-import { Route as BlogPmaVsOemAircraftPartsRouteImport } from './routes/blog/pma-vs-oem-aircraft-parts'
-import { Route as BlogMelDeferralAndAogRouteImport } from './routes/blog/mel-deferral-and-aog'
-import { Route as BlogKingAirAogPartsGuideRouteImport } from './routes/blog/king-air-aog-parts-guide'
-import { Route as BlogHelicopterAogPartsSupportRouteImport } from './routes/blog/helicopter-aog-parts-support'
-import { Route as BlogFalconAogPartsGuideRouteImport } from './routes/blog/falcon-aog-parts-guide'
-import { Route as BlogEasaForm1VsFaa81303RouteImport } from './routes/blog/easa-form-1-vs-faa-8130-3'
-import { Route as BlogDigitalPartsPassportResaleValueRouteImport } from './routes/blog/digital-parts-passport-resale-value'
-import { Route as BlogCostOfAogRouteImport } from './routes/blog/cost-of-aog'
-import { Route as BlogCitationAogPartsGuideRouteImport } from './routes/blog/citation-aog-parts-guide'
-import { Route as BlogChallengerAogPartsGuideRouteImport } from './routes/blog/challenger-aog-parts-guide'
-import { Route as BlogAviationSpeedTapeRouteImport } from './routes/blog/aviation-speed-tape'
-import { Route as BlogAviationSealantsGuideRouteImport } from './routes/blog/aviation-sealants-guide'
-import { Route as BlogAogResponseChecklistRouteImport } from './routes/blog/aog-response-checklist'
-import { Route as BlogAogLogisticsRouteImport } from './routes/blog/aog-logistics'
-import { Route as BlogAogDeskVsPartsBrokerRouteImport } from './routes/blog/aog-desk-vs-parts-broker'
-import { Route as BlogHowToSubmitAnAogRequestRouteImport } from './routes/blog/how-to-submit-an-aog-request'
-import { Route as Blog247AogDeskFirstHourRouteImport } from './routes/blog/24-7-aog-desk-first-hour'
-import { Route as BlogAogPartNumberSearchRouteImport } from './routes/blog/aog-part-number-search'
-import { Route as BlogAogCustomsClearanceForAircraftPartsRouteImport } from './routes/blog/aog-customs-clearance-for-aircraft-parts'
-import { Route as BlogAircraftPartsTraceabilityRouteImport } from './routes/blog/aircraft-parts-traceability'
-import { Route as BlogAircraftPartsExchangeVsPurchaseRouteImport } from './routes/blog/aircraft-parts-exchange-vs-purchase'
-import { Route as BlogAircraftBatteryAogSourcingRouteImport } from './routes/blog/aircraft-battery-aog-sourcing'
-import { Route as AogIdRouteImport } from './routes/aog.$id'
-import { Route as AdminSuppliersRouteImport } from './routes/admin/suppliers'
-import { Route as AdminRevenueRouteImport } from './routes/admin/revenue'
-import { Route as AdminReportsRouteImport } from './routes/admin/reports'
-import { Route as AdminPartsRequestsRouteImport } from './routes/admin/parts-requests'
-import { Route as AdminLoginRouteImport } from './routes/admin/login'
-import { Route as AdminEnrolmentsRouteImport } from './routes/admin/enrolments'
-import { Route as AdminDocumentsRouteImport } from './routes/admin/documents'
-import { Route as AdminDataRouteImport } from './routes/admin/data'
-import { Route as AdminCustomersRouteImport } from './routes/admin/customers'
-import { Route as AdminCommsRouteImport } from './routes/admin/comms'
-import { Route as AdminAogRouteImport } from './routes/admin/aog'
-import { Route as AdminAmoRouteImport } from './routes/admin/amo'
 import { Route as AdminAircraftRouteImport } from './routes/admin/aircraft'
-import { Route as ApiV1SplatRouteImport } from './routes/api/v1/$'
-import { Route as ApiStripeWebhookRouteImport } from './routes/api/stripe/webhook'
-import { Route as ApiFilesIdRouteImport } from './routes/api/files/$id'
+import { Route as AdminAmoRouteImport } from './routes/admin/amo'
+import { Route as AdminAogRouteImport } from './routes/admin/aog'
+import { Route as AdminCommsRouteImport } from './routes/admin/comms'
+import { Route as AdminCustomersRouteImport } from './routes/admin/customers'
+import { Route as AdminDataRouteImport } from './routes/admin/data'
+import { Route as AdminDocumentsRouteImport } from './routes/admin/documents'
+import { Route as AdminEnrolmentsRouteImport } from './routes/admin/enrolments'
+import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as AdminPartsRequestsRouteImport } from './routes/admin/parts-requests'
+import { Route as AdminReportsRouteImport } from './routes/admin/reports'
+import { Route as AdminRevenueRouteImport } from './routes/admin/revenue'
+import { Route as AdminSuppliersRouteImport } from './routes/admin/suppliers'
+import { Route as AdminWebsitePartsRouteImport } from './routes/admin/website-parts'
+import { Route as AogSupportIndexRouteImport } from './routes/aog-support/index'
+import { Route as AogSupportAirportRouteImport } from './routes/aog-support/$airport'
+import { Route as AogIdRouteImport } from './routes/aog.$id'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as Blog247AogDeskFirstHourRouteImport } from './routes/blog/24-7-aog-desk-first-hour'
+import { Route as BlogAircraftBatteryAogSourcingRouteImport } from './routes/blog/aircraft-battery-aog-sourcing'
+import { Route as BlogAircraftPartsExchangeVsPurchaseRouteImport } from './routes/blog/aircraft-parts-exchange-vs-purchase'
+import { Route as BlogAircraftPartsTraceabilityRouteImport } from './routes/blog/aircraft-parts-traceability'
+import { Route as BlogAogCustomsClearanceForAircraftPartsRouteImport } from './routes/blog/aog-customs-clearance-for-aircraft-parts'
+import { Route as BlogAogDeskVsPartsBrokerRouteImport } from './routes/blog/aog-desk-vs-parts-broker'
+import { Route as BlogAogLogisticsRouteImport } from './routes/blog/aog-logistics'
+import { Route as BlogAogPartNumberSearchRouteImport } from './routes/blog/aog-part-number-search'
+import { Route as BlogAogResponseChecklistRouteImport } from './routes/blog/aog-response-checklist'
+import { Route as BlogAviationSealantsGuideRouteImport } from './routes/blog/aviation-sealants-guide'
+import { Route as BlogAviationSpeedTapeRouteImport } from './routes/blog/aviation-speed-tape'
+import { Route as BlogChallengerAogPartsGuideRouteImport } from './routes/blog/challenger-aog-parts-guide'
+import { Route as BlogCitationAogPartsGuideRouteImport } from './routes/blog/citation-aog-parts-guide'
+import { Route as BlogCostOfAogRouteImport } from './routes/blog/cost-of-aog'
+import { Route as BlogDigitalPartsPassportResaleValueRouteImport } from './routes/blog/digital-parts-passport-resale-value'
+import { Route as BlogEasaForm1VsFaa81303RouteImport } from './routes/blog/easa-form-1-vs-faa-8130-3'
+import { Route as BlogFalconAogPartsGuideRouteImport } from './routes/blog/falcon-aog-parts-guide'
+import { Route as BlogHelicopterAogPartsSupportRouteImport } from './routes/blog/helicopter-aog-parts-support'
+import { Route as BlogHowToSubmitAnAogRequestRouteImport } from './routes/blog/how-to-submit-an-aog-request'
+import { Route as BlogKingAirAogPartsGuideRouteImport } from './routes/blog/king-air-aog-parts-guide'
+import { Route as BlogMelDeferralAndAogRouteImport } from './routes/blog/mel-deferral-and-aog'
+import { Route as BlogPmaVsOemAircraftPartsRouteImport } from './routes/blog/pma-vs-oem-aircraft-parts'
+import { Route as BlogPrivateJetAogPreventionRouteImport } from './routes/blog/private-jet-aog-prevention'
+import { Route as BlogRetainedAogProcurementRouteImport } from './routes/blog/retained-aog-procurement'
+import { Route as BlogRotableVsExpendableAircraftPartsRouteImport } from './routes/blog/rotable-vs-expendable-aircraft-parts'
+import { Route as BlogWhatDoesAogMeanInAviationRouteImport } from './routes/blog/what-does-aog-mean-in-aviation'
+import { Route as PartsListIndexRouteImport } from './routes/parts-list/index'
+import { Route as PartsListPnRouteImport } from './routes/parts-list/$pn'
+import { Route as PartsAirframeRouteImport } from './routes/parts.$airframe'
+import { Route as SupplierIndexRouteImport } from './routes/supplier/index'
+import { Route as SupplierLoginRouteImport } from './routes/supplier/login'
+import { Route as SupplierProfileRouteImport } from './routes/supplier/profile'
+import { Route as SupplierQuoteHistoryRouteImport } from './routes/supplier/quote-history'
+import { Route as SuppliersApplyRouteImport } from './routes/suppliers/apply'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiFilesIdRouteImport } from './routes/api/files/$id'
+import { Route as ApiStripeWebhookRouteImport } from './routes/api/stripe/webhook'
+import { Route as ApiV1SplatRouteImport } from './routes/api/v1/$'
 
-const ValueSummaryRoute = ValueSummaryRouteImport.update({
-  id: '/value-summary',
-  path: '/value-summary',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TeamRoute = TeamRouteImport.update({
-  id: '/team',
-  path: '/team',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TasksRoute = TasksRouteImport.update({
-  id: '/tasks',
-  path: '/tasks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SupplierTermsRoute = SupplierTermsRouteImport.update({
-  id: '/supplier-terms',
-  path: '/supplier-terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SubscriberAgreementRoute = SubscriberAgreementRouteImport.update({
-  id: '/subscriber-agreement',
-  path: '/subscriber-agreement',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SubmitAogRoute = SubmitAogRouteImport.update({
-  id: '/submit-aog',
-  path: '/submit-aog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SparesRoute = SparesRouteImport.update({
-  id: '/spares',
-  path: '/spares',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SetPasswordRoute = SetPasswordRouteImport.update({
-  id: '/set-password',
-  path: '/set-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrePositioningRoute = PrePositioningRouteImport.update({
-  id: '/pre-positioning',
-  path: '/pre-positioning',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PartsSourcingRoute = PartsSourcingRouteImport.update({
-  id: '/parts-sourcing',
-  path: '/parts-sourcing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PartsPassportRoute = PartsPassportRouteImport.update({
-  id: '/parts-passport',
-  path: '/parts-passport',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PartsIntelligenceRoute = PartsIntelligenceRouteImport.update({
-  id: '/parts-intelligence',
-  path: '/parts-intelligence',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NotificationsRoute = NotificationsRouteImport.update({
-  id: '/notifications',
-  path: '/notifications',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MessagesRoute = MessagesRouteImport.update({
-  id: '/messages',
-  path: '/messages',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HowItWorksRoute = HowItWorksRouteImport.update({
-  id: '/how-it-works',
-  path: '/how-it-works',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FleetNetworkRoute = FleetNetworkRouteImport.update({
-  id: '/fleet-network',
-  path: '/fleet-network',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnrolRoute = EnrolRouteImport.update({
-  id: '/enrol',
-  path: '/enrol',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BrandGuidelinesRoute = BrandGuidelinesRouteImport.update({
-  id: '/brand-guidelines',
-  path: '/brand-guidelines',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BillingRoute = BillingRouteImport.update({
-  id: '/billing',
-  path: '/billing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AogRiskIndexRoute = AogRiskIndexRouteImport.update({
-  id: '/aog-risk-index',
-  path: '/aog-risk-index',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AogRequestRoute = AogRequestRouteImport.update({
-  id: '/aog-request',
-  path: '/aog-request',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AogCasesRoute = AogCasesRouteImport.update({
-  id: '/aog-cases',
-  path: '/aog-cases',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AogRoute = AogRouteImport.update({
-  id: '/aog',
-  path: '/aog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AircraftRoute = AircraftRouteImport.update({
-  id: '/aircraft',
-  path: '/aircraft',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -267,19 +113,174 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SupplierIndexRoute = SupplierIndexRouteImport.update({
-  id: '/supplier/',
-  path: '/supplier/',
+const AircraftRoute = AircraftRouteImport.update({
+  id: '/aircraft',
+  path: '/aircraft',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogIndexRoute = BlogIndexRouteImport.update({
-  id: '/blog/',
-  path: '/blog/',
+const AogRoute = AogRouteImport.update({
+  id: '/aog',
+  path: '/aog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AogCasesRoute = AogCasesRouteImport.update({
+  id: '/aog-cases',
+  path: '/aog-cases',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AogRequestRoute = AogRequestRouteImport.update({
+  id: '/aog-request',
+  path: '/aog-request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AogRiskIndexRoute = AogRiskIndexRouteImport.update({
+  id: '/aog-risk-index',
+  path: '/aog-risk-index',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BillingRoute = BillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandGuidelinesRoute = BrandGuidelinesRouteImport.update({
+  id: '/brand-guidelines',
+  path: '/brand-guidelines',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnrolRoute = EnrolRouteImport.update({
+  id: '/enrol',
+  path: '/enrol',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FleetNetworkRoute = FleetNetworkRouteImport.update({
+  id: '/fleet-network',
+  path: '/fleet-network',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MessagesRoute = MessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartsIntelligenceRoute = PartsIntelligenceRouteImport.update({
+  id: '/parts-intelligence',
+  path: '/parts-intelligence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartsPassportRoute = PartsPassportRouteImport.update({
+  id: '/parts-passport',
+  path: '/parts-passport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartsSourcingRoute = PartsSourcingRouteImport.update({
+  id: '/parts-sourcing',
+  path: '/parts-sourcing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrePositioningRoute = PrePositioningRouteImport.update({
+  id: '/pre-positioning',
+  path: '/pre-positioning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SetPasswordRoute = SetPasswordRouteImport.update({
+  id: '/set-password',
+  path: '/set-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapPartsDotxmlRoute = SitemapPartsDotxmlRouteImport.update({
+  id: '/sitemap-parts.xml',
+  path: '/sitemap-parts.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SparesRoute = SparesRouteImport.update({
+  id: '/spares',
+  path: '/spares',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubmitAogRoute = SubmitAogRouteImport.update({
+  id: '/submit-aog',
+  path: '/submit-aog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubscriberAgreementRoute = SubscriberAgreementRouteImport.update({
+  id: '/subscriber-agreement',
+  path: '/subscriber-agreement',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupplierTermsRoute = SupplierTermsRouteImport.update({
+  id: '/supplier-terms',
+  path: '/supplier-terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasksRoute = TasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ValueSummaryRoute = ValueSummaryRouteImport.update({
+  id: '/value-summary',
+  path: '/value-summary',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -287,167 +288,105 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/admin/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SuppliersApplyRoute = SuppliersApplyRouteImport.update({
-  id: '/suppliers/apply',
-  path: '/suppliers/apply',
+const AdminAircraftRoute = AdminAircraftRouteImport.update({
+  id: '/admin/aircraft',
+  path: '/admin/aircraft',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SupplierQuoteHistoryRoute = SupplierQuoteHistoryRouteImport.update({
-  id: '/supplier/quote-history',
-  path: '/supplier/quote-history',
+const AdminAmoRoute = AdminAmoRouteImport.update({
+  id: '/admin/amo',
+  path: '/admin/amo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SupplierProfileRoute = SupplierProfileRouteImport.update({
-  id: '/supplier/profile',
-  path: '/supplier/profile',
+const AdminAogRoute = AdminAogRouteImport.update({
+  id: '/admin/aog',
+  path: '/admin/aog',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SupplierLoginRoute = SupplierLoginRouteImport.update({
-  id: '/supplier/login',
-  path: '/supplier/login',
+const AdminCommsRoute = AdminCommsRouteImport.update({
+  id: '/admin/comms',
+  path: '/admin/comms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PartsAirframeRoute = PartsAirframeRouteImport.update({
-  id: '/parts/$airframe',
-  path: '/parts/$airframe',
+const AdminCustomersRoute = AdminCustomersRouteImport.update({
+  id: '/admin/customers',
+  path: '/admin/customers',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogWhatDoesAogMeanInAviationRoute =
-  BlogWhatDoesAogMeanInAviationRouteImport.update({
-    id: '/blog/what-does-aog-mean-in-aviation',
-    path: '/blog/what-does-aog-mean-in-aviation',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogRotableVsExpendableAircraftPartsRoute =
-  BlogRotableVsExpendableAircraftPartsRouteImport.update({
-    id: '/blog/rotable-vs-expendable-aircraft-parts',
-    path: '/blog/rotable-vs-expendable-aircraft-parts',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogRetainedAogProcurementRoute =
-  BlogRetainedAogProcurementRouteImport.update({
-    id: '/blog/retained-aog-procurement',
-    path: '/blog/retained-aog-procurement',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogPrivateJetAogPreventionRoute =
-  BlogPrivateJetAogPreventionRouteImport.update({
-    id: '/blog/private-jet-aog-prevention',
-    path: '/blog/private-jet-aog-prevention',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogPmaVsOemAircraftPartsRoute =
-  BlogPmaVsOemAircraftPartsRouteImport.update({
-    id: '/blog/pma-vs-oem-aircraft-parts',
-    path: '/blog/pma-vs-oem-aircraft-parts',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogMelDeferralAndAogRoute = BlogMelDeferralAndAogRouteImport.update({
-  id: '/blog/mel-deferral-and-aog',
-  path: '/blog/mel-deferral-and-aog',
+const AdminDataRoute = AdminDataRouteImport.update({
+  id: '/admin/data',
+  path: '/admin/data',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogKingAirAogPartsGuideRoute =
-  BlogKingAirAogPartsGuideRouteImport.update({
-    id: '/blog/king-air-aog-parts-guide',
-    path: '/blog/king-air-aog-parts-guide',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogHelicopterAogPartsSupportRoute =
-  BlogHelicopterAogPartsSupportRouteImport.update({
-    id: '/blog/helicopter-aog-parts-support',
-    path: '/blog/helicopter-aog-parts-support',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogFalconAogPartsGuideRoute = BlogFalconAogPartsGuideRouteImport.update({
-  id: '/blog/falcon-aog-parts-guide',
-  path: '/blog/falcon-aog-parts-guide',
+const AdminDocumentsRoute = AdminDocumentsRouteImport.update({
+  id: '/admin/documents',
+  path: '/admin/documents',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogEasaForm1VsFaa81303Route = BlogEasaForm1VsFaa81303RouteImport.update({
-  id: '/blog/easa-form-1-vs-faa-8130-3',
-  path: '/blog/easa-form-1-vs-faa-8130-3',
+const AdminEnrolmentsRoute = AdminEnrolmentsRouteImport.update({
+  id: '/admin/enrolments',
+  path: '/admin/enrolments',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogDigitalPartsPassportResaleValueRoute =
-  BlogDigitalPartsPassportResaleValueRouteImport.update({
-    id: '/blog/digital-parts-passport-resale-value',
-    path: '/blog/digital-parts-passport-resale-value',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogCostOfAogRoute = BlogCostOfAogRouteImport.update({
-  id: '/blog/cost-of-aog',
-  path: '/blog/cost-of-aog',
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogCitationAogPartsGuideRoute =
-  BlogCitationAogPartsGuideRouteImport.update({
-    id: '/blog/citation-aog-parts-guide',
-    path: '/blog/citation-aog-parts-guide',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogChallengerAogPartsGuideRoute =
-  BlogChallengerAogPartsGuideRouteImport.update({
-    id: '/blog/challenger-aog-parts-guide',
-    path: '/blog/challenger-aog-parts-guide',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogAviationSpeedTapeRoute = BlogAviationSpeedTapeRouteImport.update({
-  id: '/blog/aviation-speed-tape',
-  path: '/blog/aviation-speed-tape',
+const AdminPartsRequestsRoute = AdminPartsRequestsRouteImport.update({
+  id: '/admin/parts-requests',
+  path: '/admin/parts-requests',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogAviationSealantsGuideRoute =
-  BlogAviationSealantsGuideRouteImport.update({
-    id: '/blog/aviation-sealants-guide',
-    path: '/blog/aviation-sealants-guide',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogAogResponseChecklistRoute =
-  BlogAogResponseChecklistRouteImport.update({
-    id: '/blog/aog-response-checklist',
-    path: '/blog/aog-response-checklist',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogAogLogisticsRoute = BlogAogLogisticsRouteImport.update({
-  id: '/blog/aog-logistics',
-  path: '/blog/aog-logistics',
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/admin/reports',
+  path: '/admin/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogAogDeskVsPartsBrokerRoute =
-  BlogAogDeskVsPartsBrokerRouteImport.update({
-    id: '/blog/aog-desk-vs-parts-broker',
-    path: '/blog/aog-desk-vs-parts-broker',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogHowToSubmitAnAogRequestRoute =
-  BlogHowToSubmitAnAogRequestRouteImport.update({
-    id: '/blog/how-to-submit-an-aog-request',
-    path: '/blog/how-to-submit-an-aog-request',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Blog247AogDeskFirstHourRoute =
-  Blog247AogDeskFirstHourRouteImport.update({
-    id: '/blog/24-7-aog-desk-first-hour',
-    path: '/blog/24-7-aog-desk-first-hour',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogAogPartNumberSearchRoute =
-  BlogAogPartNumberSearchRouteImport.update({
-    id: '/blog/aog-part-number-search',
-    path: '/blog/aog-part-number-search',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogAogCustomsClearanceForAircraftPartsRoute =
-  BlogAogCustomsClearanceForAircraftPartsRouteImport.update({
-    id: '/blog/aog-customs-clearance-for-aircraft-parts',
-    path: '/blog/aog-customs-clearance-for-aircraft-parts',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogAircraftPartsTraceabilityRoute =
-  BlogAircraftPartsTraceabilityRouteImport.update({
-    id: '/blog/aircraft-parts-traceability',
-    path: '/blog/aircraft-parts-traceability',
+const AdminRevenueRoute = AdminRevenueRouteImport.update({
+  id: '/admin/revenue',
+  path: '/admin/revenue',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSuppliersRoute = AdminSuppliersRouteImport.update({
+  id: '/admin/suppliers',
+  path: '/admin/suppliers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminWebsitePartsRoute = AdminWebsitePartsRouteImport.update({
+  id: '/admin/website-parts',
+  path: '/admin/website-parts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AogSupportIndexRoute = AogSupportIndexRouteImport.update({
+  id: '/aog-support/',
+  path: '/aog-support/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AogSupportAirportRoute = AogSupportAirportRouteImport.update({
+  id: '/aog-support/$airport',
+  path: '/aog-support/$airport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AogIdRoute = AogIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AogRoute,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Blog247AogDeskFirstHourRoute = Blog247AogDeskFirstHourRouteImport.update({
+  id: '/blog/24-7-aog-desk-first-hour',
+  path: '/blog/24-7-aog-desk-first-hour',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogAircraftBatteryAogSourcingRoute =
+  BlogAircraftBatteryAogSourcingRouteImport.update({
+    id: '/blog/aircraft-battery-aog-sourcing',
+    path: '/blog/aircraft-battery-aog-sourcing',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogAircraftPartsExchangeVsPurchaseRoute =
@@ -456,90 +395,180 @@ const BlogAircraftPartsExchangeVsPurchaseRoute =
     path: '/blog/aircraft-parts-exchange-vs-purchase',
     getParentRoute: () => rootRouteImport,
   } as any)
-const BlogAircraftBatteryAogSourcingRoute =
-  BlogAircraftBatteryAogSourcingRouteImport.update({
-    id: '/blog/aircraft-battery-aog-sourcing',
-    path: '/blog/aircraft-battery-aog-sourcing',
+const BlogAircraftPartsTraceabilityRoute =
+  BlogAircraftPartsTraceabilityRouteImport.update({
+    id: '/blog/aircraft-parts-traceability',
+    path: '/blog/aircraft-parts-traceability',
     getParentRoute: () => rootRouteImport,
   } as any)
-const AogIdRoute = AogIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AogRoute,
-} as any)
-const AdminSuppliersRoute = AdminSuppliersRouteImport.update({
-  id: '/admin/suppliers',
-  path: '/admin/suppliers',
+const BlogAogCustomsClearanceForAircraftPartsRoute =
+  BlogAogCustomsClearanceForAircraftPartsRouteImport.update({
+    id: '/blog/aog-customs-clearance-for-aircraft-parts',
+    path: '/blog/aog-customs-clearance-for-aircraft-parts',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogAogDeskVsPartsBrokerRoute =
+  BlogAogDeskVsPartsBrokerRouteImport.update({
+    id: '/blog/aog-desk-vs-parts-broker',
+    path: '/blog/aog-desk-vs-parts-broker',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogAogLogisticsRoute = BlogAogLogisticsRouteImport.update({
+  id: '/blog/aog-logistics',
+  path: '/blog/aog-logistics',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRevenueRoute = AdminRevenueRouteImport.update({
-  id: '/admin/revenue',
-  path: '/admin/revenue',
+const BlogAogPartNumberSearchRoute = BlogAogPartNumberSearchRouteImport.update({
+  id: '/blog/aog-part-number-search',
+  path: '/blog/aog-part-number-search',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminReportsRoute = AdminReportsRouteImport.update({
-  id: '/admin/reports',
-  path: '/admin/reports',
+const BlogAogResponseChecklistRoute =
+  BlogAogResponseChecklistRouteImport.update({
+    id: '/blog/aog-response-checklist',
+    path: '/blog/aog-response-checklist',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogAviationSealantsGuideRoute =
+  BlogAviationSealantsGuideRouteImport.update({
+    id: '/blog/aviation-sealants-guide',
+    path: '/blog/aviation-sealants-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogAviationSpeedTapeRoute = BlogAviationSpeedTapeRouteImport.update({
+  id: '/blog/aviation-speed-tape',
+  path: '/blog/aviation-speed-tape',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminPartsRequestsRoute = AdminPartsRequestsRouteImport.update({
-  id: '/admin/parts-requests',
-  path: '/admin/parts-requests',
+const BlogChallengerAogPartsGuideRoute =
+  BlogChallengerAogPartsGuideRouteImport.update({
+    id: '/blog/challenger-aog-parts-guide',
+    path: '/blog/challenger-aog-parts-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogCitationAogPartsGuideRoute =
+  BlogCitationAogPartsGuideRouteImport.update({
+    id: '/blog/citation-aog-parts-guide',
+    path: '/blog/citation-aog-parts-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogCostOfAogRoute = BlogCostOfAogRouteImport.update({
+  id: '/blog/cost-of-aog',
+  path: '/blog/cost-of-aog',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/admin/login',
-  path: '/admin/login',
+const BlogDigitalPartsPassportResaleValueRoute =
+  BlogDigitalPartsPassportResaleValueRouteImport.update({
+    id: '/blog/digital-parts-passport-resale-value',
+    path: '/blog/digital-parts-passport-resale-value',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogEasaForm1VsFaa81303Route = BlogEasaForm1VsFaa81303RouteImport.update({
+  id: '/blog/easa-form-1-vs-faa-8130-3',
+  path: '/blog/easa-form-1-vs-faa-8130-3',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminEnrolmentsRoute = AdminEnrolmentsRouteImport.update({
-  id: '/admin/enrolments',
-  path: '/admin/enrolments',
+const BlogFalconAogPartsGuideRoute = BlogFalconAogPartsGuideRouteImport.update({
+  id: '/blog/falcon-aog-parts-guide',
+  path: '/blog/falcon-aog-parts-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminDocumentsRoute = AdminDocumentsRouteImport.update({
-  id: '/admin/documents',
-  path: '/admin/documents',
+const BlogHelicopterAogPartsSupportRoute =
+  BlogHelicopterAogPartsSupportRouteImport.update({
+    id: '/blog/helicopter-aog-parts-support',
+    path: '/blog/helicopter-aog-parts-support',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogHowToSubmitAnAogRequestRoute =
+  BlogHowToSubmitAnAogRequestRouteImport.update({
+    id: '/blog/how-to-submit-an-aog-request',
+    path: '/blog/how-to-submit-an-aog-request',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogKingAirAogPartsGuideRoute =
+  BlogKingAirAogPartsGuideRouteImport.update({
+    id: '/blog/king-air-aog-parts-guide',
+    path: '/blog/king-air-aog-parts-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogMelDeferralAndAogRoute = BlogMelDeferralAndAogRouteImport.update({
+  id: '/blog/mel-deferral-and-aog',
+  path: '/blog/mel-deferral-and-aog',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminDataRoute = AdminDataRouteImport.update({
-  id: '/admin/data',
-  path: '/admin/data',
+const BlogPmaVsOemAircraftPartsRoute =
+  BlogPmaVsOemAircraftPartsRouteImport.update({
+    id: '/blog/pma-vs-oem-aircraft-parts',
+    path: '/blog/pma-vs-oem-aircraft-parts',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogPrivateJetAogPreventionRoute =
+  BlogPrivateJetAogPreventionRouteImport.update({
+    id: '/blog/private-jet-aog-prevention',
+    path: '/blog/private-jet-aog-prevention',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogRetainedAogProcurementRoute =
+  BlogRetainedAogProcurementRouteImport.update({
+    id: '/blog/retained-aog-procurement',
+    path: '/blog/retained-aog-procurement',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogRotableVsExpendableAircraftPartsRoute =
+  BlogRotableVsExpendableAircraftPartsRouteImport.update({
+    id: '/blog/rotable-vs-expendable-aircraft-parts',
+    path: '/blog/rotable-vs-expendable-aircraft-parts',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogWhatDoesAogMeanInAviationRoute =
+  BlogWhatDoesAogMeanInAviationRouteImport.update({
+    id: '/blog/what-does-aog-mean-in-aviation',
+    path: '/blog/what-does-aog-mean-in-aviation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PartsListIndexRoute = PartsListIndexRouteImport.update({
+  id: '/parts-list/',
+  path: '/parts-list/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminCustomersRoute = AdminCustomersRouteImport.update({
-  id: '/admin/customers',
-  path: '/admin/customers',
+const PartsListPnRoute = PartsListPnRouteImport.update({
+  id: '/parts-list/$pn',
+  path: '/parts-list/$pn',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminCommsRoute = AdminCommsRouteImport.update({
-  id: '/admin/comms',
-  path: '/admin/comms',
+const PartsAirframeRoute = PartsAirframeRouteImport.update({
+  id: '/parts/$airframe',
+  path: '/parts/$airframe',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminAogRoute = AdminAogRouteImport.update({
-  id: '/admin/aog',
-  path: '/admin/aog',
+const SupplierIndexRoute = SupplierIndexRouteImport.update({
+  id: '/supplier/',
+  path: '/supplier/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminAmoRoute = AdminAmoRouteImport.update({
-  id: '/admin/amo',
-  path: '/admin/amo',
+const SupplierLoginRoute = SupplierLoginRouteImport.update({
+  id: '/supplier/login',
+  path: '/supplier/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminAircraftRoute = AdminAircraftRouteImport.update({
-  id: '/admin/aircraft',
-  path: '/admin/aircraft',
+const SupplierProfileRoute = SupplierProfileRouteImport.update({
+  id: '/supplier/profile',
+  path: '/supplier/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiV1SplatRoute = ApiV1SplatRouteImport.update({
-  id: '/api/v1/$',
-  path: '/api/v1/$',
+const SupplierQuoteHistoryRoute = SupplierQuoteHistoryRouteImport.update({
+  id: '/supplier/quote-history',
+  path: '/supplier/quote-history',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiStripeWebhookRoute = ApiStripeWebhookRouteImport.update({
-  id: '/api/stripe/webhook',
-  path: '/api/stripe/webhook',
+const SuppliersApplyRoute = SuppliersApplyRouteImport.update({
+  id: '/suppliers/apply',
+  path: '/suppliers/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiFilesIdRoute = ApiFilesIdRouteImport.update({
@@ -547,9 +576,14 @@ const ApiFilesIdRoute = ApiFilesIdRouteImport.update({
   path: '/api/files/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
+const ApiStripeWebhookRoute = ApiStripeWebhookRouteImport.update({
+  id: '/api/stripe/webhook',
+  path: '/api/stripe/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1SplatRoute = ApiV1SplatRouteImport.update({
+  id: '/api/v1/$',
+  path: '/api/v1/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -582,6 +616,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/set-password': typeof SetPasswordRoute
   '/signup': typeof SignupRoute
+  '/sitemap-parts.xml': typeof SitemapPartsDotxmlRoute
   '/spares': typeof SparesRoute
   '/submit-aog': typeof SubmitAogRoute
   '/subscriber-agreement': typeof SubscriberAgreementRoute
@@ -602,16 +637,17 @@ export interface FileRoutesByFullPath {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revenue': typeof AdminRevenueRoute
   '/admin/suppliers': typeof AdminSuppliersRoute
+  '/admin/website-parts': typeof AdminWebsitePartsRoute
+  '/aog-support/$airport': typeof AogSupportAirportRoute
   '/aog/$id': typeof AogIdRoute
+  '/blog/24-7-aog-desk-first-hour': typeof Blog247AogDeskFirstHourRoute
   '/blog/aircraft-battery-aog-sourcing': typeof BlogAircraftBatteryAogSourcingRoute
   '/blog/aircraft-parts-exchange-vs-purchase': typeof BlogAircraftPartsExchangeVsPurchaseRoute
   '/blog/aircraft-parts-traceability': typeof BlogAircraftPartsTraceabilityRoute
   '/blog/aog-customs-clearance-for-aircraft-parts': typeof BlogAogCustomsClearanceForAircraftPartsRoute
   '/blog/aog-desk-vs-parts-broker': typeof BlogAogDeskVsPartsBrokerRoute
-  '/blog/how-to-submit-an-aog-request': typeof BlogHowToSubmitAnAogRequestRoute
-  '/blog/24-7-aog-desk-first-hour': typeof Blog247AogDeskFirstHourRoute
-  '/blog/aog-part-number-search': typeof BlogAogPartNumberSearchRoute
   '/blog/aog-logistics': typeof BlogAogLogisticsRoute
+  '/blog/aog-part-number-search': typeof BlogAogPartNumberSearchRoute
   '/blog/aog-response-checklist': typeof BlogAogResponseChecklistRoute
   '/blog/aviation-sealants-guide': typeof BlogAviationSealantsGuideRoute
   '/blog/aviation-speed-tape': typeof BlogAviationSpeedTapeRoute
@@ -622,6 +658,7 @@ export interface FileRoutesByFullPath {
   '/blog/easa-form-1-vs-faa-8130-3': typeof BlogEasaForm1VsFaa81303Route
   '/blog/falcon-aog-parts-guide': typeof BlogFalconAogPartsGuideRoute
   '/blog/helicopter-aog-parts-support': typeof BlogHelicopterAogPartsSupportRoute
+  '/blog/how-to-submit-an-aog-request': typeof BlogHowToSubmitAnAogRequestRoute
   '/blog/king-air-aog-parts-guide': typeof BlogKingAirAogPartsGuideRoute
   '/blog/mel-deferral-and-aog': typeof BlogMelDeferralAndAogRoute
   '/blog/pma-vs-oem-aircraft-parts': typeof BlogPmaVsOemAircraftPartsRoute
@@ -629,13 +666,16 @@ export interface FileRoutesByFullPath {
   '/blog/retained-aog-procurement': typeof BlogRetainedAogProcurementRoute
   '/blog/rotable-vs-expendable-aircraft-parts': typeof BlogRotableVsExpendableAircraftPartsRoute
   '/blog/what-does-aog-mean-in-aviation': typeof BlogWhatDoesAogMeanInAviationRoute
+  '/parts-list/$pn': typeof PartsListPnRoute
   '/parts/$airframe': typeof PartsAirframeRoute
   '/supplier/login': typeof SupplierLoginRoute
   '/supplier/profile': typeof SupplierProfileRoute
   '/supplier/quote-history': typeof SupplierQuoteHistoryRoute
   '/suppliers/apply': typeof SuppliersApplyRoute
   '/admin/': typeof AdminIndexRoute
+  '/aog-support/': typeof AogSupportIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/parts-list/': typeof PartsListIndexRoute
   '/supplier/': typeof SupplierIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$id': typeof ApiFilesIdRoute
@@ -671,6 +711,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/set-password': typeof SetPasswordRoute
   '/signup': typeof SignupRoute
+  '/sitemap-parts.xml': typeof SitemapPartsDotxmlRoute
   '/spares': typeof SparesRoute
   '/submit-aog': typeof SubmitAogRoute
   '/subscriber-agreement': typeof SubscriberAgreementRoute
@@ -691,16 +732,17 @@ export interface FileRoutesByTo {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revenue': typeof AdminRevenueRoute
   '/admin/suppliers': typeof AdminSuppliersRoute
+  '/admin/website-parts': typeof AdminWebsitePartsRoute
+  '/aog-support/$airport': typeof AogSupportAirportRoute
   '/aog/$id': typeof AogIdRoute
+  '/blog/24-7-aog-desk-first-hour': typeof Blog247AogDeskFirstHourRoute
   '/blog/aircraft-battery-aog-sourcing': typeof BlogAircraftBatteryAogSourcingRoute
   '/blog/aircraft-parts-exchange-vs-purchase': typeof BlogAircraftPartsExchangeVsPurchaseRoute
   '/blog/aircraft-parts-traceability': typeof BlogAircraftPartsTraceabilityRoute
   '/blog/aog-customs-clearance-for-aircraft-parts': typeof BlogAogCustomsClearanceForAircraftPartsRoute
   '/blog/aog-desk-vs-parts-broker': typeof BlogAogDeskVsPartsBrokerRoute
-  '/blog/how-to-submit-an-aog-request': typeof BlogHowToSubmitAnAogRequestRoute
-  '/blog/24-7-aog-desk-first-hour': typeof Blog247AogDeskFirstHourRoute
-  '/blog/aog-part-number-search': typeof BlogAogPartNumberSearchRoute
   '/blog/aog-logistics': typeof BlogAogLogisticsRoute
+  '/blog/aog-part-number-search': typeof BlogAogPartNumberSearchRoute
   '/blog/aog-response-checklist': typeof BlogAogResponseChecklistRoute
   '/blog/aviation-sealants-guide': typeof BlogAviationSealantsGuideRoute
   '/blog/aviation-speed-tape': typeof BlogAviationSpeedTapeRoute
@@ -711,6 +753,7 @@ export interface FileRoutesByTo {
   '/blog/easa-form-1-vs-faa-8130-3': typeof BlogEasaForm1VsFaa81303Route
   '/blog/falcon-aog-parts-guide': typeof BlogFalconAogPartsGuideRoute
   '/blog/helicopter-aog-parts-support': typeof BlogHelicopterAogPartsSupportRoute
+  '/blog/how-to-submit-an-aog-request': typeof BlogHowToSubmitAnAogRequestRoute
   '/blog/king-air-aog-parts-guide': typeof BlogKingAirAogPartsGuideRoute
   '/blog/mel-deferral-and-aog': typeof BlogMelDeferralAndAogRoute
   '/blog/pma-vs-oem-aircraft-parts': typeof BlogPmaVsOemAircraftPartsRoute
@@ -718,13 +761,16 @@ export interface FileRoutesByTo {
   '/blog/retained-aog-procurement': typeof BlogRetainedAogProcurementRoute
   '/blog/rotable-vs-expendable-aircraft-parts': typeof BlogRotableVsExpendableAircraftPartsRoute
   '/blog/what-does-aog-mean-in-aviation': typeof BlogWhatDoesAogMeanInAviationRoute
+  '/parts-list/$pn': typeof PartsListPnRoute
   '/parts/$airframe': typeof PartsAirframeRoute
   '/supplier/login': typeof SupplierLoginRoute
   '/supplier/profile': typeof SupplierProfileRoute
   '/supplier/quote-history': typeof SupplierQuoteHistoryRoute
   '/suppliers/apply': typeof SuppliersApplyRoute
   '/admin': typeof AdminIndexRoute
+  '/aog-support': typeof AogSupportIndexRoute
   '/blog': typeof BlogIndexRoute
+  '/parts-list': typeof PartsListIndexRoute
   '/supplier': typeof SupplierIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$id': typeof ApiFilesIdRoute
@@ -761,6 +807,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/set-password': typeof SetPasswordRoute
   '/signup': typeof SignupRoute
+  '/sitemap-parts.xml': typeof SitemapPartsDotxmlRoute
   '/spares': typeof SparesRoute
   '/submit-aog': typeof SubmitAogRoute
   '/subscriber-agreement': typeof SubscriberAgreementRoute
@@ -781,16 +828,17 @@ export interface FileRoutesById {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revenue': typeof AdminRevenueRoute
   '/admin/suppliers': typeof AdminSuppliersRoute
+  '/admin/website-parts': typeof AdminWebsitePartsRoute
+  '/aog-support/$airport': typeof AogSupportAirportRoute
   '/aog/$id': typeof AogIdRoute
+  '/blog/24-7-aog-desk-first-hour': typeof Blog247AogDeskFirstHourRoute
   '/blog/aircraft-battery-aog-sourcing': typeof BlogAircraftBatteryAogSourcingRoute
   '/blog/aircraft-parts-exchange-vs-purchase': typeof BlogAircraftPartsExchangeVsPurchaseRoute
   '/blog/aircraft-parts-traceability': typeof BlogAircraftPartsTraceabilityRoute
   '/blog/aog-customs-clearance-for-aircraft-parts': typeof BlogAogCustomsClearanceForAircraftPartsRoute
   '/blog/aog-desk-vs-parts-broker': typeof BlogAogDeskVsPartsBrokerRoute
-  '/blog/how-to-submit-an-aog-request': typeof BlogHowToSubmitAnAogRequestRoute
-  '/blog/24-7-aog-desk-first-hour': typeof Blog247AogDeskFirstHourRoute
-  '/blog/aog-part-number-search': typeof BlogAogPartNumberSearchRoute
   '/blog/aog-logistics': typeof BlogAogLogisticsRoute
+  '/blog/aog-part-number-search': typeof BlogAogPartNumberSearchRoute
   '/blog/aog-response-checklist': typeof BlogAogResponseChecklistRoute
   '/blog/aviation-sealants-guide': typeof BlogAviationSealantsGuideRoute
   '/blog/aviation-speed-tape': typeof BlogAviationSpeedTapeRoute
@@ -801,6 +849,7 @@ export interface FileRoutesById {
   '/blog/easa-form-1-vs-faa-8130-3': typeof BlogEasaForm1VsFaa81303Route
   '/blog/falcon-aog-parts-guide': typeof BlogFalconAogPartsGuideRoute
   '/blog/helicopter-aog-parts-support': typeof BlogHelicopterAogPartsSupportRoute
+  '/blog/how-to-submit-an-aog-request': typeof BlogHowToSubmitAnAogRequestRoute
   '/blog/king-air-aog-parts-guide': typeof BlogKingAirAogPartsGuideRoute
   '/blog/mel-deferral-and-aog': typeof BlogMelDeferralAndAogRoute
   '/blog/pma-vs-oem-aircraft-parts': typeof BlogPmaVsOemAircraftPartsRoute
@@ -808,13 +857,16 @@ export interface FileRoutesById {
   '/blog/retained-aog-procurement': typeof BlogRetainedAogProcurementRoute
   '/blog/rotable-vs-expendable-aircraft-parts': typeof BlogRotableVsExpendableAircraftPartsRoute
   '/blog/what-does-aog-mean-in-aviation': typeof BlogWhatDoesAogMeanInAviationRoute
+  '/parts-list/$pn': typeof PartsListPnRoute
   '/parts/$airframe': typeof PartsAirframeRoute
   '/supplier/login': typeof SupplierLoginRoute
   '/supplier/profile': typeof SupplierProfileRoute
   '/supplier/quote-history': typeof SupplierQuoteHistoryRoute
   '/suppliers/apply': typeof SuppliersApplyRoute
   '/admin/': typeof AdminIndexRoute
+  '/aog-support/': typeof AogSupportIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/parts-list/': typeof PartsListIndexRoute
   '/supplier/': typeof SupplierIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$id': typeof ApiFilesIdRoute
@@ -852,6 +904,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/set-password'
     | '/signup'
+    | '/sitemap-parts.xml'
     | '/spares'
     | '/submit-aog'
     | '/subscriber-agreement'
@@ -872,16 +925,17 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/revenue'
     | '/admin/suppliers'
+    | '/admin/website-parts'
+    | '/aog-support/$airport'
     | '/aog/$id'
+    | '/blog/24-7-aog-desk-first-hour'
     | '/blog/aircraft-battery-aog-sourcing'
     | '/blog/aircraft-parts-exchange-vs-purchase'
     | '/blog/aircraft-parts-traceability'
     | '/blog/aog-customs-clearance-for-aircraft-parts'
     | '/blog/aog-desk-vs-parts-broker'
-    | '/blog/how-to-submit-an-aog-request'
-    | '/blog/24-7-aog-desk-first-hour'
-    | '/blog/aog-part-number-search'
     | '/blog/aog-logistics'
+    | '/blog/aog-part-number-search'
     | '/blog/aog-response-checklist'
     | '/blog/aviation-sealants-guide'
     | '/blog/aviation-speed-tape'
@@ -892,6 +946,7 @@ export interface FileRouteTypes {
     | '/blog/easa-form-1-vs-faa-8130-3'
     | '/blog/falcon-aog-parts-guide'
     | '/blog/helicopter-aog-parts-support'
+    | '/blog/how-to-submit-an-aog-request'
     | '/blog/king-air-aog-parts-guide'
     | '/blog/mel-deferral-and-aog'
     | '/blog/pma-vs-oem-aircraft-parts'
@@ -899,13 +954,16 @@ export interface FileRouteTypes {
     | '/blog/retained-aog-procurement'
     | '/blog/rotable-vs-expendable-aircraft-parts'
     | '/blog/what-does-aog-mean-in-aviation'
+    | '/parts-list/$pn'
     | '/parts/$airframe'
     | '/supplier/login'
     | '/supplier/profile'
     | '/supplier/quote-history'
     | '/suppliers/apply'
     | '/admin/'
+    | '/aog-support/'
     | '/blog/'
+    | '/parts-list/'
     | '/supplier/'
     | '/api/auth/$'
     | '/api/files/$id'
@@ -941,6 +999,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/set-password'
     | '/signup'
+    | '/sitemap-parts.xml'
     | '/spares'
     | '/submit-aog'
     | '/subscriber-agreement'
@@ -961,16 +1020,17 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/revenue'
     | '/admin/suppliers'
+    | '/admin/website-parts'
+    | '/aog-support/$airport'
     | '/aog/$id'
+    | '/blog/24-7-aog-desk-first-hour'
     | '/blog/aircraft-battery-aog-sourcing'
     | '/blog/aircraft-parts-exchange-vs-purchase'
     | '/blog/aircraft-parts-traceability'
     | '/blog/aog-customs-clearance-for-aircraft-parts'
     | '/blog/aog-desk-vs-parts-broker'
-    | '/blog/how-to-submit-an-aog-request'
-    | '/blog/24-7-aog-desk-first-hour'
-    | '/blog/aog-part-number-search'
     | '/blog/aog-logistics'
+    | '/blog/aog-part-number-search'
     | '/blog/aog-response-checklist'
     | '/blog/aviation-sealants-guide'
     | '/blog/aviation-speed-tape'
@@ -981,6 +1041,7 @@ export interface FileRouteTypes {
     | '/blog/easa-form-1-vs-faa-8130-3'
     | '/blog/falcon-aog-parts-guide'
     | '/blog/helicopter-aog-parts-support'
+    | '/blog/how-to-submit-an-aog-request'
     | '/blog/king-air-aog-parts-guide'
     | '/blog/mel-deferral-and-aog'
     | '/blog/pma-vs-oem-aircraft-parts'
@@ -988,13 +1049,16 @@ export interface FileRouteTypes {
     | '/blog/retained-aog-procurement'
     | '/blog/rotable-vs-expendable-aircraft-parts'
     | '/blog/what-does-aog-mean-in-aviation'
+    | '/parts-list/$pn'
     | '/parts/$airframe'
     | '/supplier/login'
     | '/supplier/profile'
     | '/supplier/quote-history'
     | '/suppliers/apply'
     | '/admin'
+    | '/aog-support'
     | '/blog'
+    | '/parts-list'
     | '/supplier'
     | '/api/auth/$'
     | '/api/files/$id'
@@ -1030,6 +1094,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/set-password'
     | '/signup'
+    | '/sitemap-parts.xml'
     | '/spares'
     | '/submit-aog'
     | '/subscriber-agreement'
@@ -1050,16 +1115,17 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/revenue'
     | '/admin/suppliers'
+    | '/admin/website-parts'
+    | '/aog-support/$airport'
     | '/aog/$id'
+    | '/blog/24-7-aog-desk-first-hour'
     | '/blog/aircraft-battery-aog-sourcing'
     | '/blog/aircraft-parts-exchange-vs-purchase'
     | '/blog/aircraft-parts-traceability'
     | '/blog/aog-customs-clearance-for-aircraft-parts'
     | '/blog/aog-desk-vs-parts-broker'
-    | '/blog/how-to-submit-an-aog-request'
-    | '/blog/24-7-aog-desk-first-hour'
-    | '/blog/aog-part-number-search'
     | '/blog/aog-logistics'
+    | '/blog/aog-part-number-search'
     | '/blog/aog-response-checklist'
     | '/blog/aviation-sealants-guide'
     | '/blog/aviation-speed-tape'
@@ -1070,6 +1136,7 @@ export interface FileRouteTypes {
     | '/blog/easa-form-1-vs-faa-8130-3'
     | '/blog/falcon-aog-parts-guide'
     | '/blog/helicopter-aog-parts-support'
+    | '/blog/how-to-submit-an-aog-request'
     | '/blog/king-air-aog-parts-guide'
     | '/blog/mel-deferral-and-aog'
     | '/blog/pma-vs-oem-aircraft-parts'
@@ -1077,13 +1144,16 @@ export interface FileRouteTypes {
     | '/blog/retained-aog-procurement'
     | '/blog/rotable-vs-expendable-aircraft-parts'
     | '/blog/what-does-aog-mean-in-aviation'
+    | '/parts-list/$pn'
     | '/parts/$airframe'
     | '/supplier/login'
     | '/supplier/profile'
     | '/supplier/quote-history'
     | '/suppliers/apply'
     | '/admin/'
+    | '/aog-support/'
     | '/blog/'
+    | '/parts-list/'
     | '/supplier/'
     | '/api/auth/$'
     | '/api/files/$id'
@@ -1120,6 +1190,7 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   SetPasswordRoute: typeof SetPasswordRoute
   SignupRoute: typeof SignupRoute
+  SitemapPartsDotxmlRoute: typeof SitemapPartsDotxmlRoute
   SparesRoute: typeof SparesRoute
   SubmitAogRoute: typeof SubmitAogRoute
   SubscriberAgreementRoute: typeof SubscriberAgreementRoute
@@ -1140,15 +1211,16 @@ export interface RootRouteChildren {
   AdminReportsRoute: typeof AdminReportsRoute
   AdminRevenueRoute: typeof AdminRevenueRoute
   AdminSuppliersRoute: typeof AdminSuppliersRoute
+  AdminWebsitePartsRoute: typeof AdminWebsitePartsRoute
+  AogSupportAirportRoute: typeof AogSupportAirportRoute
+  Blog247AogDeskFirstHourRoute: typeof Blog247AogDeskFirstHourRoute
   BlogAircraftBatteryAogSourcingRoute: typeof BlogAircraftBatteryAogSourcingRoute
   BlogAircraftPartsExchangeVsPurchaseRoute: typeof BlogAircraftPartsExchangeVsPurchaseRoute
   BlogAircraftPartsTraceabilityRoute: typeof BlogAircraftPartsTraceabilityRoute
   BlogAogCustomsClearanceForAircraftPartsRoute: typeof BlogAogCustomsClearanceForAircraftPartsRoute
   BlogAogDeskVsPartsBrokerRoute: typeof BlogAogDeskVsPartsBrokerRoute
-  BlogHowToSubmitAnAogRequestRoute: typeof BlogHowToSubmitAnAogRequestRoute
-  Blog247AogDeskFirstHourRoute: typeof Blog247AogDeskFirstHourRoute
-  BlogAogPartNumberSearchRoute: typeof BlogAogPartNumberSearchRoute
   BlogAogLogisticsRoute: typeof BlogAogLogisticsRoute
+  BlogAogPartNumberSearchRoute: typeof BlogAogPartNumberSearchRoute
   BlogAogResponseChecklistRoute: typeof BlogAogResponseChecklistRoute
   BlogAviationSealantsGuideRoute: typeof BlogAviationSealantsGuideRoute
   BlogAviationSpeedTapeRoute: typeof BlogAviationSpeedTapeRoute
@@ -1159,6 +1231,7 @@ export interface RootRouteChildren {
   BlogEasaForm1VsFaa81303Route: typeof BlogEasaForm1VsFaa81303Route
   BlogFalconAogPartsGuideRoute: typeof BlogFalconAogPartsGuideRoute
   BlogHelicopterAogPartsSupportRoute: typeof BlogHelicopterAogPartsSupportRoute
+  BlogHowToSubmitAnAogRequestRoute: typeof BlogHowToSubmitAnAogRequestRoute
   BlogKingAirAogPartsGuideRoute: typeof BlogKingAirAogPartsGuideRoute
   BlogMelDeferralAndAogRoute: typeof BlogMelDeferralAndAogRoute
   BlogPmaVsOemAircraftPartsRoute: typeof BlogPmaVsOemAircraftPartsRoute
@@ -1166,13 +1239,16 @@ export interface RootRouteChildren {
   BlogRetainedAogProcurementRoute: typeof BlogRetainedAogProcurementRoute
   BlogRotableVsExpendableAircraftPartsRoute: typeof BlogRotableVsExpendableAircraftPartsRoute
   BlogWhatDoesAogMeanInAviationRoute: typeof BlogWhatDoesAogMeanInAviationRoute
+  PartsListPnRoute: typeof PartsListPnRoute
   PartsAirframeRoute: typeof PartsAirframeRoute
   SupplierLoginRoute: typeof SupplierLoginRoute
   SupplierProfileRoute: typeof SupplierProfileRoute
   SupplierQuoteHistoryRoute: typeof SupplierQuoteHistoryRoute
   SuppliersApplyRoute: typeof SuppliersApplyRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  AogSupportIndexRoute: typeof AogSupportIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  PartsListIndexRoute: typeof PartsListIndexRoute
   SupplierIndexRoute: typeof SupplierIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiFilesIdRoute: typeof ApiFilesIdRoute
@@ -1182,235 +1258,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/value-summary': {
-      id: '/value-summary'
-      path: '/value-summary'
-      fullPath: '/value-summary'
-      preLoaderRoute: typeof ValueSummaryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/team': {
-      id: '/team'
-      path: '/team'
-      fullPath: '/team'
-      preLoaderRoute: typeof TeamRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tasks': {
-      id: '/tasks'
-      path: '/tasks'
-      fullPath: '/tasks'
-      preLoaderRoute: typeof TasksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/supplier-terms': {
-      id: '/supplier-terms'
-      path: '/supplier-terms'
-      fullPath: '/supplier-terms'
-      preLoaderRoute: typeof SupplierTermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/subscriber-agreement': {
-      id: '/subscriber-agreement'
-      path: '/subscriber-agreement'
-      fullPath: '/subscriber-agreement'
-      preLoaderRoute: typeof SubscriberAgreementRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/submit-aog': {
-      id: '/submit-aog'
-      path: '/submit-aog'
-      fullPath: '/submit-aog'
-      preLoaderRoute: typeof SubmitAogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/spares': {
-      id: '/spares'
-      path: '/spares'
-      fullPath: '/spares'
-      preLoaderRoute: typeof SparesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/set-password': {
-      id: '/set-password'
-      path: '/set-password'
-      fullPath: '/set-password'
-      preLoaderRoute: typeof SetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pre-positioning': {
-      id: '/pre-positioning'
-      path: '/pre-positioning'
-      fullPath: '/pre-positioning'
-      preLoaderRoute: typeof PrePositioningRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parts-sourcing': {
-      id: '/parts-sourcing'
-      path: '/parts-sourcing'
-      fullPath: '/parts-sourcing'
-      preLoaderRoute: typeof PartsSourcingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parts-passport': {
-      id: '/parts-passport'
-      path: '/parts-passport'
-      fullPath: '/parts-passport'
-      preLoaderRoute: typeof PartsPassportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parts-intelligence': {
-      id: '/parts-intelligence'
-      path: '/parts-intelligence'
-      fullPath: '/parts-intelligence'
-      preLoaderRoute: typeof PartsIntelligenceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/notifications': {
-      id: '/notifications'
-      path: '/notifications'
-      fullPath: '/notifications'
-      preLoaderRoute: typeof NotificationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/messages': {
-      id: '/messages'
-      path: '/messages'
-      fullPath: '/messages'
-      preLoaderRoute: typeof MessagesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/how-it-works': {
-      id: '/how-it-works'
-      path: '/how-it-works'
-      fullPath: '/how-it-works'
-      preLoaderRoute: typeof HowItWorksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/forgot-password': {
-      id: '/forgot-password'
-      path: '/forgot-password'
-      fullPath: '/forgot-password'
-      preLoaderRoute: typeof ForgotPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fleet-network': {
-      id: '/fleet-network'
-      path: '/fleet-network'
-      fullPath: '/fleet-network'
-      preLoaderRoute: typeof FleetNetworkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/enrol': {
-      id: '/enrol'
-      path: '/enrol'
-      fullPath: '/enrol'
-      preLoaderRoute: typeof EnrolRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/brand-guidelines': {
-      id: '/brand-guidelines'
-      path: '/brand-guidelines'
-      fullPath: '/brand-guidelines'
-      preLoaderRoute: typeof BrandGuidelinesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/billing': {
-      id: '/billing'
-      path: '/billing'
-      fullPath: '/billing'
-      preLoaderRoute: typeof BillingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/aog-risk-index': {
-      id: '/aog-risk-index'
-      path: '/aog-risk-index'
-      fullPath: '/aog-risk-index'
-      preLoaderRoute: typeof AogRiskIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/aog-request': {
-      id: '/aog-request'
-      path: '/aog-request'
-      fullPath: '/aog-request'
-      preLoaderRoute: typeof AogRequestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/aog-cases': {
-      id: '/aog-cases'
-      path: '/aog-cases'
-      fullPath: '/aog-cases'
-      preLoaderRoute: typeof AogCasesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/aog': {
-      id: '/aog'
-      path: '/aog'
-      fullPath: '/aog'
-      preLoaderRoute: typeof AogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/aircraft': {
-      id: '/aircraft'
-      path: '/aircraft'
-      fullPath: '/aircraft'
-      preLoaderRoute: typeof AircraftRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -1420,25 +1272,242 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/supplier/': {
-      id: '/supplier/'
-      path: '/supplier'
-      fullPath: '/supplier/'
-      preLoaderRoute: typeof SupplierIndexRouteImport
+    '/aircraft': {
+      id: '/aircraft'
+      path: '/aircraft'
+      fullPath: '/aircraft'
+      preLoaderRoute: typeof AircraftRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/': {
-      id: '/blog/'
-      path: '/blog'
-      fullPath: '/blog/'
-      preLoaderRoute: typeof BlogIndexRouteImport
+    '/aog': {
+      id: '/aog'
+      path: '/aog'
+      fullPath: '/aog'
+      preLoaderRoute: typeof AogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aog-cases': {
+      id: '/aog-cases'
+      path: '/aog-cases'
+      fullPath: '/aog-cases'
+      preLoaderRoute: typeof AogCasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aog-request': {
+      id: '/aog-request'
+      path: '/aog-request'
+      fullPath: '/aog-request'
+      preLoaderRoute: typeof AogRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aog-risk-index': {
+      id: '/aog-risk-index'
+      path: '/aog-risk-index'
+      fullPath: '/aog-risk-index'
+      preLoaderRoute: typeof AogRiskIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/billing': {
+      id: '/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof BillingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brand-guidelines': {
+      id: '/brand-guidelines'
+      path: '/brand-guidelines'
+      fullPath: '/brand-guidelines'
+      preLoaderRoute: typeof BrandGuidelinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enrol': {
+      id: '/enrol'
+      path: '/enrol'
+      fullPath: '/enrol'
+      preLoaderRoute: typeof EnrolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fleet-network': {
+      id: '/fleet-network'
+      path: '/fleet-network'
+      fullPath: '/fleet-network'
+      preLoaderRoute: typeof FleetNetworkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/messages': {
+      id: '/messages'
+      path: '/messages'
+      fullPath: '/messages'
+      preLoaderRoute: typeof MessagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parts-intelligence': {
+      id: '/parts-intelligence'
+      path: '/parts-intelligence'
+      fullPath: '/parts-intelligence'
+      preLoaderRoute: typeof PartsIntelligenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parts-passport': {
+      id: '/parts-passport'
+      path: '/parts-passport'
+      fullPath: '/parts-passport'
+      preLoaderRoute: typeof PartsPassportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parts-sourcing': {
+      id: '/parts-sourcing'
+      path: '/parts-sourcing'
+      fullPath: '/parts-sourcing'
+      preLoaderRoute: typeof PartsSourcingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pre-positioning': {
+      id: '/pre-positioning'
+      path: '/pre-positioning'
+      fullPath: '/pre-positioning'
+      preLoaderRoute: typeof PrePositioningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/set-password': {
+      id: '/set-password'
+      path: '/set-password'
+      fullPath: '/set-password'
+      preLoaderRoute: typeof SetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-parts.xml': {
+      id: '/sitemap-parts.xml'
+      path: '/sitemap-parts.xml'
+      fullPath: '/sitemap-parts.xml'
+      preLoaderRoute: typeof SitemapPartsDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spares': {
+      id: '/spares'
+      path: '/spares'
+      fullPath: '/spares'
+      preLoaderRoute: typeof SparesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/submit-aog': {
+      id: '/submit-aog'
+      path: '/submit-aog'
+      fullPath: '/submit-aog'
+      preLoaderRoute: typeof SubmitAogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/subscriber-agreement': {
+      id: '/subscriber-agreement'
+      path: '/subscriber-agreement'
+      fullPath: '/subscriber-agreement'
+      preLoaderRoute: typeof SubscriberAgreementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supplier-terms': {
+      id: '/supplier-terms'
+      path: '/supplier-terms'
+      fullPath: '/supplier-terms'
+      preLoaderRoute: typeof SupplierTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasks': {
+      id: '/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof TasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/value-summary': {
+      id: '/value-summary'
+      path: '/value-summary'
+      fullPath: '/value-summary'
+      preLoaderRoute: typeof ValueSummaryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -1448,305 +1517,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/suppliers/apply': {
-      id: '/suppliers/apply'
-      path: '/suppliers/apply'
-      fullPath: '/suppliers/apply'
-      preLoaderRoute: typeof SuppliersApplyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/supplier/quote-history': {
-      id: '/supplier/quote-history'
-      path: '/supplier/quote-history'
-      fullPath: '/supplier/quote-history'
-      preLoaderRoute: typeof SupplierQuoteHistoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/supplier/profile': {
-      id: '/supplier/profile'
-      path: '/supplier/profile'
-      fullPath: '/supplier/profile'
-      preLoaderRoute: typeof SupplierProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/supplier/login': {
-      id: '/supplier/login'
-      path: '/supplier/login'
-      fullPath: '/supplier/login'
-      preLoaderRoute: typeof SupplierLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parts/$airframe': {
-      id: '/parts/$airframe'
-      path: '/parts/$airframe'
-      fullPath: '/parts/$airframe'
-      preLoaderRoute: typeof PartsAirframeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/what-does-aog-mean-in-aviation': {
-      id: '/blog/what-does-aog-mean-in-aviation'
-      path: '/blog/what-does-aog-mean-in-aviation'
-      fullPath: '/blog/what-does-aog-mean-in-aviation'
-      preLoaderRoute: typeof BlogWhatDoesAogMeanInAviationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/rotable-vs-expendable-aircraft-parts': {
-      id: '/blog/rotable-vs-expendable-aircraft-parts'
-      path: '/blog/rotable-vs-expendable-aircraft-parts'
-      fullPath: '/blog/rotable-vs-expendable-aircraft-parts'
-      preLoaderRoute: typeof BlogRotableVsExpendableAircraftPartsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/retained-aog-procurement': {
-      id: '/blog/retained-aog-procurement'
-      path: '/blog/retained-aog-procurement'
-      fullPath: '/blog/retained-aog-procurement'
-      preLoaderRoute: typeof BlogRetainedAogProcurementRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/private-jet-aog-prevention': {
-      id: '/blog/private-jet-aog-prevention'
-      path: '/blog/private-jet-aog-prevention'
-      fullPath: '/blog/private-jet-aog-prevention'
-      preLoaderRoute: typeof BlogPrivateJetAogPreventionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/pma-vs-oem-aircraft-parts': {
-      id: '/blog/pma-vs-oem-aircraft-parts'
-      path: '/blog/pma-vs-oem-aircraft-parts'
-      fullPath: '/blog/pma-vs-oem-aircraft-parts'
-      preLoaderRoute: typeof BlogPmaVsOemAircraftPartsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/mel-deferral-and-aog': {
-      id: '/blog/mel-deferral-and-aog'
-      path: '/blog/mel-deferral-and-aog'
-      fullPath: '/blog/mel-deferral-and-aog'
-      preLoaderRoute: typeof BlogMelDeferralAndAogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/king-air-aog-parts-guide': {
-      id: '/blog/king-air-aog-parts-guide'
-      path: '/blog/king-air-aog-parts-guide'
-      fullPath: '/blog/king-air-aog-parts-guide'
-      preLoaderRoute: typeof BlogKingAirAogPartsGuideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/helicopter-aog-parts-support': {
-      id: '/blog/helicopter-aog-parts-support'
-      path: '/blog/helicopter-aog-parts-support'
-      fullPath: '/blog/helicopter-aog-parts-support'
-      preLoaderRoute: typeof BlogHelicopterAogPartsSupportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/falcon-aog-parts-guide': {
-      id: '/blog/falcon-aog-parts-guide'
-      path: '/blog/falcon-aog-parts-guide'
-      fullPath: '/blog/falcon-aog-parts-guide'
-      preLoaderRoute: typeof BlogFalconAogPartsGuideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/easa-form-1-vs-faa-8130-3': {
-      id: '/blog/easa-form-1-vs-faa-8130-3'
-      path: '/blog/easa-form-1-vs-faa-8130-3'
-      fullPath: '/blog/easa-form-1-vs-faa-8130-3'
-      preLoaderRoute: typeof BlogEasaForm1VsFaa81303RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/digital-parts-passport-resale-value': {
-      id: '/blog/digital-parts-passport-resale-value'
-      path: '/blog/digital-parts-passport-resale-value'
-      fullPath: '/blog/digital-parts-passport-resale-value'
-      preLoaderRoute: typeof BlogDigitalPartsPassportResaleValueRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/cost-of-aog': {
-      id: '/blog/cost-of-aog'
-      path: '/blog/cost-of-aog'
-      fullPath: '/blog/cost-of-aog'
-      preLoaderRoute: typeof BlogCostOfAogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/citation-aog-parts-guide': {
-      id: '/blog/citation-aog-parts-guide'
-      path: '/blog/citation-aog-parts-guide'
-      fullPath: '/blog/citation-aog-parts-guide'
-      preLoaderRoute: typeof BlogCitationAogPartsGuideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/challenger-aog-parts-guide': {
-      id: '/blog/challenger-aog-parts-guide'
-      path: '/blog/challenger-aog-parts-guide'
-      fullPath: '/blog/challenger-aog-parts-guide'
-      preLoaderRoute: typeof BlogChallengerAogPartsGuideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/aviation-speed-tape': {
-      id: '/blog/aviation-speed-tape'
-      path: '/blog/aviation-speed-tape'
-      fullPath: '/blog/aviation-speed-tape'
-      preLoaderRoute: typeof BlogAviationSpeedTapeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/aviation-sealants-guide': {
-      id: '/blog/aviation-sealants-guide'
-      path: '/blog/aviation-sealants-guide'
-      fullPath: '/blog/aviation-sealants-guide'
-      preLoaderRoute: typeof BlogAviationSealantsGuideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/aog-response-checklist': {
-      id: '/blog/aog-response-checklist'
-      path: '/blog/aog-response-checklist'
-      fullPath: '/blog/aog-response-checklist'
-      preLoaderRoute: typeof BlogAogResponseChecklistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/aog-logistics': {
-      id: '/blog/aog-logistics'
-      path: '/blog/aog-logistics'
-      fullPath: '/blog/aog-logistics'
-      preLoaderRoute: typeof BlogAogLogisticsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/aog-desk-vs-parts-broker': {
-      id: '/blog/aog-desk-vs-parts-broker'
-      path: '/blog/aog-desk-vs-parts-broker'
-      fullPath: '/blog/aog-desk-vs-parts-broker'
-      preLoaderRoute: typeof BlogAogDeskVsPartsBrokerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/how-to-submit-an-aog-request': {
-      id: '/blog/how-to-submit-an-aog-request'
-      path: '/blog/how-to-submit-an-aog-request'
-      fullPath: '/blog/how-to-submit-an-aog-request'
-      preLoaderRoute: typeof BlogHowToSubmitAnAogRequestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/24-7-aog-desk-first-hour': {
-      id: '/blog/24-7-aog-desk-first-hour'
-      path: '/blog/24-7-aog-desk-first-hour'
-      fullPath: '/blog/24-7-aog-desk-first-hour'
-      preLoaderRoute: typeof Blog247AogDeskFirstHourRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/aog-part-number-search': {
-      id: '/blog/aog-part-number-search'
-      path: '/blog/aog-part-number-search'
-      fullPath: '/blog/aog-part-number-search'
-      preLoaderRoute: typeof BlogAogPartNumberSearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/aog-customs-clearance-for-aircraft-parts': {
-      id: '/blog/aog-customs-clearance-for-aircraft-parts'
-      path: '/blog/aog-customs-clearance-for-aircraft-parts'
-      fullPath: '/blog/aog-customs-clearance-for-aircraft-parts'
-      preLoaderRoute: typeof BlogAogCustomsClearanceForAircraftPartsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/aircraft-parts-traceability': {
-      id: '/blog/aircraft-parts-traceability'
-      path: '/blog/aircraft-parts-traceability'
-      fullPath: '/blog/aircraft-parts-traceability'
-      preLoaderRoute: typeof BlogAircraftPartsTraceabilityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/aircraft-parts-exchange-vs-purchase': {
-      id: '/blog/aircraft-parts-exchange-vs-purchase'
-      path: '/blog/aircraft-parts-exchange-vs-purchase'
-      fullPath: '/blog/aircraft-parts-exchange-vs-purchase'
-      preLoaderRoute: typeof BlogAircraftPartsExchangeVsPurchaseRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/aircraft-battery-aog-sourcing': {
-      id: '/blog/aircraft-battery-aog-sourcing'
-      path: '/blog/aircraft-battery-aog-sourcing'
-      fullPath: '/blog/aircraft-battery-aog-sourcing'
-      preLoaderRoute: typeof BlogAircraftBatteryAogSourcingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/aog/$id': {
-      id: '/aog/$id'
-      path: '/$id'
-      fullPath: '/aog/$id'
-      preLoaderRoute: typeof AogIdRouteImport
-      parentRoute: typeof AogRoute
-    }
-    '/admin/suppliers': {
-      id: '/admin/suppliers'
-      path: '/admin/suppliers'
-      fullPath: '/admin/suppliers'
-      preLoaderRoute: typeof AdminSuppliersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/revenue': {
-      id: '/admin/revenue'
-      path: '/admin/revenue'
-      fullPath: '/admin/revenue'
-      preLoaderRoute: typeof AdminRevenueRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/reports': {
-      id: '/admin/reports'
-      path: '/admin/reports'
-      fullPath: '/admin/reports'
-      preLoaderRoute: typeof AdminReportsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/parts-requests': {
-      id: '/admin/parts-requests'
-      path: '/admin/parts-requests'
-      fullPath: '/admin/parts-requests'
-      preLoaderRoute: typeof AdminPartsRequestsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/login': {
-      id: '/admin/login'
-      path: '/admin/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/enrolments': {
-      id: '/admin/enrolments'
-      path: '/admin/enrolments'
-      fullPath: '/admin/enrolments'
-      preLoaderRoute: typeof AdminEnrolmentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/documents': {
-      id: '/admin/documents'
-      path: '/admin/documents'
-      fullPath: '/admin/documents'
-      preLoaderRoute: typeof AdminDocumentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/data': {
-      id: '/admin/data'
-      path: '/admin/data'
-      fullPath: '/admin/data'
-      preLoaderRoute: typeof AdminDataRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/customers': {
-      id: '/admin/customers'
-      path: '/admin/customers'
-      fullPath: '/admin/customers'
-      preLoaderRoute: typeof AdminCustomersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/comms': {
-      id: '/admin/comms'
-      path: '/admin/comms'
-      fullPath: '/admin/comms'
-      preLoaderRoute: typeof AdminCommsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/aog': {
-      id: '/admin/aog'
-      path: '/admin/aog'
-      fullPath: '/admin/aog'
-      preLoaderRoute: typeof AdminAogRouteImport
+    '/admin/aircraft': {
+      id: '/admin/aircraft'
+      path: '/admin/aircraft'
+      fullPath: '/admin/aircraft'
+      preLoaderRoute: typeof AdminAircraftRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/amo': {
@@ -1756,25 +1531,361 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAmoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/aircraft': {
-      id: '/admin/aircraft'
-      path: '/admin/aircraft'
-      fullPath: '/admin/aircraft'
-      preLoaderRoute: typeof AdminAircraftRouteImport
+    '/admin/aog': {
+      id: '/admin/aog'
+      path: '/admin/aog'
+      fullPath: '/admin/aog'
+      preLoaderRoute: typeof AdminAogRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/v1/$': {
-      id: '/api/v1/$'
-      path: '/api/v1/$'
-      fullPath: '/api/v1/$'
-      preLoaderRoute: typeof ApiV1SplatRouteImport
+    '/admin/comms': {
+      id: '/admin/comms'
+      path: '/admin/comms'
+      fullPath: '/admin/comms'
+      preLoaderRoute: typeof AdminCommsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/stripe/webhook': {
-      id: '/api/stripe/webhook'
-      path: '/api/stripe/webhook'
-      fullPath: '/api/stripe/webhook'
-      preLoaderRoute: typeof ApiStripeWebhookRouteImport
+    '/admin/customers': {
+      id: '/admin/customers'
+      path: '/admin/customers'
+      fullPath: '/admin/customers'
+      preLoaderRoute: typeof AdminCustomersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/data': {
+      id: '/admin/data'
+      path: '/admin/data'
+      fullPath: '/admin/data'
+      preLoaderRoute: typeof AdminDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/documents': {
+      id: '/admin/documents'
+      path: '/admin/documents'
+      fullPath: '/admin/documents'
+      preLoaderRoute: typeof AdminDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/enrolments': {
+      id: '/admin/enrolments'
+      path: '/admin/enrolments'
+      fullPath: '/admin/enrolments'
+      preLoaderRoute: typeof AdminEnrolmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/parts-requests': {
+      id: '/admin/parts-requests'
+      path: '/admin/parts-requests'
+      fullPath: '/admin/parts-requests'
+      preLoaderRoute: typeof AdminPartsRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/reports': {
+      id: '/admin/reports'
+      path: '/admin/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/revenue': {
+      id: '/admin/revenue'
+      path: '/admin/revenue'
+      fullPath: '/admin/revenue'
+      preLoaderRoute: typeof AdminRevenueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/suppliers': {
+      id: '/admin/suppliers'
+      path: '/admin/suppliers'
+      fullPath: '/admin/suppliers'
+      preLoaderRoute: typeof AdminSuppliersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/website-parts': {
+      id: '/admin/website-parts'
+      path: '/admin/website-parts'
+      fullPath: '/admin/website-parts'
+      preLoaderRoute: typeof AdminWebsitePartsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aog-support/': {
+      id: '/aog-support/'
+      path: '/aog-support'
+      fullPath: '/aog-support/'
+      preLoaderRoute: typeof AogSupportIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aog-support/$airport': {
+      id: '/aog-support/$airport'
+      path: '/aog-support/$airport'
+      fullPath: '/aog-support/$airport'
+      preLoaderRoute: typeof AogSupportAirportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aog/$id': {
+      id: '/aog/$id'
+      path: '/$id'
+      fullPath: '/aog/$id'
+      preLoaderRoute: typeof AogIdRouteImport
+      parentRoute: typeof AogRoute
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/24-7-aog-desk-first-hour': {
+      id: '/blog/24-7-aog-desk-first-hour'
+      path: '/blog/24-7-aog-desk-first-hour'
+      fullPath: '/blog/24-7-aog-desk-first-hour'
+      preLoaderRoute: typeof Blog247AogDeskFirstHourRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/aircraft-battery-aog-sourcing': {
+      id: '/blog/aircraft-battery-aog-sourcing'
+      path: '/blog/aircraft-battery-aog-sourcing'
+      fullPath: '/blog/aircraft-battery-aog-sourcing'
+      preLoaderRoute: typeof BlogAircraftBatteryAogSourcingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/aircraft-parts-exchange-vs-purchase': {
+      id: '/blog/aircraft-parts-exchange-vs-purchase'
+      path: '/blog/aircraft-parts-exchange-vs-purchase'
+      fullPath: '/blog/aircraft-parts-exchange-vs-purchase'
+      preLoaderRoute: typeof BlogAircraftPartsExchangeVsPurchaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/aircraft-parts-traceability': {
+      id: '/blog/aircraft-parts-traceability'
+      path: '/blog/aircraft-parts-traceability'
+      fullPath: '/blog/aircraft-parts-traceability'
+      preLoaderRoute: typeof BlogAircraftPartsTraceabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/aog-customs-clearance-for-aircraft-parts': {
+      id: '/blog/aog-customs-clearance-for-aircraft-parts'
+      path: '/blog/aog-customs-clearance-for-aircraft-parts'
+      fullPath: '/blog/aog-customs-clearance-for-aircraft-parts'
+      preLoaderRoute: typeof BlogAogCustomsClearanceForAircraftPartsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/aog-desk-vs-parts-broker': {
+      id: '/blog/aog-desk-vs-parts-broker'
+      path: '/blog/aog-desk-vs-parts-broker'
+      fullPath: '/blog/aog-desk-vs-parts-broker'
+      preLoaderRoute: typeof BlogAogDeskVsPartsBrokerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/aog-logistics': {
+      id: '/blog/aog-logistics'
+      path: '/blog/aog-logistics'
+      fullPath: '/blog/aog-logistics'
+      preLoaderRoute: typeof BlogAogLogisticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/aog-part-number-search': {
+      id: '/blog/aog-part-number-search'
+      path: '/blog/aog-part-number-search'
+      fullPath: '/blog/aog-part-number-search'
+      preLoaderRoute: typeof BlogAogPartNumberSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/aog-response-checklist': {
+      id: '/blog/aog-response-checklist'
+      path: '/blog/aog-response-checklist'
+      fullPath: '/blog/aog-response-checklist'
+      preLoaderRoute: typeof BlogAogResponseChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/aviation-sealants-guide': {
+      id: '/blog/aviation-sealants-guide'
+      path: '/blog/aviation-sealants-guide'
+      fullPath: '/blog/aviation-sealants-guide'
+      preLoaderRoute: typeof BlogAviationSealantsGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/aviation-speed-tape': {
+      id: '/blog/aviation-speed-tape'
+      path: '/blog/aviation-speed-tape'
+      fullPath: '/blog/aviation-speed-tape'
+      preLoaderRoute: typeof BlogAviationSpeedTapeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/challenger-aog-parts-guide': {
+      id: '/blog/challenger-aog-parts-guide'
+      path: '/blog/challenger-aog-parts-guide'
+      fullPath: '/blog/challenger-aog-parts-guide'
+      preLoaderRoute: typeof BlogChallengerAogPartsGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/citation-aog-parts-guide': {
+      id: '/blog/citation-aog-parts-guide'
+      path: '/blog/citation-aog-parts-guide'
+      fullPath: '/blog/citation-aog-parts-guide'
+      preLoaderRoute: typeof BlogCitationAogPartsGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/cost-of-aog': {
+      id: '/blog/cost-of-aog'
+      path: '/blog/cost-of-aog'
+      fullPath: '/blog/cost-of-aog'
+      preLoaderRoute: typeof BlogCostOfAogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/digital-parts-passport-resale-value': {
+      id: '/blog/digital-parts-passport-resale-value'
+      path: '/blog/digital-parts-passport-resale-value'
+      fullPath: '/blog/digital-parts-passport-resale-value'
+      preLoaderRoute: typeof BlogDigitalPartsPassportResaleValueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/easa-form-1-vs-faa-8130-3': {
+      id: '/blog/easa-form-1-vs-faa-8130-3'
+      path: '/blog/easa-form-1-vs-faa-8130-3'
+      fullPath: '/blog/easa-form-1-vs-faa-8130-3'
+      preLoaderRoute: typeof BlogEasaForm1VsFaa81303RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/falcon-aog-parts-guide': {
+      id: '/blog/falcon-aog-parts-guide'
+      path: '/blog/falcon-aog-parts-guide'
+      fullPath: '/blog/falcon-aog-parts-guide'
+      preLoaderRoute: typeof BlogFalconAogPartsGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/helicopter-aog-parts-support': {
+      id: '/blog/helicopter-aog-parts-support'
+      path: '/blog/helicopter-aog-parts-support'
+      fullPath: '/blog/helicopter-aog-parts-support'
+      preLoaderRoute: typeof BlogHelicopterAogPartsSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/how-to-submit-an-aog-request': {
+      id: '/blog/how-to-submit-an-aog-request'
+      path: '/blog/how-to-submit-an-aog-request'
+      fullPath: '/blog/how-to-submit-an-aog-request'
+      preLoaderRoute: typeof BlogHowToSubmitAnAogRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/king-air-aog-parts-guide': {
+      id: '/blog/king-air-aog-parts-guide'
+      path: '/blog/king-air-aog-parts-guide'
+      fullPath: '/blog/king-air-aog-parts-guide'
+      preLoaderRoute: typeof BlogKingAirAogPartsGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/mel-deferral-and-aog': {
+      id: '/blog/mel-deferral-and-aog'
+      path: '/blog/mel-deferral-and-aog'
+      fullPath: '/blog/mel-deferral-and-aog'
+      preLoaderRoute: typeof BlogMelDeferralAndAogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/pma-vs-oem-aircraft-parts': {
+      id: '/blog/pma-vs-oem-aircraft-parts'
+      path: '/blog/pma-vs-oem-aircraft-parts'
+      fullPath: '/blog/pma-vs-oem-aircraft-parts'
+      preLoaderRoute: typeof BlogPmaVsOemAircraftPartsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/private-jet-aog-prevention': {
+      id: '/blog/private-jet-aog-prevention'
+      path: '/blog/private-jet-aog-prevention'
+      fullPath: '/blog/private-jet-aog-prevention'
+      preLoaderRoute: typeof BlogPrivateJetAogPreventionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/retained-aog-procurement': {
+      id: '/blog/retained-aog-procurement'
+      path: '/blog/retained-aog-procurement'
+      fullPath: '/blog/retained-aog-procurement'
+      preLoaderRoute: typeof BlogRetainedAogProcurementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/rotable-vs-expendable-aircraft-parts': {
+      id: '/blog/rotable-vs-expendable-aircraft-parts'
+      path: '/blog/rotable-vs-expendable-aircraft-parts'
+      fullPath: '/blog/rotable-vs-expendable-aircraft-parts'
+      preLoaderRoute: typeof BlogRotableVsExpendableAircraftPartsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/what-does-aog-mean-in-aviation': {
+      id: '/blog/what-does-aog-mean-in-aviation'
+      path: '/blog/what-does-aog-mean-in-aviation'
+      fullPath: '/blog/what-does-aog-mean-in-aviation'
+      preLoaderRoute: typeof BlogWhatDoesAogMeanInAviationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parts-list/': {
+      id: '/parts-list/'
+      path: '/parts-list'
+      fullPath: '/parts-list/'
+      preLoaderRoute: typeof PartsListIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parts-list/$pn': {
+      id: '/parts-list/$pn'
+      path: '/parts-list/$pn'
+      fullPath: '/parts-list/$pn'
+      preLoaderRoute: typeof PartsListPnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parts/$airframe': {
+      id: '/parts/$airframe'
+      path: '/parts/$airframe'
+      fullPath: '/parts/$airframe'
+      preLoaderRoute: typeof PartsAirframeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supplier/': {
+      id: '/supplier/'
+      path: '/supplier'
+      fullPath: '/supplier/'
+      preLoaderRoute: typeof SupplierIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supplier/login': {
+      id: '/supplier/login'
+      path: '/supplier/login'
+      fullPath: '/supplier/login'
+      preLoaderRoute: typeof SupplierLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supplier/profile': {
+      id: '/supplier/profile'
+      path: '/supplier/profile'
+      fullPath: '/supplier/profile'
+      preLoaderRoute: typeof SupplierProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supplier/quote-history': {
+      id: '/supplier/quote-history'
+      path: '/supplier/quote-history'
+      fullPath: '/supplier/quote-history'
+      preLoaderRoute: typeof SupplierQuoteHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/suppliers/apply': {
+      id: '/suppliers/apply'
+      path: '/suppliers/apply'
+      fullPath: '/suppliers/apply'
+      preLoaderRoute: typeof SuppliersApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/files/$id': {
@@ -1784,11 +1895,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiFilesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
+    '/api/stripe/webhook': {
+      id: '/api/stripe/webhook'
+      path: '/api/stripe/webhook'
+      fullPath: '/api/stripe/webhook'
+      preLoaderRoute: typeof ApiStripeWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/$': {
+      id: '/api/v1/$'
+      path: '/api/v1/$'
+      fullPath: '/api/v1/$'
+      preLoaderRoute: typeof ApiV1SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -1833,6 +1951,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   SetPasswordRoute: SetPasswordRoute,
   SignupRoute: SignupRoute,
+  SitemapPartsDotxmlRoute: SitemapPartsDotxmlRoute,
   SparesRoute: SparesRoute,
   SubmitAogRoute: SubmitAogRoute,
   SubscriberAgreementRoute: SubscriberAgreementRoute,
@@ -1853,6 +1972,9 @@ const rootRouteChildren: RootRouteChildren = {
   AdminReportsRoute: AdminReportsRoute,
   AdminRevenueRoute: AdminRevenueRoute,
   AdminSuppliersRoute: AdminSuppliersRoute,
+  AdminWebsitePartsRoute: AdminWebsitePartsRoute,
+  AogSupportAirportRoute: AogSupportAirportRoute,
+  Blog247AogDeskFirstHourRoute: Blog247AogDeskFirstHourRoute,
   BlogAircraftBatteryAogSourcingRoute: BlogAircraftBatteryAogSourcingRoute,
   BlogAircraftPartsExchangeVsPurchaseRoute:
     BlogAircraftPartsExchangeVsPurchaseRoute,
@@ -1860,10 +1982,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogAogCustomsClearanceForAircraftPartsRoute:
     BlogAogCustomsClearanceForAircraftPartsRoute,
   BlogAogDeskVsPartsBrokerRoute: BlogAogDeskVsPartsBrokerRoute,
-  BlogHowToSubmitAnAogRequestRoute: BlogHowToSubmitAnAogRequestRoute,
-  Blog247AogDeskFirstHourRoute: Blog247AogDeskFirstHourRoute,
-  BlogAogPartNumberSearchRoute: BlogAogPartNumberSearchRoute,
   BlogAogLogisticsRoute: BlogAogLogisticsRoute,
+  BlogAogPartNumberSearchRoute: BlogAogPartNumberSearchRoute,
   BlogAogResponseChecklistRoute: BlogAogResponseChecklistRoute,
   BlogAviationSealantsGuideRoute: BlogAviationSealantsGuideRoute,
   BlogAviationSpeedTapeRoute: BlogAviationSpeedTapeRoute,
@@ -1875,6 +1995,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogEasaForm1VsFaa81303Route: BlogEasaForm1VsFaa81303Route,
   BlogFalconAogPartsGuideRoute: BlogFalconAogPartsGuideRoute,
   BlogHelicopterAogPartsSupportRoute: BlogHelicopterAogPartsSupportRoute,
+  BlogHowToSubmitAnAogRequestRoute: BlogHowToSubmitAnAogRequestRoute,
   BlogKingAirAogPartsGuideRoute: BlogKingAirAogPartsGuideRoute,
   BlogMelDeferralAndAogRoute: BlogMelDeferralAndAogRoute,
   BlogPmaVsOemAircraftPartsRoute: BlogPmaVsOemAircraftPartsRoute,
@@ -1883,13 +2004,16 @@ const rootRouteChildren: RootRouteChildren = {
   BlogRotableVsExpendableAircraftPartsRoute:
     BlogRotableVsExpendableAircraftPartsRoute,
   BlogWhatDoesAogMeanInAviationRoute: BlogWhatDoesAogMeanInAviationRoute,
+  PartsListPnRoute: PartsListPnRoute,
   PartsAirframeRoute: PartsAirframeRoute,
   SupplierLoginRoute: SupplierLoginRoute,
   SupplierProfileRoute: SupplierProfileRoute,
   SupplierQuoteHistoryRoute: SupplierQuoteHistoryRoute,
   SuppliersApplyRoute: SuppliersApplyRoute,
   AdminIndexRoute: AdminIndexRoute,
+  AogSupportIndexRoute: AogSupportIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
+  PartsListIndexRoute: PartsListIndexRoute,
   SupplierIndexRoute: SupplierIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiFilesIdRoute: ApiFilesIdRoute,
