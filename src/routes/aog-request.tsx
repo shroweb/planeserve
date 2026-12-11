@@ -18,7 +18,7 @@ export const Route = createFileRoute("/aog-request")({
 
 function AogRequestPage() {
   return (
-    <PublicLayout>
+    <PublicLayout aogBar>
       <section className="brand-dark bg-[#001b2e] text-white">
         <div className="mx-auto max-w-5xl px-6 py-16 text-center md:py-20">
           <Eyebrow>AOG Request</Eyebrow>
@@ -34,14 +34,14 @@ function AogRequestPage() {
             </Link>
             .
           </p>
-          <AogProofStrip className="mt-10" />
+          <AogProofStrip className="mt-10" hideOnMobile />
         </div>
       </section>
       <PartRequestForm
         label="AOG"
         eyebrow="24/7 AOG Desk"
         heading="Tell us what the aircraft needs"
-        intro="Include the part number if you have it. If not, describe the fault in the notes and our desk will help identify the component."
+        intro="Five fields and you are done. No part number yet? Describe the part or fault in that box and the desk will identify it."
         submitLabel="Submit AOG request"
       />
       <section className="bg-muted/20">

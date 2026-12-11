@@ -49,7 +49,7 @@ export const Route = createFileRoute("/aog")({
 
 function AogPage() {
   return (
-    <PublicLayout>
+    <PublicLayout aogBar>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd([

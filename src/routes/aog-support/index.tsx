@@ -20,7 +20,7 @@ const REGIONS = ["UK", "Europe", "Middle East", "North America"] as const;
 
 function AogSupportIndex() {
   return (
-    <PublicLayout>
+    <PublicLayout aogBar>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd(

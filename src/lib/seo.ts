@@ -74,6 +74,24 @@ export const ORGANIZATION_LD = {
   description:
     "Retained AOG support for business jets and turboprops: a 24/7 AOG desk, AOG parts procurement and a digital Parts Passport.",
   email: "ops@aircraftprogram.com",
+  telephone: "+44 7402 465 194",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      name: "24/7 AOG desk",
+      contactType: "customer service",
+      telephone: "+44 7402 465 194",
+      email: "aog@aircraftprogram.com",
+      areaServed: "Worldwide",
+      availableLanguage: "English",
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "00:00",
+        closes: "23:59",
+      },
+    },
+  ],
   founder: { "@type": "Person", name: "James Moon" },
   sameAs: ["https://linkedin.com/company/aircraft-program"],
 };

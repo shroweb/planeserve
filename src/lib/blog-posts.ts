@@ -273,6 +273,16 @@ export const BLOG_POSTS = [
     displayDate: "11 December 2026",
     icon: "docs",
   },
+  {
+    slug: "dangerous-goods-aog-shipping",
+    title: "Dangerous Goods AOG Shipping: Batteries, Oxygen, Bottles",
+    cardTitle: "Dangerous Goods (Hazmat) AOG Shipping",
+    description:
+      "Which aircraft parts count as dangerous goods, why they cannot always go next flight out or by on-board courier, and how to plan hazmat AOG shipping.",
+    published: "2026-12-11",
+    displayDate: "11 December 2026",
+    icon: "truck",
+  },
 ] as const satisfies readonly BlogPost[];
 
 export function getPost(slug: string): BlogPost | undefined {
