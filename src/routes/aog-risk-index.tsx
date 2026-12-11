@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { PageHeader } from "@/components/app/ui";
 import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
 import { ensureSession, getAircraftList, getUsmSignalsPublic } from "@/lib/app.functions";
@@ -82,12 +83,12 @@ function AogRiskIndexPage() {
   return (
     <AppShell>
       <div className="max-w-4xl">
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight">AOG Risk Index</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Fleet-level AOG risk based on USM market availability and historical failure patterns
-          </p>
-        </div>
+        <PageHeader
+          className="mb-6"
+          eyebrow="Intelligence"
+          title="AOG Risk Index"
+          subtitle="Fleet-level AOG risk based on USM market availability and historical failure patterns"
+        />
 
         {/* Overall risk score */}
         <div

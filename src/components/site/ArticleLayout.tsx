@@ -4,6 +4,7 @@ import { Eyebrow } from "@/components/site/Section";
 import { ArrowRightIcon } from "@/components/app/PlaneServeIcons";
 import { BLOG_POSTS, getPost } from "@/lib/blog-posts";
 import { articleLd, breadcrumbLd, jsonLd } from "@/lib/seo";
+import { ReadingAids } from "@/components/site/ReadingAids";
 
 export function ArticleSchema({ slug }: { slug: string }) {
   const post = getPost(slug);
@@ -138,6 +139,7 @@ export function ArticleLayout({
   return (
     <PublicLayout>
       <ArticleSchema slug={slug} />
+      <ReadingAids />
       <section className="brand-dark bg-[#041c2c] text-white">
         <div className="mx-auto max-w-4xl px-6 py-20 md:py-24">
           <Eyebrow>{eyebrow}</Eyebrow>

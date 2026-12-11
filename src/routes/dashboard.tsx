@@ -9,6 +9,7 @@ import {
   DashboardHero,
   HeroMetric,
   Panel,
+  PageLoading,
 } from "@/components/app/ui";
 import { ensureSession, getDashboardData, type AogRecord } from "@/lib/app.functions";
 import {
@@ -53,7 +54,12 @@ function Dashboard() {
     queryFn: () => getDashboardData(),
   });
 
-  if (!data && isLoading) return <AppShell>Loading…</AppShell>;
+  if (!data && isLoading)
+    return (
+      <AppShell>
+        <PageLoading />
+      </AppShell>
+    );
 
   if (!data) {
     return (

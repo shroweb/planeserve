@@ -17,7 +17,7 @@ import {
 import { uploadBrowserFile } from "@/lib/file-upload";
 import { PlanningTab } from "@/components/app/PlanningTab";
 import { getPartsPassport, setDocumentExpiry } from "@/lib/planning.functions";
-import { StatusPill } from "@/components/app/ui";
+import { StatusPill, LoadingRows, PageHeader } from "@/components/app/ui";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -70,20 +70,21 @@ function AircraftPage() {
 
   return (
     <AppShell>
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">My Aircraft</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Manage enrolled aircraft and complete your profile for full AOG cover.
-          </p>
-        </div>
-        <Link
-          to="/enrol"
-          className="rounded-sm bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground"
-        >
-          Enrol another aircraft
-        </Link>
-      </div>
+      <PageHeader
+        eyebrow="Operations"
+        title="My Aircraft"
+        subtitle="Manage enrolled aircraft and complete your profile for full AOG cover."
+        actions={
+          <>
+            <Link
+              to="/enrol"
+              className="rounded-sm bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground"
+            >
+              Enrol another aircraft
+            </Link>
+          </>
+        }
+      />
 
       {!aircraft.length ? (
         <div className="mt-8 rounded-md border border-dashed border-border bg-card p-10 text-center shadow-sm">
@@ -626,25 +627,25 @@ function DocumentsTab({ aircraft }: { aircraft: AircraftRecord }) {
                 {uploaded.map((d) => (
                   <li key={d.id} className="text-xs text-muted-foreground">
                     <div className="flex items-center justify-between gap-3">
-                    {d.storageKey ? (
-                      <a
-                        href={`/api/files/${d.storageKey}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="truncate font-mono text-primary hover:underline"
-                      >
-                        {d.fileName}
-                      </a>
-                    ) : (
-                      <span className="truncate font-mono">{d.fileName}</span>
-                    )}
-                    <span className="shrink-0">
-                      {new Date(d.createdAt).toLocaleDateString("en-GB", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                      })}
-                    </span>
+                      {d.storageKey ? (
+                        <a
+                          href={`/api/files/${d.storageKey}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="truncate font-mono text-primary hover:underline"
+                        >
+                          {d.fileName}
+                        </a>
+                      ) : (
+                        <span className="truncate font-mono">{d.fileName}</span>
+                      )}
+                      <span className="shrink-0">
+                        {new Date(d.createdAt).toLocaleDateString("en-GB", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        })}
+                      </span>
                     </div>
                     <div className="mt-1.5 flex flex-wrap items-center gap-2">
                       <StatusPill tone={reviewTone(d.reviewStatus)}>{d.reviewStatus}</StatusPill>
@@ -690,7 +691,13 @@ function ExpiryPill({ expiresAt }: { expiresAt: string | null }) {
   if (!expiresAt) return null;
   const days = Math.ceil((new Date(expiresAt).getTime() - Date.now()) / 86400000);
   const label =
-    days < 0 ? "Expired" : days === 0 ? "Expires today" : days <= 60 ? `Expires in ${days} days` : null;
+    days < 0
+      ? "Expired"
+      : days === 0
+        ? "Expires today"
+        : days <= 60
+          ? `Expires in ${days} days`
+          : null;
   if (!label) return null;
   return <StatusPill tone={days <= 14 ? "red" : "gold"}>{label}</StatusPill>;
 }
@@ -970,7 +977,7 @@ function PartsHistoryTab({ aircraftId }: { aircraftId: string }) {
   });
 
   if (isLoading) {
-    return <div className="text-sm text-muted-foreground">Loading…</div>;
+    return <LoadingRows rows={4} />;
   }
 
   if (!cases || cases.length === 0) {
@@ -1099,7 +1106,7 @@ function PartsPassportTab({ aircraft }: { aircraft: AircraftRecord }) {
     queryFn: () => getPartsPassport({ data: { aircraftId: aircraft.id } }),
   });
 
-  if (isLoading) return <div className="text-sm text-muted-foreground">Loading…</div>;
+  if (isLoading) return <LoadingRows rows={4} />;
 
   const fmt = (d: string) =>
     new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -1118,13 +1125,14 @@ function PartsPassportTab({ aircraft }: { aircraft: AircraftRecord }) {
     });
     const body = rows
       .map(
-        (c) => `<tr><td>${esc(fmt(c.date))}</td><td>${esc(c.affectedSystem)}${
-          c.ataChapter ? `<div class="sub2">ATA ${esc(c.ataChapter)}</div>` : ""
-        }</td><td class="mono">${esc(c.partNumber || "—")}</td><td>${esc(c.condition || "—")}</td><td>${esc(
-          c.paperwork || "—",
-        )}</td><td class="mono">${esc(c.awbNumber || "—")}</td><td>${
-          c.documents.length ? c.documents.map((d) => esc(d.fileName)).join("<br/>") : "—"
-        }</td></tr>`,
+        (c) =>
+          `<tr><td>${esc(fmt(c.date))}</td><td>${esc(c.affectedSystem)}${
+            c.ataChapter ? `<div class="sub2">ATA ${esc(c.ataChapter)}</div>` : ""
+          }</td><td class="mono">${esc(c.partNumber || "—")}</td><td>${esc(c.condition || "—")}</td><td>${esc(
+            c.paperwork || "—",
+          )}</td><td class="mono">${esc(c.awbNumber || "—")}</td><td>${
+            c.documents.length ? c.documents.map((d) => esc(d.fileName)).join("<br/>") : "—"
+          }</td></tr>`,
       )
       .join("");
     const html = `<!doctype html><html><head><meta charset="utf-8" />

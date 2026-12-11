@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { PageHeader } from "@/components/app/ui";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   ensureAdminSession,
@@ -31,7 +32,12 @@ function AdminDataPage() {
   return (
     <AppShell variant="admin">
       <div className="max-w-5xl">
-        <h1 className="text-xl font-semibold mb-5">Data Management</h1>
+        <PageHeader
+          className="mb-5"
+          eyebrow="Tools"
+          title="Data Management"
+          subtitle="Market signals and the case failure log behind the AOG Risk Index."
+        />
         <div className="flex gap-1 border-b border-border mb-6">
           {(
             [

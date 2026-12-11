@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { PageHeader } from "@/components/app/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
 import {
@@ -68,11 +69,11 @@ function Billing() {
 
   return (
     <AppShell>
-      <h1 className="text-2xl font-semibold tracking-tight">Billing</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Billing is per aircraft. Your account is free; each enrolled aircraft has its own plan,
-        subscription and invoices.
-      </p>
+      <PageHeader
+        eyebrow="Account"
+        title="Billing"
+        subtitle="Billing is per aircraft. Your account is free; each enrolled aircraft has its own plan, subscription and invoices."
+      />
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         <Card label="Monthly aircraft" value={String(monthly)} />
         <Card label="Annual aircraft" value={String(annual)} />

@@ -1,6 +1,8 @@
 import { Link, useLocation } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { ViewAsSwitcher } from "./ViewAsSwitcher";
-import { Menu } from "lucide-react";
+import { ChevronRight, Menu } from "lucide-react";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import {
   AogIcon,
   DashboardIcon,
@@ -112,6 +114,19 @@ const adminSections: { title: string; items: NavItem[] }[] = [
 
 const adminLinks: NavItem[] = adminSections.flatMap((s) => s.items);
 
+// Detail pages that belong to a nav item without sharing its URL prefix.
+const PARENT_ROUTES: { prefix: string; to: string }[] = [{ prefix: "/aog/", to: "/aog-cases" }];
+
+// A nav item is active on its own page and on any page nested beneath it,
+// so detail views keep their section highlighted.
+function isActivePath(pathname: string, to: string): boolean {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  if (path === to) return true;
+  if (PARENT_ROUTES.some((r) => r.to === to && path.startsWith(r.prefix))) return true;
+  if (to === "/admin" || to === "/dashboard") return false;
+  return path.startsWith(`${to}/`);
+}
+
 function NavLinkRow({ item, active, badge }: { item: NavItem; active: boolean; badge: number }) {
   const Icon = item.icon;
   return (
@@ -213,6 +228,20 @@ export function AppShell({ children, variant = "member" }: Props) {
     return 0;
   }
 
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  useEffect(() => {
+    setMobileNavOpen(false);
+  }, [loc.pathname]);
+
+  const sections = variant === "admin" ? adminSections : memberSections;
+  const currentSection = sections.find((sec) =>
+    sec.items.some((i) => isActivePath(loc.pathname, i.to)),
+  );
+  const currentItem = links.find((l) => isActivePath(loc.pathname, l.to));
+  const segment = loc.pathname.split("/").filter(Boolean).pop() ?? "";
+  const fallbackLabel = segment.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const isDetail = !!currentItem && loc.pathname.replace(/\/+$/, "") !== currentItem.to;
+
   async function signOut() {
     queryClient.clear();
     await signOutAndRedirect("/");
@@ -288,7 +317,7 @@ export function AppShell({ children, variant = "member" }: Props) {
                     <NavLinkRow
                       key={l.label}
                       item={l}
-                      active={loc.pathname === l.to}
+                      active={isActivePath(loc.pathname, l.to)}
                       badge={getBadge(l.to)}
                     />
                   ))}
@@ -300,7 +329,7 @@ export function AppShell({ children, variant = "member" }: Props) {
                     {section.title}
                   </div>
                   {section.items.map((l) => {
-                    const active = loc.pathname === l.to;
+                    const active = isActivePath(loc.pathname, l.to);
                     const isAog = l.label === "Submit AOG";
                     const Icon = l.icon;
                     return (
@@ -351,7 +380,7 @@ export function AppShell({ children, variant = "member" }: Props) {
         </nav>
         <div className="border-t border-white/10 p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-sm font-bold text-white">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[oklch(0.6_0.12_235)] to-[oklch(0.42_0.1_245)] text-sm font-bold text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18)]">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
@@ -383,13 +412,41 @@ export function AppShell({ children, variant = "member" }: Props) {
         </div>
       </aside>
       <div className="min-w-0 flex-1 overflow-x-hidden">
-        <div className="border-b border-border bg-white">
+        <div className="sticky top-0 z-40 border-b border-border/70 bg-white/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/70">
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8">
-            <div className="min-w-0 text-sm text-muted-foreground">
-              <span className="text-foreground font-medium">
-                {links.find((l) => l.to === loc.pathname)?.label ?? loc.pathname.split("/").pop()}
-              </span>
-            </div>
+            <nav aria-label="Breadcrumb" className="min-w-0">
+              <ol className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
+                <li className="hidden sm:block">
+                  {variant === "admin" ? "Operations" : "Member area"}
+                </li>
+                {currentSection && (
+                  <>
+                    <ChevronRight className="hidden h-3.5 w-3.5 opacity-50 sm:block" />
+                    <li className="hidden sm:block">{currentSection.title}</li>
+                  </>
+                )}
+                <ChevronRight className="hidden h-3.5 w-3.5 opacity-50 sm:block" />
+                <li className="truncate">
+                  {isDetail && currentItem ? (
+                    <Link to={currentItem.to} className="hover:text-foreground">
+                      {currentItem.label}
+                    </Link>
+                  ) : (
+                    <span className="font-medium text-foreground" aria-current="page">
+                      {currentItem?.label ?? fallbackLabel}
+                    </span>
+                  )}
+                </li>
+                {isDetail && (
+                  <>
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-50" />
+                    <li className="truncate font-medium text-foreground" aria-current="page">
+                      Details
+                    </li>
+                  </>
+                )}
+              </ol>
+            </nav>
 
             <div className="flex min-w-0 flex-wrap items-center justify-end gap-3">
               {/* Unread messages pill */}
@@ -416,61 +473,97 @@ export function AppShell({ children, variant = "member" }: Props) {
                     : `${getBadge("/notifications")} notifications`}
                 </Link>
               )}
-              <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <span className="hidden text-[10px] font-semibold uppercase tracking-widest text-muted-foreground sm:inline">
                 {variant === "admin" ? "Admin" : "Subscriber"}
               </span>
               <button
                 onClick={signOut}
-                className="flex items-center gap-1.5 rounded-sm border border-border px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                className="hidden items-center sm:flex gap-1.5 rounded-sm border border-border px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-muted/70 hover:text-foreground"
               >
                 <LogoutIcon className="h-3.5 w-3.5" />
                 Sign out
               </button>
-              <details className="relative md:hidden">
-                <summary className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-sm border border-border text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
-                  <Menu className="h-4 w-4" />
-                </summary>
-                <div className="absolute right-0 top-11 z-50 w-56 rounded-md border border-border bg-card p-2 shadow-lg">
-                  {links.map((l) => {
-                    const active = loc.pathname === l.to;
-                    const Icon = l.icon;
-                    return (
-                      <Link
-                        key={l.to}
-                        to={l.to}
-                        className={`flex items-center gap-3 rounded-sm px-3 py-2 text-sm ${
-                          active
-                            ? "bg-muted text-foreground"
-                            : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
-                        }`}
-                      >
-                        <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-                        {l.label}
-                      </Link>
-                    );
-                  })}
-                  <div className="my-2 border-t border-border" />
+              {variant === "member" &&
+                hasAircraft &&
+                !isActivePath(loc.pathname, "/submit-aog") && (
                   <Link
-                    to={variant === "admin" ? "/dashboard" : "/admin"}
-                    className="block rounded-sm px-3 py-2 text-sm text-accent hover:bg-muted/70"
+                    to="/submit-aog"
+                    className="flex items-center gap-1.5 rounded-sm bg-red-600 px-3 py-2 text-xs font-semibold text-white shadow-xs hover:bg-red-700 md:hidden"
                   >
-                    Switch to {variant === "admin" ? "Member" : "Admin"} View
+                    <AogIcon className="h-3.5 w-3.5" />
+                    AOG
                   </Link>
-                  <button
-                    onClick={signOut}
-                    className="mt-1 block w-full rounded-sm px-3 py-2 text-left text-sm text-muted-foreground hover:bg-muted/70 hover:text-foreground"
-                  >
-                    Sign out
-                  </button>
-                </div>
-              </details>
+                )}
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen(true)}
+                aria-label="Open menu"
+                className="flex h-9 w-9 items-center justify-center rounded-sm border border-border text-foreground hover:bg-muted/70 md:hidden"
+              >
+                <Menu className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </div>
-        <main className="w-full max-w-full overflow-x-hidden px-4 py-6 md:px-8 md:py-8">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="w-full max-w-full overflow-x-hidden px-4 py-6 outline-none md:px-8 md:py-8"
+        >
           {children}
         </main>
       </div>
+      <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
+        <SheetContent
+          side="left"
+          className="flex w-[82%] max-w-xs flex-col gap-0 border-r-0 bg-[#001b2e] p-0 text-white [&>button]:text-white/70 [&>button]:hover:text-white"
+        >
+          <SheetTitle className="sr-only">Navigation</SheetTitle>
+          <div className="border-b border-white/10 px-6 py-5">
+            <img src="/logo-white.png" className="mb-1 h-8 w-auto" alt="Aircraft Program" />
+            <div className="pl-0.5 text-[9px] font-semibold uppercase tracking-widest text-white/40">
+              {variant === "admin" ? "Operations" : "Member Area"}
+            </div>
+          </div>
+          <nav className="flex-1 overflow-y-auto px-3 py-4">
+            {sections.map((section) => (
+              <div key={section.title} className="mb-4 last:mb-0">
+                <div className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-widest text-white/35">
+                  {section.title}
+                </div>
+                {section.items.map((l) => (
+                  <NavLinkRow
+                    key={l.label}
+                    item={
+                      variant === "member" && l.to === "/submit-aog" && !hasAircraft
+                        ? { ...l, to: "/enrol" }
+                        : l
+                    }
+                    active={isActivePath(loc.pathname, l.to)}
+                    badge={getBadge(l.to)}
+                  />
+                ))}
+              </div>
+            ))}
+          </nav>
+          <div className="border-t border-white/10 p-4">
+            <div className="truncate text-xs font-medium text-white/85">
+              {user?.name ?? "Aircraft Program user"}
+            </div>
+            <div className="mt-3 flex items-center gap-4 text-xs">
+              <Link
+                to={variant === "admin" ? "/dashboard" : "/admin"}
+                className="text-white/60 hover:text-white"
+              >
+                Switch to {variant === "admin" ? "member" : "admin"} view
+              </Link>
+              <button onClick={signOut} className="text-white/60 hover:text-white">
+                Sign out
+              </button>
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
       <ViewAsSwitcher current={variant === "admin" ? "Admin" : "Subscriber"} />
     </div>
   );

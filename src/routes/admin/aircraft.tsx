@@ -1,7 +1,7 @@
 import { createFileRoute, redirect, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
-import { StatusPill, statusTone } from "@/components/app/ui";
+import { StatusPill, statusTone, PageHeader } from "@/components/app/ui";
 import {
   ensureAdminSession,
   getAdminAircraft,
@@ -103,8 +103,7 @@ function AdminAircraft() {
 
   const linkedParts = selectedAircraft
     ? partsRequests.filter(
-        (pr: any) =>
-          pr.aircraftReg?.toLowerCase() === selectedAircraft.registration?.toLowerCase(),
+        (pr: any) => pr.aircraftReg?.toLowerCase() === selectedAircraft.registration?.toLowerCase(),
       )
     : [];
 
@@ -122,23 +121,28 @@ function AdminAircraft() {
 
   return (
     <AppShell variant="admin">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Aircraft Maintenance Files</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Complete digital maintenance & rotable support dossiers with predictive sourcing intelligence.
-          </p>
-        </div>
-        <Link
-          to="/admin/parts-requests"
-          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3.5 py-2 text-xs font-semibold shadow-sm hover:bg-muted"
-        >
-          Parts Sourcing Desk <ArrowUpRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
+      <PageHeader
+        eyebrow="Ops desk"
+        title="Aircraft Maintenance Files"
+        subtitle="Complete digital maintenance & rotable support dossiers with predictive sourcing intelligence."
+        actions={
+          <>
+            <Link
+              to="/admin/parts-requests"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3.5 py-2 text-xs font-semibold shadow-sm hover:bg-muted"
+            >
+              Parts Sourcing Desk <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </>
+        }
+      />
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        <StatCard label="Enrolled Aircraft" value={String(activeAircraft.length)} detail="Monitored in digital fleet" />
+        <StatCard
+          label="Enrolled Aircraft"
+          value={String(activeAircraft.length)}
+          detail="Monitored in digital fleet"
+        />
         <StatCard
           label="Pending Verification"
           value={String(
@@ -213,7 +217,9 @@ function AdminAircraft() {
                     <div className="text-[11px] text-muted-foreground">{a.category}</div>
                   </Td>
                   <Td>
-                    <div className="font-medium">{a.ownerOperatorName || u?.company || u?.name}</div>
+                    <div className="font-medium">
+                      {a.ownerOperatorName || u?.company || u?.name}
+                    </div>
                     <div className="text-[11px] text-muted-foreground">{u?.email}</div>
                   </Td>
                   <Td className="font-mono">{a.baseAirport || "—"}</Td>
@@ -373,14 +379,30 @@ function AircraftDossierModal({
                 {aircraft.makeModel} — <span className="text-primary">{aircraft.registration}</span>
               </h2>
               <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                <span>{aircraft.ownerOperatorName || owner?.company || owner?.name || "Operator unassigned"}</span>
+                <span>
+                  {aircraft.ownerOperatorName ||
+                    owner?.company ||
+                    owner?.name ||
+                    "Operator unassigned"}
+                </span>
                 <span>•</span>
-                <span>Base: <strong className="font-mono text-foreground">{aircraft.baseAirport || "Not recorded"}</strong></span>
+                <span>
+                  Base:{" "}
+                  <strong className="font-mono text-foreground">
+                    {aircraft.baseAirport || "Not recorded"}
+                  </strong>
+                </span>
                 <span>•</span>
-                <span>Cover: <StatusPill tone={statusTone(aircraft.verificationStatus)}>{aircraft.verificationStatus}</StatusPill></span>
+                <span>
+                  Cover:{" "}
+                  <StatusPill tone={statusTone(aircraft.verificationStatus)}>
+                    {aircraft.verificationStatus}
+                  </StatusPill>
+                </span>
                 <span>•</span>
                 <span className="font-semibold text-foreground">
-                  {aircraft.plan === "annual" ? "Annual Cover" : "Monthly Cover"} ({aircraft.subscriptionStatus})
+                  {aircraft.plan === "annual" ? "Annual Cover" : "Monthly Cover"} (
+                  {aircraft.subscriptionStatus})
                 </span>
               </div>
             </div>
@@ -481,45 +503,138 @@ function AircraftDossierModal({
           {isEditing ? (
             <div className="space-y-6">
               <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 text-sm text-primary">
-                <strong>Editing Aircraft File:</strong> Any adjustments made here will update the live technical profile and support records for {aircraft.registration}.
+                <strong>Editing Aircraft File:</strong> Any adjustments made here will update the
+                live technical profile and support records for {aircraft.registration}.
               </div>
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div className="space-y-4 rounded-lg border border-border bg-card p-5">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">General Specs</h3>
-                  <Field label="MSN / Serial Number" value={formData.serialNumber} onChange={(v) => setFormData({ ...formData, serialNumber: v })} />
-                  <Field label="Year of Manufacture" value={formData.yearOfManufacture} onChange={(v) => setFormData({ ...formData, yearOfManufacture: v })} />
-                  <Field label="Home Base Airport" value={formData.baseAirport} onChange={(v) => setFormData({ ...formData, baseAirport: v })} />
-                  <Field label="Owner / Operator Name" value={formData.ownerOperatorName} onChange={(v) => setFormData({ ...formData, ownerOperatorName: v })} />
-                  <Field label="Operations (e.g. Part 91 / 135)" value={formData.typeOfOperations} onChange={(v) => setFormData({ ...formData, typeOfOperations: v })} />
-                  <Field label="Total Airframe Hours" value={formData.totalAirframeHours} onChange={(v) => setFormData({ ...formData, totalAirframeHours: v })} />
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    General Specs
+                  </h3>
+                  <Field
+                    label="MSN / Serial Number"
+                    value={formData.serialNumber}
+                    onChange={(v) => setFormData({ ...formData, serialNumber: v })}
+                  />
+                  <Field
+                    label="Year of Manufacture"
+                    value={formData.yearOfManufacture}
+                    onChange={(v) => setFormData({ ...formData, yearOfManufacture: v })}
+                  />
+                  <Field
+                    label="Home Base Airport"
+                    value={formData.baseAirport}
+                    onChange={(v) => setFormData({ ...formData, baseAirport: v })}
+                  />
+                  <Field
+                    label="Owner / Operator Name"
+                    value={formData.ownerOperatorName}
+                    onChange={(v) => setFormData({ ...formData, ownerOperatorName: v })}
+                  />
+                  <Field
+                    label="Operations (e.g. Part 91 / 135)"
+                    value={formData.typeOfOperations}
+                    onChange={(v) => setFormData({ ...formData, typeOfOperations: v })}
+                  />
+                  <Field
+                    label="Total Airframe Hours"
+                    value={formData.totalAirframeHours}
+                    onChange={(v) => setFormData({ ...formData, totalAirframeHours: v })}
+                  />
                 </div>
 
                 <div className="space-y-4 rounded-lg border border-border bg-card p-5">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Engines & APU</h3>
-                  <Field label="Engine Manufacturer" value={formData.engineManufacturer} onChange={(v) => setFormData({ ...formData, engineManufacturer: v })} />
-                  <Field label="Engine Type / Model" value={formData.engineType} onChange={(v) => setFormData({ ...formData, engineType: v })} />
-                  <Field label="Engine Program (JSSI, Rolls, MSP, etc.)" value={formData.engineProgram} onChange={(v) => setFormData({ ...formData, engineProgram: v })} />
-                  <Field label="Engine Serial Numbers" value={formData.engineSerialNumbers} onChange={(v) => setFormData({ ...formData, engineSerialNumbers: v })} />
-                  <Field label="APU Make & Model" value={formData.apuMakeModel} onChange={(v) => setFormData({ ...formData, apuMakeModel: v })} />
-                  <Field label="Maintenance Programme" value={formData.maintenanceProgramme} onChange={(v) => setFormData({ ...formData, maintenanceProgramme: v })} />
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Engines & APU
+                  </h3>
+                  <Field
+                    label="Engine Manufacturer"
+                    value={formData.engineManufacturer}
+                    onChange={(v) => setFormData({ ...formData, engineManufacturer: v })}
+                  />
+                  <Field
+                    label="Engine Type / Model"
+                    value={formData.engineType}
+                    onChange={(v) => setFormData({ ...formData, engineType: v })}
+                  />
+                  <Field
+                    label="Engine Program (JSSI, Rolls, MSP, etc.)"
+                    value={formData.engineProgram}
+                    onChange={(v) => setFormData({ ...formData, engineProgram: v })}
+                  />
+                  <Field
+                    label="Engine Serial Numbers"
+                    value={formData.engineSerialNumbers}
+                    onChange={(v) => setFormData({ ...formData, engineSerialNumbers: v })}
+                  />
+                  <Field
+                    label="APU Make & Model"
+                    value={formData.apuMakeModel}
+                    onChange={(v) => setFormData({ ...formData, apuMakeModel: v })}
+                  />
+                  <Field
+                    label="Maintenance Programme"
+                    value={formData.maintenanceProgramme}
+                    onChange={(v) => setFormData({ ...formData, maintenanceProgramme: v })}
+                  />
                 </div>
 
                 <div className="space-y-4 rounded-lg border border-border bg-card p-5">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Chief Pilot & Maintenance POC</h3>
-                  <Field label="PIC / Chief Pilot Name" value={formData.picName} onChange={(v) => setFormData({ ...formData, picName: v })} />
-                  <Field label="PIC Mobile Phone" value={formData.picPhone} onChange={(v) => setFormData({ ...formData, picPhone: v })} />
-                  <Field label="PIC Email Address" value={formData.picEmail} onChange={(v) => setFormData({ ...formData, picEmail: v })} />
-                  <Field label="CAMO / Maintenance POC" value={formData.maintenancePoc} onChange={(v) => setFormData({ ...formData, maintenancePoc: v })} />
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Chief Pilot & Maintenance POC
+                  </h3>
+                  <Field
+                    label="PIC / Chief Pilot Name"
+                    value={formData.picName}
+                    onChange={(v) => setFormData({ ...formData, picName: v })}
+                  />
+                  <Field
+                    label="PIC Mobile Phone"
+                    value={formData.picPhone}
+                    onChange={(v) => setFormData({ ...formData, picPhone: v })}
+                  />
+                  <Field
+                    label="PIC Email Address"
+                    value={formData.picEmail}
+                    onChange={(v) => setFormData({ ...formData, picEmail: v })}
+                  />
+                  <Field
+                    label="CAMO / Maintenance POC"
+                    value={formData.maintenancePoc}
+                    onChange={(v) => setFormData({ ...formData, maintenancePoc: v })}
+                  />
                 </div>
 
                 <div className="space-y-4 rounded-lg border border-border bg-card p-5">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">AMO (Part 145 Facility)</h3>
-                  <Field label="AMO Facility Name" value={formData.amoName} onChange={(v) => setFormData({ ...formData, amoName: v })} />
-                  <Field label="AMO Facility Location" value={formData.amoLocation} onChange={(v) => setFormData({ ...formData, amoLocation: v })} />
-                  <Field label="AMO Standard Phone" value={formData.amoPhone} onChange={(v) => setFormData({ ...formData, amoPhone: v })} />
-                  <Field label="AMO 24/7 Emergency Line" value={formData.amoEmergencyPhone} onChange={(v) => setFormData({ ...formData, amoEmergencyPhone: v })} />
-                  <Field label="AMO Email" value={formData.amoEmail} onChange={(v) => setFormData({ ...formData, amoEmail: v })} />
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    AMO (Part 145 Facility)
+                  </h3>
+                  <Field
+                    label="AMO Facility Name"
+                    value={formData.amoName}
+                    onChange={(v) => setFormData({ ...formData, amoName: v })}
+                  />
+                  <Field
+                    label="AMO Facility Location"
+                    value={formData.amoLocation}
+                    onChange={(v) => setFormData({ ...formData, amoLocation: v })}
+                  />
+                  <Field
+                    label="AMO Standard Phone"
+                    value={formData.amoPhone}
+                    onChange={(v) => setFormData({ ...formData, amoPhone: v })}
+                  />
+                  <Field
+                    label="AMO 24/7 Emergency Line"
+                    value={formData.amoEmergencyPhone}
+                    onChange={(v) => setFormData({ ...formData, amoEmergencyPhone: v })}
+                  />
+                  <Field
+                    label="AMO Email"
+                    value={formData.amoEmail}
+                    onChange={(v) => setFormData({ ...formData, amoEmail: v })}
+                  />
                 </div>
               </div>
 
@@ -546,10 +661,26 @@ function AircraftDossierModal({
               {tab === "info" && (
                 <div className="space-y-6">
                   <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    <InfoTile label="Manufacturer Serial (MSN)" value={aircraft.serialNumber || "—"} isMono />
-                    <InfoTile label="Year of Manufacture" value={aircraft.yearOfManufacture || "—"} />
-                    <InfoTile label="Home Base Airport" value={aircraft.baseAirport || "—"} isMono />
-                    <InfoTile label="Airframe Total Time" value={aircraft.totalAirframeHours ? `${aircraft.totalAirframeHours} hrs` : "—"} />
+                    <InfoTile
+                      label="Manufacturer Serial (MSN)"
+                      value={aircraft.serialNumber || "—"}
+                      isMono
+                    />
+                    <InfoTile
+                      label="Year of Manufacture"
+                      value={aircraft.yearOfManufacture || "—"}
+                    />
+                    <InfoTile
+                      label="Home Base Airport"
+                      value={aircraft.baseAirport || "—"}
+                      isMono
+                    />
+                    <InfoTile
+                      label="Airframe Total Time"
+                      value={
+                        aircraft.totalAirframeHours ? `${aircraft.totalAirframeHours} hrs` : "—"
+                      }
+                    />
                   </div>
 
                   <div className="grid gap-6 md:grid-cols-2">
@@ -559,12 +690,24 @@ function AircraftDossierModal({
                         Operator & Registry Identification
                       </h3>
                       <div className="divide-y divide-border text-sm">
-                        <Row label="Registered Owner" value={aircraft.ownerOperatorName || owner?.name || "—"} />
-                        <Row label="Operating Entity" value={owner?.company || aircraft.ownerOperatorName || "—"} />
+                        <Row
+                          label="Registered Owner"
+                          value={aircraft.ownerOperatorName || owner?.name || "—"}
+                        />
+                        <Row
+                          label="Operating Entity"
+                          value={owner?.company || aircraft.ownerOperatorName || "—"}
+                        />
                         <Row label="Airframe Category" value={aircraft.category} />
                         <Row label="Make & Model" value={aircraft.makeModel} />
-                        <Row label="Operations Standard" value={aircraft.typeOfOperations || "Part 91 / 135"} />
-                        <Row label="Registry Standard" value={aircraft.registryStandard || "Standard Airworthiness"} />
+                        <Row
+                          label="Operations Standard"
+                          value={aircraft.typeOfOperations || "Part 91 / 135"}
+                        />
+                        <Row
+                          label="Registry Standard"
+                          value={aircraft.registryStandard || "Standard Airworthiness"}
+                        />
                         <Row label="Nationality" value={aircraft.nationality || "—"} />
                       </div>
                     </div>
@@ -577,11 +720,31 @@ function AircraftDossierModal({
                       <div className="divide-y divide-border text-sm">
                         <Row label="AOG Response Tier" value="24/7 Priority Hotline Active" />
                         <Row label="Verification Status" value={aircraft.verificationStatus} />
-                        <Row label="Program Tier" value={aircraft.plan === "annual" ? "Annual Elite ($1,000/yr)" : "Monthly Standard ($100/mo)"} />
-                        <Row label="Enrolled Since" value={new Date(aircraft.createdAt).toLocaleDateString("en-GB", { month: "short", day: "numeric", year: "numeric" })} />
+                        <Row
+                          label="Program Tier"
+                          value={
+                            aircraft.plan === "annual"
+                              ? "Annual Elite ($1,000/yr)"
+                              : "Monthly Standard ($100/mo)"
+                          }
+                        />
+                        <Row
+                          label="Enrolled Since"
+                          value={new Date(aircraft.createdAt).toLocaleDateString("en-GB", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })}
+                        />
                         <Row label="Insurer / Underwriter" value={aircraft.insurerName || "—"} />
-                        <Row label="Insurance Policy Ref" value={aircraft.insurerPolicyRef || "—"} />
-                        <Row label="Maintenance Programme" value={aircraft.maintenanceProgramme || "CAMP / CMP Systems"} />
+                        <Row
+                          label="Insurance Policy Ref"
+                          value={aircraft.insurerPolicyRef || "—"}
+                        />
+                        <Row
+                          label="Maintenance Programme"
+                          value={aircraft.maintenanceProgramme || "CAMP / CMP Systems"}
+                        />
                       </div>
                     </div>
                   </div>
@@ -599,18 +762,24 @@ function AircraftDossierModal({
                           <User className="h-4 w-4 text-accent" />
                           Chief Pilot / Pilot in Command (PIC)
                         </h3>
-                        <span className="rounded bg-accent/10 px-2 py-0.5 text-[10px] font-semibold text-accent">Cockpit Contact</span>
+                        <span className="rounded bg-accent/10 px-2 py-0.5 text-[10px] font-semibold text-accent">
+                          Cockpit Contact
+                        </span>
                       </div>
                       <div className="space-y-3 text-sm">
                         <div>
                           <div className="text-xs text-muted-foreground">Name</div>
-                          <div className="font-semibold text-foreground text-base">{aircraft.picName || "No PIC recorded"}</div>
+                          <div className="font-semibold text-foreground text-base">
+                            {aircraft.picName || "No PIC recorded"}
+                          </div>
                         </div>
                         {aircraft.picPhone && (
                           <div className="flex items-center justify-between rounded-md border border-border bg-background p-3">
                             <div>
                               <div className="text-[11px] text-muted-foreground">Direct Mobile</div>
-                              <div className="font-mono text-xs font-semibold text-foreground">{aircraft.picPhone}</div>
+                              <div className="font-mono text-xs font-semibold text-foreground">
+                                {aircraft.picPhone}
+                              </div>
                             </div>
                             <a
                               href={`tel:${aircraft.picPhone}`}
@@ -624,7 +793,9 @@ function AircraftDossierModal({
                           <div className="flex items-center justify-between rounded-md border border-border bg-background p-3">
                             <div>
                               <div className="text-[11px] text-muted-foreground">Email</div>
-                              <div className="text-xs font-medium text-foreground">{aircraft.picEmail}</div>
+                              <div className="text-xs font-medium text-foreground">
+                                {aircraft.picEmail}
+                              </div>
                             </div>
                             <a
                               href={`mailto:${aircraft.picEmail}`}
@@ -644,19 +815,29 @@ function AircraftDossierModal({
                           <Wrench className="h-4 w-4 text-accent" />
                           Approved Maintenance Org (AMO / Part 145)
                         </h3>
-                        <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600">Part 145 MRO</span>
+                        <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600">
+                          Part 145 MRO
+                        </span>
                       </div>
                       <div className="space-y-3 text-sm">
                         <div>
                           <div className="text-xs text-muted-foreground">MRO Facility Name</div>
-                          <div className="font-semibold text-foreground text-base">{aircraft.amoName || "No AMO recorded"}</div>
-                          <div className="text-xs text-muted-foreground mt-0.5">{aircraft.amoLocation || "Location unassigned"}</div>
+                          <div className="font-semibold text-foreground text-base">
+                            {aircraft.amoName || "No AMO recorded"}
+                          </div>
+                          <div className="text-xs text-muted-foreground mt-0.5">
+                            {aircraft.amoLocation || "Location unassigned"}
+                          </div>
                         </div>
                         {aircraft.amoEmergencyPhone && (
                           <div className="flex items-center justify-between rounded-md border border-rose-500/30 bg-rose-500/10 p-3">
                             <div>
-                              <div className="text-[11px] font-semibold uppercase tracking-wider text-rose-600">24/7 AOG Emergency Line</div>
-                              <div className="font-mono text-xs font-bold text-rose-700">{aircraft.amoEmergencyPhone}</div>
+                              <div className="text-[11px] font-semibold uppercase tracking-wider text-rose-600">
+                                24/7 AOG Emergency Line
+                              </div>
+                              <div className="font-mono text-xs font-bold text-rose-700">
+                                {aircraft.amoEmergencyPhone}
+                              </div>
                             </div>
                             <a
                               href={`tel:${aircraft.amoEmergencyPhone}`}
@@ -670,7 +851,9 @@ function AircraftDossierModal({
                           <div className="flex items-center justify-between rounded-md border border-border bg-background p-3">
                             <div>
                               <div className="text-[11px] text-muted-foreground">Standard Line</div>
-                              <div className="font-mono text-xs text-foreground">{aircraft.amoPhone}</div>
+                              <div className="font-mono text-xs text-foreground">
+                                {aircraft.amoPhone}
+                              </div>
                             </div>
                             <a
                               href={`tel:${aircraft.amoPhone}`}
@@ -683,7 +866,9 @@ function AircraftDossierModal({
                         {aircraft.amoEmail && (
                           <div className="flex items-center justify-between rounded-md border border-border bg-background p-3">
                             <div>
-                              <div className="text-[11px] text-muted-foreground">AMO Desk Email</div>
+                              <div className="text-[11px] text-muted-foreground">
+                                AMO Desk Email
+                              </div>
                               <div className="text-xs text-foreground">{aircraft.amoEmail}</div>
                             </div>
                             <a
@@ -708,7 +893,10 @@ function AircraftDossierModal({
                         <Row label="Company / Entity" value={owner?.company || "—"} />
                         <Row label="Email" value={owner?.email || "—"} />
                         <Row label="Primary Phone" value={owner?.phone || "—"} />
-                        <Row label="CAMO / Maintenance POC" value={aircraft.maintenancePoc || "—"} />
+                        <Row
+                          label="CAMO / Maintenance POC"
+                          value={aircraft.maintenancePoc || "—"}
+                        />
                       </div>
                     </div>
 
@@ -722,7 +910,10 @@ function AircraftDossierModal({
                         <Row label="Insurer / Underwriter" value={aircraft.insurerName || "—"} />
                         <Row label="Policy Reference" value={aircraft.insurerPolicyRef || "—"} />
                         <Row label="Desk Emergency Dispatch" value="ops@aircraftprogram.com" />
-                        <Row label="AOG Priority Routing" value="Tier 1 Active (No Handling Fees)" />
+                        <Row
+                          label="AOG Priority Routing"
+                          value="Tier 1 Active (No Handling Fees)"
+                        />
                       </div>
                     </div>
                   </div>
@@ -750,14 +941,24 @@ function AircraftDossierModal({
                           label="Engine Maintenance Program"
                           value={
                             aircraft.engineProgram ? (
-                              <span className="font-semibold text-primary">{aircraft.engineProgram}</span>
+                              <span className="font-semibold text-primary">
+                                {aircraft.engineProgram}
+                              </span>
                             ) : (
                               "None recorded"
                             )
                           }
                         />
-                        <Row label="Engine Serial Numbers" value={aircraft.engineSerialNumbers || "—"} />
-                        <Row label="Total Airframe Hours" value={aircraft.totalAirframeHours ? `${aircraft.totalAirframeHours} hrs` : "—"} />
+                        <Row
+                          label="Engine Serial Numbers"
+                          value={aircraft.engineSerialNumbers || "—"}
+                        />
+                        <Row
+                          label="Total Airframe Hours"
+                          value={
+                            aircraft.totalAirframeHours ? `${aircraft.totalAirframeHours} hrs` : "—"
+                          }
+                        />
                       </div>
                     </div>
 
@@ -767,15 +968,27 @@ function AircraftDossierModal({
                         Auxiliary Power Unit (APU) & Propellers
                       </h3>
                       <div className="divide-y divide-border text-sm">
-                        <Row label="APU Make & Model" value={aircraft.apuMakeModel || "Honeywell / Sundstrand Line"} />
+                        <Row
+                          label="APU Make & Model"
+                          value={aircraft.apuMakeModel || "Honeywell / Sundstrand Line"}
+                        />
                         {hasPropeller(aircraft.category) && (
                           <>
-                            <Row label="Propeller Manufacturer" value={aircraft.propellerManufacturer || "—"} />
+                            <Row
+                              label="Propeller Manufacturer"
+                              value={aircraft.propellerManufacturer || "—"}
+                            />
                             <Row label="Propeller Model" value={aircraft.propellerType || "—"} />
-                            <Row label="Propeller Serials" value={aircraft.propellerSerialNumbers || "—"} />
+                            <Row
+                              label="Propeller Serials"
+                              value={aircraft.propellerSerialNumbers || "—"}
+                            />
                           </>
                         )}
-                        <Row label="Maintenance Programme" value={aircraft.maintenanceProgramme || "Manufacturer Spec"} />
+                        <Row
+                          label="Maintenance Programme"
+                          value={aircraft.maintenanceProgramme || "Manufacturer Spec"}
+                        />
                       </div>
                     </div>
                   </div>
@@ -787,9 +1000,12 @@ function AircraftDossierModal({
                 <div className="space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <h3 className="text-sm font-semibold text-foreground">Historical Maintenance & Sourcing Events</h3>
+                      <h3 className="text-sm font-semibold text-foreground">
+                        Historical Maintenance & Sourcing Events
+                      </h3>
                       <p className="text-xs text-muted-foreground mt-0.5">
-                        Recorded AOG dispatch calls and parts procurement quotes for tail {aircraft.registration}.
+                        Recorded AOG dispatch calls and parts procurement quotes for tail{" "}
+                        {aircraft.registration}.
                       </p>
                     </div>
                     <div className="flex gap-2">
@@ -808,7 +1024,10 @@ function AircraftDossierModal({
                       <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                         AOG Emergency Cases ({linkedAog.length})
                       </span>
-                      <Link to="/admin/aog" className="text-xs text-muted-foreground hover:text-foreground">
+                      <Link
+                        to="/admin/aog"
+                        className="text-xs text-muted-foreground hover:text-foreground"
+                      >
                         View AOG queue →
                       </Link>
                     </div>
@@ -818,16 +1037,26 @@ function AircraftDossierModal({
                           <div key={r.id} className="p-4 hover:bg-muted/30 transition-colors">
                             <div className="flex items-center justify-between">
                               <div className="flex items-center gap-2">
-                                <span className="font-mono text-xs font-bold">{r.id.slice(-8).toUpperCase()}</span>
+                                <span className="font-mono text-xs font-bold">
+                                  {r.id.slice(-8).toUpperCase()}
+                                </span>
                                 <StatusPill tone={statusTone(r.status)}>{r.status}</StatusPill>
-                                <span className="text-xs font-semibold text-foreground">{r.affectedSystem}</span>
+                                <span className="text-xs font-semibold text-foreground">
+                                  {r.affectedSystem}
+                                </span>
                               </div>
                               <span className="text-xs text-muted-foreground">
                                 {new Date(r.createdAt).toLocaleDateString("en-GB")}
                               </span>
                             </div>
                             <div className="mt-2 text-xs text-muted-foreground">
-                              Part: <code className="font-bold text-foreground">{r.partNumber || "Unspecified"}</code> · Urgency: <span className="font-medium text-foreground">{r.urgency}</span> · Location: {r.location || aircraft.baseAirport}
+                              Part:{" "}
+                              <code className="font-bold text-foreground">
+                                {r.partNumber || "Unspecified"}
+                              </code>{" "}
+                              · Urgency:{" "}
+                              <span className="font-medium text-foreground">{r.urgency}</span> ·
+                              Location: {r.location || aircraft.baseAirport}
                             </div>
                             {r.issueDescription && (
                               <div className="mt-1 text-xs text-muted-foreground italic">
@@ -850,7 +1079,10 @@ function AircraftDossierModal({
                       <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                         Parts Procurement Requests ({linkedParts.length})
                       </span>
-                      <Link to="/admin/parts-requests" className="text-xs text-muted-foreground hover:text-foreground">
+                      <Link
+                        to="/admin/parts-requests"
+                        className="text-xs text-muted-foreground hover:text-foreground"
+                      >
                         View all parts →
                       </Link>
                     </div>
@@ -861,10 +1093,10 @@ function AircraftDossierModal({
                             <div className="flex items-center justify-between">
                               <div className="flex items-center gap-2">
                                 <span className="font-mono text-xs font-bold">{pr.reference}</span>
-                                <StatusPill tone={statusTone(pr.status)}>
-                                  {pr.status}
-                                </StatusPill>
-                                <span className="font-mono text-xs font-bold text-foreground">{pr.partNumber}</span>
+                                <StatusPill tone={statusTone(pr.status)}>{pr.status}</StatusPill>
+                                <span className="font-mono text-xs font-bold text-foreground">
+                                  {pr.partNumber}
+                                </span>
                               </div>
                               <span className="text-xs text-muted-foreground">
                                 {new Date(pr.createdAt).toLocaleDateString("en-GB")}
@@ -876,10 +1108,15 @@ function AircraftDossierModal({
                             {pr.quotedPrice && (
                               <div className="mt-2 rounded-md bg-emerald-500/10 border border-emerald-500/20 p-2.5 text-xs text-emerald-800 flex items-center justify-between">
                                 <div>
-                                  Quoted: <strong className="text-sm font-bold">{pr.quotedPrice}</strong> ({pr.quotedCondition || "SV"}) · Lead: {pr.quotedLeadTime || "Ready"} · {pr.quotedTraceDocs}
+                                  Quoted:{" "}
+                                  <strong className="text-sm font-bold">{pr.quotedPrice}</strong> (
+                                  {pr.quotedCondition || "SV"}) · Lead:{" "}
+                                  {pr.quotedLeadTime || "Ready"} · {pr.quotedTraceDocs}
                                 </div>
                                 <span className="text-[10px] text-emerald-700">
-                                  {pr.quotedAt ? new Date(pr.quotedAt).toLocaleDateString("en-GB") : ""}
+                                  {pr.quotedAt
+                                    ? new Date(pr.quotedAt).toLocaleDateString("en-GB")
+                                    : ""}
                                 </span>
                               </div>
                             )}
@@ -907,7 +1144,9 @@ function AircraftDossierModal({
                           Aircraft Program Intelligence Dossier · {intelligence.airframeFamily}
                         </h4>
                         <p className="mt-0.5 text-xs text-muted-foreground leading-relaxed">
-                          <em>"Aircraft Program knows the aircraft before it needs us."</em> Pre-vetted component pipeline, typical rotable wear cycles, and verified supplier depots aligned to this airframe family.
+                          <em>"Aircraft Program knows the aircraft before it needs us."</em>{" "}
+                          Pre-vetted component pipeline, typical rotable wear cycles, and verified
+                          supplier depots aligned to this airframe family.
                         </p>
                       </div>
                     </div>
@@ -921,13 +1160,18 @@ function AircraftDossierModal({
                     </h3>
                     <div className="grid gap-3 sm:grid-cols-2">
                       {intelligence.frequentlyRequired.map((item, idx) => (
-                        <div key={idx} className="rounded-md border border-border bg-background p-3.5 space-y-1">
+                        <div
+                          key={idx}
+                          className="rounded-md border border-border bg-background p-3.5 space-y-1"
+                        >
                           <div className="flex items-center justify-between">
                             <span className="text-[10px] font-mono font-bold uppercase text-accent bg-accent/10 px-1.5 py-0.5 rounded">
                               {item.ata}
                             </span>
                           </div>
-                          <div className="font-semibold text-xs text-foreground mt-1">{item.component}</div>
+                          <div className="font-semibold text-xs text-foreground mt-1">
+                            {item.component}
+                          </div>
                           <div className="text-[11px] text-muted-foreground">{item.notes}</div>
                         </div>
                       ))}
@@ -942,9 +1186,14 @@ function AircraftDossierModal({
                     </h3>
                     <div className="grid gap-3 sm:grid-cols-2">
                       {intelligence.difficultToSource.map((item, idx) => (
-                        <div key={idx} className="rounded-md border border-amber-500/20 bg-amber-500/5 p-3.5 space-y-1">
+                        <div
+                          key={idx}
+                          className="rounded-md border border-amber-500/20 bg-amber-500/5 p-3.5 space-y-1"
+                        >
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-semibold text-foreground">{item.component}</span>
+                            <span className="text-xs font-semibold text-foreground">
+                              {item.component}
+                            </span>
                             <span className="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-700">
                               {item.typicalLeadTime}
                             </span>
@@ -963,7 +1212,10 @@ function AircraftDossierModal({
                     </h3>
                     <div className="divide-y divide-border">
                       {intelligence.knownAlternatives.map((alt, idx) => (
-                        <div key={idx} className="py-3 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div
+                          key={idx}
+                          className="py-3 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                        >
                           <div>
                             <span className="font-medium text-muted-foreground">Original: </span>
                             <strong className="text-foreground">{alt.primary}</strong>
@@ -971,7 +1223,9 @@ function AircraftDossierModal({
                             <span className="font-medium text-accent">Alternative: </span>
                             <strong className="text-foreground">{alt.alternative}</strong>
                           </div>
-                          <div className="text-[11px] text-muted-foreground sm:text-right">{alt.notes}</div>
+                          <div className="text-[11px] text-muted-foreground sm:text-right">
+                            {alt.notes}
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -985,7 +1239,10 @@ function AircraftDossierModal({
                     </h3>
                     <div className="grid gap-3 sm:grid-cols-3">
                       {intelligence.supplierAvailability.map((sup, idx) => (
-                        <div key={idx} className="rounded-md border border-border bg-background p-3.5 space-y-2">
+                        <div
+                          key={idx}
+                          className="rounded-md border border-border bg-background p-3.5 space-y-2"
+                        >
                           <div className="text-xs font-bold text-foreground">{sup.region}</div>
                           <div className="text-[11px] text-muted-foreground">
                             {sup.facilities.join(" · ")}
@@ -1005,7 +1262,9 @@ function AircraftDossierModal({
                     </h3>
                     <ul className="space-y-1.5 text-xs text-muted-foreground list-disc list-inside">
                       {intelligence.deskRecommendations.map((rec, idx) => (
-                        <li key={idx} className="leading-relaxed">{rec}</li>
+                        <li key={idx} className="leading-relaxed">
+                          {rec}
+                        </li>
                       ))}
                     </ul>
                   </div>
@@ -1018,7 +1277,8 @@ function AircraftDossierModal({
         {/* Dossier Footer */}
         <div className="flex items-center justify-between border-t border-border bg-background px-6 py-4">
           <div className="text-xs text-muted-foreground">
-            Registered Tail: <span className="font-mono font-semibold text-foreground">{aircraft.registration}</span>
+            Registered Tail:{" "}
+            <span className="font-mono font-semibold text-foreground">{aircraft.registration}</span>
           </div>
           <div className="flex gap-2">
             <button
@@ -1048,9 +1308,7 @@ function InfoTile({ label, value, isMono }: { label: string; value: string; isMo
       <div className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
         {label}
       </div>
-      <div className={`mt-1.5 text-base font-semibold ${isMono ? "font-mono" : ""}`}>
-        {value}
-      </div>
+      <div className={`mt-1.5 text-base font-semibold ${isMono ? "font-mono" : ""}`}>{value}</div>
     </div>
   );
 }

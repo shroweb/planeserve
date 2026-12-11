@@ -9,7 +9,7 @@ import {
   reviseSupplierQuote,
 } from "@/lib/app.functions";
 import { useState, useEffect } from "react";
-import { StatCard, StatusPill } from "@/components/app/ui";
+import { StatCard, StatusPill, PageHeader } from "@/components/app/ui";
 import {
   AlertCircle,
   CheckCircle2,
@@ -257,10 +257,10 @@ function SupplierInboxPage() {
   return (
     <SupplierAppShell>
       <div className="max-w-5xl">
-        <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-          {pending.length} open request{pending.length === 1 ? "" : "s"} · {responded.length} quoted
-        </div>
-        <h1 className="text-2xl font-semibold tracking-tight">Incoming sourcing requests</h1>
+        <PageHeader
+          eyebrow={`${pending.length} open request${pending.length === 1 ? "" : "s"} · ${responded.length} quoted`}
+          title="Incoming sourcing requests"
+        />
 
         {/* Stat row (real metrics) */}
         <div className="mt-5 mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
