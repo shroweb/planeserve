@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound, redirect, useParams } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { PartRequestForm } from "@/components/site/PartRequestForm";
+import { AogProofStrip } from "@/components/site/AogProofStrip";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import {
   Check,
@@ -519,6 +520,7 @@ function AirframePartsPage() {
               </span>
             </div>
           </div>
+          <AogProofStrip className="mt-10" wide />
         </div>
       </section>
 

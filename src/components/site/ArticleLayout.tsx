@@ -38,7 +38,11 @@ export function ArticleSchema({ slug }: { slug: string }) {
 }
 
 export function RelatedReading({ current }: { current: string }) {
-  const others = BLOG_POSTS.filter((p) => p.slug !== current).slice(0, 3);
+  // Newest first, so new articles pick up internal links from every post.
+  const others = [...BLOG_POSTS]
+    .reverse()
+    .filter((p) => p.slug !== current)
+    .slice(0, 3);
   return (
     <section className="border-t border-border bg-card">
       <div className="mx-auto max-w-4xl px-6 py-16">
