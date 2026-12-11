@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import { Eyebrow } from "@/components/site/Section";
 import { PartRequestForm } from "@/components/site/PartRequestForm";
+import { AogProofStrip } from "@/components/site/AogProofStrip";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/aog-request")({
@@ -19,7 +20,7 @@ function AogRequestPage() {
   return (
     <PublicLayout>
       <section className="brand-dark bg-[#001b2e] text-white">
-        <div className="mx-auto max-w-4xl px-6 py-16 text-center md:py-20">
+        <div className="mx-auto max-w-5xl px-6 py-16 text-center md:py-20">
           <Eyebrow>AOG Request</Eyebrow>
           <h1 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-tight md:text-5xl">
             Submit an AOG request
@@ -33,6 +34,7 @@ function AogRequestPage() {
             </Link>
             .
           </p>
+          <AogProofStrip className="mt-10" />
         </div>
       </section>
       <PartRequestForm

@@ -71,6 +71,9 @@ import { Route as BlogAviationSealantsGuideRouteImport } from './routes/blog/avi
 import { Route as BlogAogResponseChecklistRouteImport } from './routes/blog/aog-response-checklist'
 import { Route as BlogAogLogisticsRouteImport } from './routes/blog/aog-logistics'
 import { Route as BlogAogDeskVsPartsBrokerRouteImport } from './routes/blog/aog-desk-vs-parts-broker'
+import { Route as BlogHowToSubmitAnAogRequestRouteImport } from './routes/blog/how-to-submit-an-aog-request'
+import { Route as Blog247AogDeskFirstHourRouteImport } from './routes/blog/24-7-aog-desk-first-hour'
+import { Route as BlogAogPartNumberSearchRouteImport } from './routes/blog/aog-part-number-search'
 import { Route as BlogAogCustomsClearanceForAircraftPartsRouteImport } from './routes/blog/aog-customs-clearance-for-aircraft-parts'
 import { Route as BlogAircraftPartsTraceabilityRouteImport } from './routes/blog/aircraft-parts-traceability'
 import { Route as BlogAircraftPartsExchangeVsPurchaseRouteImport } from './routes/blog/aircraft-parts-exchange-vs-purchase'
@@ -417,6 +420,24 @@ const BlogAogDeskVsPartsBrokerRoute =
     path: '/blog/aog-desk-vs-parts-broker',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogHowToSubmitAnAogRequestRoute =
+  BlogHowToSubmitAnAogRequestRouteImport.update({
+    id: '/blog/how-to-submit-an-aog-request',
+    path: '/blog/how-to-submit-an-aog-request',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Blog247AogDeskFirstHourRoute =
+  Blog247AogDeskFirstHourRouteImport.update({
+    id: '/blog/24-7-aog-desk-first-hour',
+    path: '/blog/24-7-aog-desk-first-hour',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogAogPartNumberSearchRoute =
+  BlogAogPartNumberSearchRouteImport.update({
+    id: '/blog/aog-part-number-search',
+    path: '/blog/aog-part-number-search',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogAogCustomsClearanceForAircraftPartsRoute =
   BlogAogCustomsClearanceForAircraftPartsRouteImport.update({
     id: '/blog/aog-customs-clearance-for-aircraft-parts',
@@ -587,6 +608,9 @@ export interface FileRoutesByFullPath {
   '/blog/aircraft-parts-traceability': typeof BlogAircraftPartsTraceabilityRoute
   '/blog/aog-customs-clearance-for-aircraft-parts': typeof BlogAogCustomsClearanceForAircraftPartsRoute
   '/blog/aog-desk-vs-parts-broker': typeof BlogAogDeskVsPartsBrokerRoute
+  '/blog/how-to-submit-an-aog-request': typeof BlogHowToSubmitAnAogRequestRoute
+  '/blog/24-7-aog-desk-first-hour': typeof Blog247AogDeskFirstHourRoute
+  '/blog/aog-part-number-search': typeof BlogAogPartNumberSearchRoute
   '/blog/aog-logistics': typeof BlogAogLogisticsRoute
   '/blog/aog-response-checklist': typeof BlogAogResponseChecklistRoute
   '/blog/aviation-sealants-guide': typeof BlogAviationSealantsGuideRoute
@@ -673,6 +697,9 @@ export interface FileRoutesByTo {
   '/blog/aircraft-parts-traceability': typeof BlogAircraftPartsTraceabilityRoute
   '/blog/aog-customs-clearance-for-aircraft-parts': typeof BlogAogCustomsClearanceForAircraftPartsRoute
   '/blog/aog-desk-vs-parts-broker': typeof BlogAogDeskVsPartsBrokerRoute
+  '/blog/how-to-submit-an-aog-request': typeof BlogHowToSubmitAnAogRequestRoute
+  '/blog/24-7-aog-desk-first-hour': typeof Blog247AogDeskFirstHourRoute
+  '/blog/aog-part-number-search': typeof BlogAogPartNumberSearchRoute
   '/blog/aog-logistics': typeof BlogAogLogisticsRoute
   '/blog/aog-response-checklist': typeof BlogAogResponseChecklistRoute
   '/blog/aviation-sealants-guide': typeof BlogAviationSealantsGuideRoute
@@ -760,6 +787,9 @@ export interface FileRoutesById {
   '/blog/aircraft-parts-traceability': typeof BlogAircraftPartsTraceabilityRoute
   '/blog/aog-customs-clearance-for-aircraft-parts': typeof BlogAogCustomsClearanceForAircraftPartsRoute
   '/blog/aog-desk-vs-parts-broker': typeof BlogAogDeskVsPartsBrokerRoute
+  '/blog/how-to-submit-an-aog-request': typeof BlogHowToSubmitAnAogRequestRoute
+  '/blog/24-7-aog-desk-first-hour': typeof Blog247AogDeskFirstHourRoute
+  '/blog/aog-part-number-search': typeof BlogAogPartNumberSearchRoute
   '/blog/aog-logistics': typeof BlogAogLogisticsRoute
   '/blog/aog-response-checklist': typeof BlogAogResponseChecklistRoute
   '/blog/aviation-sealants-guide': typeof BlogAviationSealantsGuideRoute
@@ -848,6 +878,9 @@ export interface FileRouteTypes {
     | '/blog/aircraft-parts-traceability'
     | '/blog/aog-customs-clearance-for-aircraft-parts'
     | '/blog/aog-desk-vs-parts-broker'
+    | '/blog/how-to-submit-an-aog-request'
+    | '/blog/24-7-aog-desk-first-hour'
+    | '/blog/aog-part-number-search'
     | '/blog/aog-logistics'
     | '/blog/aog-response-checklist'
     | '/blog/aviation-sealants-guide'
@@ -934,6 +967,9 @@ export interface FileRouteTypes {
     | '/blog/aircraft-parts-traceability'
     | '/blog/aog-customs-clearance-for-aircraft-parts'
     | '/blog/aog-desk-vs-parts-broker'
+    | '/blog/how-to-submit-an-aog-request'
+    | '/blog/24-7-aog-desk-first-hour'
+    | '/blog/aog-part-number-search'
     | '/blog/aog-logistics'
     | '/blog/aog-response-checklist'
     | '/blog/aviation-sealants-guide'
@@ -1020,6 +1056,9 @@ export interface FileRouteTypes {
     | '/blog/aircraft-parts-traceability'
     | '/blog/aog-customs-clearance-for-aircraft-parts'
     | '/blog/aog-desk-vs-parts-broker'
+    | '/blog/how-to-submit-an-aog-request'
+    | '/blog/24-7-aog-desk-first-hour'
+    | '/blog/aog-part-number-search'
     | '/blog/aog-logistics'
     | '/blog/aog-response-checklist'
     | '/blog/aviation-sealants-guide'
@@ -1106,6 +1145,9 @@ export interface RootRouteChildren {
   BlogAircraftPartsTraceabilityRoute: typeof BlogAircraftPartsTraceabilityRoute
   BlogAogCustomsClearanceForAircraftPartsRoute: typeof BlogAogCustomsClearanceForAircraftPartsRoute
   BlogAogDeskVsPartsBrokerRoute: typeof BlogAogDeskVsPartsBrokerRoute
+  BlogHowToSubmitAnAogRequestRoute: typeof BlogHowToSubmitAnAogRequestRoute
+  Blog247AogDeskFirstHourRoute: typeof Blog247AogDeskFirstHourRoute
+  BlogAogPartNumberSearchRoute: typeof BlogAogPartNumberSearchRoute
   BlogAogLogisticsRoute: typeof BlogAogLogisticsRoute
   BlogAogResponseChecklistRoute: typeof BlogAogResponseChecklistRoute
   BlogAviationSealantsGuideRoute: typeof BlogAviationSealantsGuideRoute
@@ -1574,6 +1616,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogAogDeskVsPartsBrokerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/how-to-submit-an-aog-request': {
+      id: '/blog/how-to-submit-an-aog-request'
+      path: '/blog/how-to-submit-an-aog-request'
+      fullPath: '/blog/how-to-submit-an-aog-request'
+      preLoaderRoute: typeof BlogHowToSubmitAnAogRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/24-7-aog-desk-first-hour': {
+      id: '/blog/24-7-aog-desk-first-hour'
+      path: '/blog/24-7-aog-desk-first-hour'
+      fullPath: '/blog/24-7-aog-desk-first-hour'
+      preLoaderRoute: typeof Blog247AogDeskFirstHourRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/aog-part-number-search': {
+      id: '/blog/aog-part-number-search'
+      path: '/blog/aog-part-number-search'
+      fullPath: '/blog/aog-part-number-search'
+      preLoaderRoute: typeof BlogAogPartNumberSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/aog-customs-clearance-for-aircraft-parts': {
       id: '/blog/aog-customs-clearance-for-aircraft-parts'
       path: '/blog/aog-customs-clearance-for-aircraft-parts'
@@ -1797,6 +1860,9 @@ const rootRouteChildren: RootRouteChildren = {
   BlogAogCustomsClearanceForAircraftPartsRoute:
     BlogAogCustomsClearanceForAircraftPartsRoute,
   BlogAogDeskVsPartsBrokerRoute: BlogAogDeskVsPartsBrokerRoute,
+  BlogHowToSubmitAnAogRequestRoute: BlogHowToSubmitAnAogRequestRoute,
+  Blog247AogDeskFirstHourRoute: Blog247AogDeskFirstHourRoute,
+  BlogAogPartNumberSearchRoute: BlogAogPartNumberSearchRoute,
   BlogAogLogisticsRoute: BlogAogLogisticsRoute,
   BlogAogResponseChecklistRoute: BlogAogResponseChecklistRoute,
   BlogAviationSealantsGuideRoute: BlogAviationSealantsGuideRoute,

@@ -243,6 +243,36 @@ export const BLOG_POSTS = [
     displayDate: "13 November 2026",
     icon: "wrench",
   },
+  {
+    slug: "how-to-submit-an-aog-request",
+    title: "How to Submit an AOG Request That Gets Quoted Fast",
+    cardTitle: "How to Submit an AOG Request",
+    description:
+      "What to send when you submit an AOG request: part number, aircraft details, paperwork needs and delivery point, so suppliers can return an AOG parts quote fast.",
+    published: "2026-12-11",
+    displayDate: "11 December 2026",
+    icon: "checklist",
+  },
+  {
+    slug: "24-7-aog-desk-first-hour",
+    title: "24/7 AOG Desk: What Happens in the First Hour",
+    cardTitle: "24/7 AOG Desk: The First Hour",
+    description:
+      "What a 24/7 AOG desk does after your call: triage, supplier RFQs, paperwork checks, quote comparison and dispatch by next flight out, courier or charter.",
+    published: "2026-12-11",
+    displayDate: "11 December 2026",
+    icon: "clock",
+  },
+  {
+    slug: "aog-part-number-search",
+    title: "AOG Part Number Searches: In Stock, Exchange, Ships Today",
+    cardTitle: "Reading an AOG Part Number Listing",
+    description:
+      "How to read a part number listing in an AOG: in stock, exchange and ships today claims, condition codes, alternate part numbers and 8130-3 or Form 1 checks.",
+    published: "2026-12-11",
+    displayDate: "11 December 2026",
+    icon: "docs",
+  },
 ] as const satisfies readonly BlogPost[];
 
 export function getPost(slug: string): BlogPost | undefined {

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import { Eyebrow } from "@/components/site/Section";
 import { ArrowRightIcon } from "@/components/app/PlaneServeIcons";
+import { AogProofStrip } from "@/components/site/AogProofStrip";
 import { SITE_URL, faqLd, jsonLd, pageHead } from "@/lib/seo";
 
 const FAQS = [
@@ -94,6 +95,7 @@ function AogPage() {
               Enrol your aircraft
             </Link>
           </div>
+          <AogProofStrip className="mt-10" />
         </div>
       </section>
 
