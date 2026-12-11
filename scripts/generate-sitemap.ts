@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
+import { AIRPORTS } from "../src/lib/airports";
 import { BLOG_POSTS } from "../src/lib/blog-posts";
 import { SITE_URL } from "../src/lib/seo";
 
@@ -17,6 +18,7 @@ const staticPaths = [
   "/contact",
   "/suppliers/apply",
   "/blog",
+  "/aog-support",
   "/subscriber-agreement",
   "/supplier-terms",
   "/privacy",
@@ -35,8 +37,10 @@ const airframes = [
 const paths = [
   ...staticPaths,
   ...airframes.map((name) => `/parts/${name}`),
+  ...AIRPORTS.map((airport) => `/aog-support/${airport.slug}`),
   ...BLOG_POSTS.map((post) => `/blog/${post.slug}`),
 ];
+// Part number pages come from the database and are listed live at /sitemap-parts.xml.
 
 function git(args: string[]) {
   try {
@@ -68,10 +72,19 @@ function lastModified(files: string[]) {
 const entries = paths.map((path) => {
   const route = path.startsWith("/parts/")
     ? "src/routes/parts.$airframe.tsx"
-    : `src/routes/${path === "/" ? "index" : path.slice(1) === "blog" ? "blog/index" : path.slice(1)}.tsx`;
+    : path.startsWith("/aog-support/")
+      ? "src/routes/aog-support/$airport.tsx"
+      : `src/routes/${
+          path === "/"
+            ? "index"
+            : ["blog", "aog-support"].includes(path.slice(1))
+              ? `${path.slice(1)}/index`
+              : path.slice(1)
+        }.tsx`;
   if (!existsSync(route)) throw new Error(`Missing sitemap route: ${route}`);
   const files = [route, ...sharedFiles];
   if (path.startsWith("/blog")) files.push("src/lib/blog-posts.ts");
+  if (path.startsWith("/aog-support")) files.push("src/lib/airports.ts");
   const modified = lastModified(files);
   return `  <url>\n    <loc>${SITE_URL}${path}</loc>${modified ? `\n    <lastmod>${modified}</lastmod>` : ""}\n  </url>`;
 });

@@ -20,3 +20,4 @@ Disallow: /ps-brand
 Disallow: /api/
 
 Sitemap: https://www.aircraftprogram.com/sitemap.xml
+Sitemap: https://www.aircraftprogram.com/sitemap-parts.xml

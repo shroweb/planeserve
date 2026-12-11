@@ -14,6 +14,9 @@ interface PartRequestFormProps {
   models?: string[];
   defaultUrgency?: string;
   submitLabel: string;
+  /** Pre-fill the part number and description, e.g. on a part number page. */
+  defaultPartNumber?: string;
+  defaultPartDescription?: string;
 }
 
 export function PartRequestForm({
@@ -24,6 +27,8 @@ export function PartRequestForm({
   models,
   defaultUrgency = "AOG Grounded",
   submitLabel,
+  defaultPartNumber = "",
+  defaultPartDescription = "",
 }: PartRequestFormProps) {
   const info = { name: label, popularModels: models ?? [] };
   const [submitting, setSubmitting] = useState(false);
@@ -37,8 +42,8 @@ export function PartRequestForm({
     company: "",
     aircraftType: models?.[0] ?? "",
     aircraftReg: "",
-    partNumber: "",
-    partDescription: "",
+    partNumber: defaultPartNumber,
+    partDescription: defaultPartDescription,
     condition: "Any Certified (Fastest)",
     urgency: defaultUrgency,
     deliveryLocation: "",

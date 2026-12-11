@@ -178,6 +178,17 @@ function AogPage() {
               </Link>
             ))}
           </div>
+          <p className="mt-8 text-sm text-muted-foreground">
+            Grounded away from base? See{" "}
+            <Link to="/aog-support" className="font-semibold text-accent hover:underline">
+              AOG support by airport
+            </Link>{" "}
+            or check the{" "}
+            <Link to="/parts-list" className="font-semibold text-accent hover:underline">
+              parts we have in stock
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
