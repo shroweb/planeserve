@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { PageLoading, PageHeader } from "@/components/app/ui";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { SupplierAppShell } from "@/components/app/SupplierAppShell";
 import {
@@ -93,17 +94,19 @@ function SupplierProfilePage() {
   if (isLoading)
     return (
       <SupplierAppShell>
-        <p className="text-sm text-muted-foreground">Loading…</p>
+        <PageLoading />
       </SupplierAppShell>
     );
 
   return (
     <SupplierAppShell>
       <div className="max-w-2xl">
-        <div className="mb-6">
-          <h1 className="text-xl font-semibold">Company Profile</h1>
-          <p className="text-sm text-muted-foreground mt-0.5">{(company as any)?.name}</p>
-        </div>
+        <PageHeader
+          className="mb-6"
+          eyebrow="Supplier portal"
+          title="Company Profile"
+          subtitle={<>{(company as any)?.name}</>}
+        />
 
         <div className="space-y-8">
           {/* Contact details */}

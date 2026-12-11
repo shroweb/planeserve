@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app/AppShell";
-import { StatusPill } from "@/components/app/ui";
+import { StatusPill, PageLoading, PageHeader } from "@/components/app/ui";
 import { ensureSession } from "@/lib/app.functions";
 import {
   deleteTask,
@@ -77,7 +77,12 @@ function TasksPage() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["tasks"] }),
   });
 
-  if (!data) return <AppShell>Loading…</AppShell>;
+  if (!data)
+    return (
+      <AppShell>
+        <PageLoading />
+      </AppShell>
+    );
 
   const reg = (id: string | null) => data.aircraft.find((a) => a.id === id)?.registration;
   const filtered = data.tasks.filter(
@@ -105,21 +110,28 @@ function TasksPage() {
 
   return (
     <AppShell>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Team tasks</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+      <PageHeader
+        eyebrow="Operations"
+        title="Team tasks"
+        subtitle={
+          <>
             Who is doing what, by when, and the next step.
-            {overdue > 0 && <span className="ml-1 font-medium text-destructive">{overdue} overdue.</span>}
-          </p>
-        </div>
-        <button
-          onClick={() => setDraft(blank(data.me))}
-          className="rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
-        >
-          New task
-        </button>
-      </div>
+            {overdue > 0 && (
+              <span className="ml-1 font-medium text-destructive">{overdue} overdue.</span>
+            )}
+          </>
+        }
+        actions={
+          <>
+            <button
+              onClick={() => setDraft(blank(data.me))}
+              className="rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
+            >
+              New task
+            </button>
+          </>
+        }
+      />
 
       <div className="mt-6 flex flex-wrap items-center gap-2 text-xs">
         {["Everyone", ...data.people].map((p) => (
@@ -134,7 +146,11 @@ function TasksPage() {
           </button>
         ))}
         <label className="ml-auto flex items-center gap-1.5 text-muted-foreground">
-          <input type="checkbox" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} />
+          <input
+            type="checkbox"
+            checked={showDone}
+            onChange={(e) => setShowDone(e.target.checked)}
+          />
           Show done
         </label>
       </div>
@@ -211,7 +227,11 @@ function TasksPage() {
             ))}
           </select>
           <div className="flex gap-2 sm:col-span-3 sm:justify-end">
-            <button type="button" onClick={() => setDraft(null)} className="h-9 rounded-sm border border-border px-4 text-xs">
+            <button
+              type="button"
+              onClick={() => setDraft(null)}
+              className="h-9 rounded-sm border border-border px-4 text-xs"
+            >
               Cancel
             </button>
             <button
@@ -242,7 +262,9 @@ function TasksPage() {
                 className="h-4 w-4 shrink-0"
               />
               <div className="min-w-0 flex-1">
-                <div className={`text-sm font-medium ${t.status === "Done" ? "line-through text-muted-foreground" : ""}`}>
+                <div
+                  className={`text-sm font-medium ${t.status === "Done" ? "line-through text-muted-foreground" : ""}`}
+                >
                   {t.title}
                 </div>
                 <div className="mt-0.5 text-xs text-muted-foreground">
@@ -267,7 +289,10 @@ function TasksPage() {
                     {fmtDate(t.dueDate)}
                   </StatusPill>
                 )}
-                <button onClick={() => setDraft(toDraft(t))} className="rounded-sm border border-border px-2.5 py-1 hover:bg-muted">
+                <button
+                  onClick={() => setDraft(toDraft(t))}
+                  className="rounded-sm border border-border px-2.5 py-1 hover:bg-muted"
+                >
                   Edit
                 </button>
                 <button

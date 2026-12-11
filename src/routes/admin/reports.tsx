@@ -4,7 +4,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AppShell } from "@/components/app/AppShell";
-import { StatCard, StatusPill } from "@/components/app/ui";
+import { StatCard, StatusPill, PageLoading, PageHeader } from "@/components/app/ui";
 import { ensureAdminSession } from "@/lib/app.functions";
 import { getAdminReports } from "@/lib/planning.functions";
 
@@ -29,34 +29,43 @@ function fmtMins(m: number | null | undefined) {
 const axisTick = { fontSize: 11, fill: "var(--muted-foreground)" };
 
 function AdminReports() {
-  const { data, isLoading } = useQuery({ queryKey: ["admin-reports"], queryFn: () => getAdminReports() });
+  const { data, isLoading } = useQuery({
+    queryKey: ["admin-reports"],
+    queryFn: () => getAdminReports(),
+  });
   if (isLoading || !data)
     return (
       <AppShell variant="admin">
-        <div className="text-sm text-muted-foreground">Loading…</div>
+        <PageLoading />
       </AppShell>
     );
 
   const monthly = data.monthly.map((m) => ({
     ...m,
-    label: new Date(`${m.month}-01`).toLocaleDateString("en-GB", { month: "short", year: "2-digit" }),
+    label: new Date(`${m.month}-01`).toLocaleDateString("en-GB", {
+      month: "short",
+      year: "2-digit",
+    }),
     resolveHours: m.medianResolveHours != null ? Math.round(m.medianResolveHours) : null,
   }));
   const worst = data.stages[0];
 
   return (
     <AppShell variant="admin">
-      <h1 className="text-2xl font-semibold tracking-tight">Reports</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Turnaround, bottlenecks and supplier performance, from case status history and RFQs.
-      </p>
+      <PageHeader
+        eyebrow="Ops desk"
+        title="Reports"
+        subtitle="Turnaround, bottlenecks and supplier performance, from case status history and RFQs."
+      />
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Cases" value={String(data.totals.cases)} />
         <StatCard label="Open now" value={String(data.totals.open)} tone="gold" />
         <StatCard
           label="Median time to resolve"
-          value={fmtMins(data.totals.medianResolveHours != null ? data.totals.medianResolveHours * 60 : null)}
+          value={fmtMins(
+            data.totals.medianResolveHours != null ? data.totals.medianResolveHours * 60 : null,
+          )}
           tone="blue"
         />
         <StatCard
@@ -76,7 +85,13 @@ function AdminReports() {
                 <XAxis dataKey="label" tickLine={false} axisLine={false} tick={axisTick} />
                 <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={axisTick} />
                 <Tooltip cursor={{ fill: "var(--muted)" }} contentStyle={{ fontSize: 12 }} />
-                <Bar dataKey="opened" name="Cases" fill="var(--accent)" radius={[3, 3, 0, 0]} maxBarSize={32} />
+                <Bar
+                  dataKey="opened"
+                  name="Cases"
+                  fill="var(--accent)"
+                  radius={[3, 3, 0, 0]}
+                  maxBarSize={32}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -89,7 +104,13 @@ function AdminReports() {
                 <XAxis dataKey="label" tickLine={false} axisLine={false} tick={axisTick} />
                 <YAxis tickLine={false} axisLine={false} tick={axisTick} />
                 <Tooltip cursor={{ fill: "var(--muted)" }} contentStyle={{ fontSize: 12 }} />
-                <Bar dataKey="resolveHours" name="Hours" fill="var(--chart-2, var(--accent))" radius={[3, 3, 0, 0]} maxBarSize={32} />
+                <Bar
+                  dataKey="resolveHours"
+                  name="Hours"
+                  fill="var(--chart-2, var(--accent))"
+                  radius={[3, 3, 0, 0]}
+                  maxBarSize={32}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -157,7 +178,9 @@ function AdminReports() {
                   <td className="py-2">
                     <div className="font-medium">{s.name}</div>
                     {s.aircraftTypes && (
-                      <div className="max-w-64 truncate text-xs text-muted-foreground">{s.aircraftTypes}</div>
+                      <div className="max-w-64 truncate text-xs text-muted-foreground">
+                        {s.aircraftTypes}
+                      </div>
                     )}
                   </td>
                   <td className="py-2 text-xs text-muted-foreground">

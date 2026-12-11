@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
-import { StatusPill } from "@/components/app/ui";
+import { StatusPill, PageHeader } from "@/components/app/ui";
 import {
   ensureAdminSession,
   getAdminAircraft,
@@ -51,18 +51,24 @@ function AdminEnrolments() {
   return (
     <AppShell variant="admin">
       <div className="max-w-5xl">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-xl font-semibold">Enrolments</h1>
-            <p className="text-sm text-muted-foreground mt-0.5">
+        <PageHeader
+          className="mb-6"
+          eyebrow="Ops desk"
+          title="Enrolments"
+          subtitle={
+            <>
               {aircraft.length} aircraft enrolled · {verifiedAircraft.length} verified ·{" "}
               {pendingAircraft.length} pending
-            </p>
-          </div>
-          {pendingAircraft.length > 0 && (
-            <StatusPill tone="gold">{pendingAircraft.length} pending verification</StatusPill>
-          )}
-        </div>
+            </>
+          }
+          actions={
+            <>
+              {pendingAircraft.length > 0 && (
+                <StatusPill tone="gold">{pendingAircraft.length} pending verification</StatusPill>
+              )}
+            </>
+          }
+        />
 
         {/* Tabs */}
         <div className="flex gap-1 border-b border-border mb-6">

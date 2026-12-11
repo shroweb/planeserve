@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
-import { StatusPill, statusTone } from "@/components/app/ui";
+import { StatusPill, statusTone, PageHeader } from "@/components/app/ui";
 import { ensureSession, getUsmSignalsPublic, getAircraftList } from "@/lib/app.functions";
 import { TrendingUp, TrendingDown, Minus, AlertTriangle, ShieldCheck } from "lucide-react";
 import { useState } from "react";
@@ -62,13 +62,12 @@ function PartsIntelligencePage() {
   return (
     <AppShell>
       <div className="max-w-4xl">
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight">Parts Intelligence</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Availability risk for your fleet, updated as Aircraft Program adds market signals,
-            supplier checks and case failure logs.
-          </p>
-        </div>
+        <PageHeader
+          className="mb-6"
+          eyebrow="Intelligence"
+          title="Parts Intelligence"
+          subtitle="Availability risk for your fleet, updated as Aircraft Program adds market signals, supplier checks and case failure logs."
+        />
 
         {/* Summary cards */}
         <div className="grid gap-4 mb-6 sm:grid-cols-4">

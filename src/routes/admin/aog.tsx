@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
-import { StatusPill, statusTone } from "@/components/app/ui";
+import { StatusPill, statusTone, PageHeader } from "@/components/app/ui";
 import { ShipmentTimeline } from "@/components/app/ShipmentTimeline";
 import {
   ensureAdminSession,
@@ -102,12 +102,12 @@ function AdminAog() {
   return (
     <AppShell variant="admin">
       <div className="flex h-full flex-col">
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight">AOG Requests</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Triage, update and resolve operational AOG cases.
-          </p>
-        </div>
+        <PageHeader
+          className="mb-6"
+          eyebrow="Ops desk"
+          title="AOG Requests"
+          subtitle="Triage, update and resolve operational AOG cases."
+        />
         {/* 10-minute escalation banner */}
         {(() => {
           const tenMinAgo = Date.now() - 10 * 60 * 1000;

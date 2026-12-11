@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { PageHeader } from "@/components/app/ui";
 import { useQuery } from "@tanstack/react-query";
 import { ensureAdminSession, getAmoNetwork } from "@/lib/app.functions";
 import { Wrench, Phone } from "lucide-react";
@@ -24,12 +25,12 @@ function AdminAmoPage() {
   return (
     <AppShell variant="admin">
       <div className="max-w-4xl">
-        <div className="mb-6">
-          <h1 className="text-xl font-semibold">AMO Network</h1>
-          <p className="text-sm text-muted-foreground mt-0.5">
-            Maintenance organisations linked to enrolled aircraft
-          </p>
-        </div>
+        <PageHeader
+          className="mb-6"
+          eyebrow="Tools"
+          title="AMO Network"
+          subtitle="Maintenance organisations linked to enrolled aircraft"
+        />
 
         {(amoList as any[]).length === 0 ? (
           <div className="py-16 text-center border border-dashed border-border rounded-lg text-sm text-muted-foreground">

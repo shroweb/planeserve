@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
+import { PageHeader } from "@/components/app/ui";
 import { ensureAdminSession, getAdminCustomers, verifyAircraft } from "@/lib/app.functions";
 import { CheckCircle2, ChevronDown, ChevronUp, Phone, X, ExternalLink } from "lucide-react";
 import { useState } from "react";
@@ -139,23 +140,28 @@ function AdminCustomers() {
   return (
     <AppShell variant="admin">
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight">Customers</h1>
-        <div className="flex items-center gap-2">
-          <span className="rounded-full border border-success/40 bg-success/10 px-3 py-1 text-xs font-semibold text-success">
-            {activeCount} active
-          </span>
-          <span className="rounded-full border border-border bg-muted/40 px-3 py-1 text-xs font-semibold text-muted-foreground">
-            {pendingCount} pending
-          </span>
-          {pastDueCount > 0 && (
-            <span className="flex items-center gap-1 rounded-full border border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-semibold text-destructive">
-              <span className="h-1.5 w-1.5 rounded-full bg-destructive" />
-              {pastDueCount} past due
+      <PageHeader
+        className="mb-6"
+        eyebrow="Accounts"
+        title="Customers"
+        subtitle="Subscribers, their aircraft and billing status."
+        actions={
+          <div className="flex items-center gap-2">
+            <span className="rounded-full border border-success/40 bg-success/10 px-3 py-1 text-xs font-semibold text-success">
+              {activeCount} active
             </span>
-          )}
-        </div>
-      </div>
+            <span className="rounded-full border border-border bg-muted/40 px-3 py-1 text-xs font-semibold text-muted-foreground">
+              {pendingCount} pending
+            </span>
+            {pastDueCount > 0 && (
+              <span className="flex items-center gap-1 rounded-full border border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-semibold text-destructive">
+                <span className="h-1.5 w-1.5 rounded-full bg-destructive" />
+                {pastDueCount} past due
+              </span>
+            )}
+          </div>
+        }
+      />
 
       {/* Tabs */}
       <div className="flex gap-1 border-b border-border mb-6">

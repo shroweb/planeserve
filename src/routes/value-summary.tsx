@@ -1,4 +1,5 @@
 import { createFileRoute, redirect, Link } from "@tanstack/react-router";
+import { PageHeader } from "@/components/app/ui";
 import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
 import { ensureSession, getValueSummary } from "@/lib/app.functions";
@@ -57,12 +58,12 @@ function ValueSummaryPage() {
   return (
     <AppShell>
       <div className="max-w-3xl">
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight">Value Summary</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Estimated cost avoidance and operational impact of your enrolled fleet.
-          </p>
-        </div>
+        <PageHeader
+          className="mb-6"
+          eyebrow="Intelligence"
+          title="Value Summary"
+          subtitle="Estimated cost avoidance and operational impact of your enrolled fleet."
+        />
 
         {!hasActivity ? (
           /* Empty state — no cases yet */

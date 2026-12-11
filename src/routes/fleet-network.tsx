@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { PageHeader } from "@/components/app/ui";
 import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
 import {
@@ -54,12 +55,12 @@ function FleetNetworkPage() {
   return (
     <AppShell>
       <div className="max-w-4xl">
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight">Fleet Network</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Real-time health and activity across your enrolled fleet
-          </p>
-        </div>
+        <PageHeader
+          className="mb-6"
+          eyebrow="Intelligence"
+          title="Fleet Network"
+          subtitle="Real-time health and activity across your enrolled fleet"
+        />
 
         {/* Summary */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">

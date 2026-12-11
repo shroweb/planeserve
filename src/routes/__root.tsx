@@ -13,60 +13,106 @@ import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { ORGANIZATION_LD, OG_IMAGE, WEBSITE_LD, jsonLd } from "@/lib/seo";
 
-function NotFoundComponent() {
+function ErrorFrame({
+  code,
+  title,
+  body,
+  children,
+}: {
+  code: string;
+  title: string;
+  body: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#001b2e] px-6 text-white">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
+          backgroundSize: "44px 44px",
+          maskImage: "radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%)",
+          WebkitMaskImage: "radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-[oklch(0.6_0.12_235)] opacity-25 blur-3xl"
+      />
+      <div className="relative w-full max-w-lg text-center">
+        <a href="/" className="inline-block">
+          <img src="/logo-white.png" alt="Aircraft Program" className="mx-auto h-9 w-auto" />
+        </a>
+        <div className="mt-10 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/45">
+          {code}
         </div>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-white/65">{body}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">{children}</div>
+        <p className="mt-10 text-xs text-white/40">
+          Aircraft on the ground right now?{" "}
+          <a
+            href="/aog-request"
+            className="font-semibold text-white/80 underline-offset-4 hover:underline"
+          >
+            Submit an AOG request
+          </a>
+        </p>
       </div>
     </div>
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+const primaryBtn =
+  "inline-flex items-center justify-center rounded-sm bg-white px-5 py-2.5 text-sm font-semibold text-[#001b2e] transition-colors hover:bg-white/90";
+const ghostBtn =
+  "inline-flex items-center justify-center rounded-sm border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10";
+
+function NotFoundComponent() {
+  return (
+    <ErrorFrame
+      code="Error 404"
+      title="This page has left the ramp"
+      body="The page you're looking for doesn't exist or has moved. Try one of these instead."
+    >
+      <Link to="/" className={primaryBtn}>
+        Go home
+      </Link>
+      <Link to="/blog" className={ghostBtn}>
+        Read the blog
+      </Link>
+      <Link to="/contact" className={ghostBtn}>
+        Contact us
+      </Link>
+    </ErrorFrame>
+  );
+}
+
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
-        </div>
-      </div>
-    </div>
+    <ErrorFrame
+      code="Something went wrong"
+      title="This page didn't load"
+      body="Something went wrong on our end. You can try again, or head back home."
+    >
+      <button
+        onClick={() => {
+          router.invalidate();
+          reset();
+        }}
+        className={primaryBtn}
+      >
+        Try again
+      </button>
+      <a href="/" className={ghostBtn}>
+        Go home
+      </a>
+    </ErrorFrame>
   );
 }
 
@@ -150,6 +196,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
         />
       </head>
       <body>
+        <a
+          href="#main-content"
+          className="sr-only z-[100] rounded-sm bg-[#001b2e] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:px-4 focus:py-2"
+        >
+          Skip to content
+        </a>
         {children}
         <Scripts />
       </body>

@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app/AppShell";
-import { StatusPill } from "@/components/app/ui";
+import { StatusPill, LoadingRows, PageHeader } from "@/components/app/ui";
 import { ensureAdminSession } from "@/lib/app.functions";
 import {
   DOCUMENT_REVIEW_STAGES,
@@ -47,7 +47,8 @@ function AdminDocuments() {
   const daysLeft = (d: string | null) =>
     d ? Math.ceil((new Date(d).getTime() - Date.now()) / 86400000) : null;
   const shown = docs.filter((d) => {
-    if (filter === "Needs review") return d.reviewStatus === "Received" || d.reviewStatus === "Being checked";
+    if (filter === "Needs review")
+      return d.reviewStatus === "Received" || d.reviewStatus === "Being checked";
     if (filter === "Customer action needed") return d.reviewStatus === "Customer action needed";
     if (filter === "Expiring") {
       const n = daysLeft(d.expiresAt);
@@ -68,11 +69,11 @@ function AdminDocuments() {
 
   return (
     <AppShell variant="admin">
-      <h1 className="text-2xl font-semibold tracking-tight">Document review</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Check customer aircraft documents and track expiry dates. Setting "Customer action needed"
-        notifies the customer with your note.
-      </p>
+      <PageHeader
+        eyebrow="Ops desk"
+        title="Document review"
+        subtitle='Check customer aircraft documents and track expiry dates. Setting "Customer action needed" notifies the customer with your note.'
+      />
 
       <div className="mt-6 flex flex-wrap gap-2">
         {FILTERS.map((f) => (
@@ -89,7 +90,7 @@ function AdminDocuments() {
       </div>
 
       <div className="mt-4 divide-y divide-border rounded-md border border-border bg-card">
-        {isLoading && <div className="p-6 text-sm text-muted-foreground">Loading…</div>}
+        {isLoading && <LoadingRows rows={4} className="p-5" />}
         {!isLoading && shown.length === 0 && (
           <div className="p-6 text-center text-sm text-muted-foreground">Nothing here.</div>
         )}
@@ -127,7 +128,12 @@ function DocRow({
         </div>
         <div className="mt-0.5 truncate text-xs text-muted-foreground">
           {doc.storageKey ? (
-            <a href={`/api/files/${doc.storageKey}`} target="_blank" rel="noreferrer" className="underline">
+            <a
+              href={`/api/files/${doc.storageKey}`}
+              target="_blank"
+              rel="noreferrer"
+              className="underline"
+            >
               {doc.fileName}
             </a>
           ) : (

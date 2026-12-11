@@ -1,4 +1,5 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { PageHeader } from "@/components/app/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
 import {
@@ -64,21 +65,29 @@ function NotificationsPage() {
   return (
     <AppShell>
       <div className="max-w-2xl">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Notifications</h1>
-            {unread > 0 && <p className="mt-1 text-sm text-muted-foreground">{unread} unread</p>}
-          </div>
-          {unread > 0 && (
-            <button
-              onClick={() => markAllMutation.mutate()}
-              disabled={markAllMutation.isPending}
-              className="text-xs text-muted-foreground hover:text-foreground"
-            >
-              Mark all read
-            </button>
-          )}
-        </div>
+        <PageHeader
+          className="mb-6"
+          eyebrow="Operations"
+          title="Notifications"
+          subtitle={
+            <>
+              {unread > 0 && <p className="mt-1 text-sm text-muted-foreground">{unread} unread</p>}
+            </>
+          }
+          actions={
+            <>
+              {unread > 0 && (
+                <button
+                  onClick={() => markAllMutation.mutate()}
+                  disabled={markAllMutation.isPending}
+                  className="text-xs text-muted-foreground hover:text-foreground"
+                >
+                  Mark all read
+                </button>
+              )}
+            </>
+          }
+        />
 
         {/* Tabs */}
         <div className="flex gap-1 border-b border-border mb-6">
