@@ -4,6 +4,7 @@ import { ArrowRightIcon } from "@/components/app/PlaneServeIcons";
 import { AogProofStrip } from "@/components/site/AogProofStrip";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import { Eyebrow } from "@/components/site/Section";
+import { AIRFRAME_DATABASE } from "@/lib/airframes";
 import { getPublishedParts } from "@/lib/planning.functions";
 import { SITE_URL, breadcrumbLd, jsonLd, pageHead } from "@/lib/seo";
 import { conditionLabel, partSlug } from "@/lib/website-parts";
@@ -19,6 +20,8 @@ export const Route = createFileRoute("/parts-list/")({
     }),
   component: PartsListPage,
 });
+
+const AIRFRAME_KEYS = Object.keys(AIRFRAME_DATABASE);
 
 function PartsListPage() {
   const parts = Route.useLoaderData();
@@ -57,11 +60,12 @@ function PartsListPage() {
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
           <Eyebrow>Parts List · 24/7 AOG Desk</Eyebrow>
           <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight md:text-5xl">
-            Aircraft parts <span className="text-accent">in stock now.</span>
+            Aircraft parts <span className="text-accent">we can supply.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-white/70">
-            Parts we can supply quickly, with condition and release certificate shown. Not listed?
-            The desk sources from a wider supplier network, so{" "}
+            Parts in stock now, with condition and release certificate shown, and the components we
+            source most often for each aircraft. Not listed? The desk sources from a wider supplier
+            network, so{" "}
             <Link to="/aog-request" className="font-semibold text-white underline">
               send an AOG request
             </Link>{" "}
@@ -86,10 +90,10 @@ function PartsListPage() {
 
           {parts.length === 0 ? (
             <div className="mt-8 rounded-sm border border-dashed border-border p-10 text-center">
-              <p className="font-semibold">Our stock list is being updated.</p>
+              <p className="font-semibold">Our live stock list is being updated.</p>
               <p className="mt-2 text-sm text-muted-foreground">
                 The desk can still source the part. Send the part number and we will come back with
-                options.
+                options, or browse the components we source by aircraft below.
               </p>
               <Link
                 to="/aog-request"
@@ -153,6 +157,46 @@ function PartsListPage() {
               </table>
             </div>
           )}
+
+          <div className="mt-16">
+            <h2 className="text-2xl font-bold tracking-tight">Components we source by aircraft</h2>
+            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+              The parts behind most AOG requests on each type. Send the part number and the desk
+              will find serviceable stock with the right paperwork.
+            </p>
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {AIRFRAME_KEYS.map((key) => {
+                const a = AIRFRAME_DATABASE[key];
+                const components = [
+                  ...new Set(a.ataBreakdown.flatMap((ata) => ata.commonParts)),
+                ].slice(0, 8);
+                return (
+                  <div key={key} className="rounded-sm border border-border bg-card p-5">
+                    <Link
+                      to="/parts/$airframe"
+                      params={{ airframe: key }}
+                      className="font-semibold text-foreground hover:text-accent"
+                    >
+                      {a.name} parts
+                    </Link>
+                    <div className="mt-0.5 text-xs text-muted-foreground">{a.category}</div>
+                    <ul className="mt-3 space-y-1 text-sm text-foreground/80">
+                      {components.map((c) => (
+                        <li key={c}>{c}</li>
+                      ))}
+                    </ul>
+                    <Link
+                      to="/parts/$airframe"
+                      params={{ airframe: key }}
+                      className="mt-4 inline-block text-xs font-semibold text-accent hover:underline"
+                    >
+                      Request {a.name} parts
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
 
           <p className="mt-8 text-sm text-muted-foreground">
             Looking by aircraft? See{" "}
