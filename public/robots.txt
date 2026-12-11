@@ -1,9 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /supplier
+Disallow: /supplier/
 Disallow: /dashboard
-Disallow: /enrol
 Disallow: /submit-aog
 Disallow: /aog-cases
 Disallow: /aircraft

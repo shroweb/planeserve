@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   cancelFailedStripeEnrolment,
@@ -17,6 +18,13 @@ import { PlaneServeLogo } from "@/components/site/PlaneServeLogo";
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
 export const Route = createFileRoute("/enrol")({
+  head: () =>
+    pageHead({
+      title: "Enrol Your Aircraft | Aircraft Program",
+      description: "Enrol your aircraft with Aircraft Program.",
+      path: "/enrol",
+      noindex: true,
+    }),
   component: EnrolPage,
 });
 

@@ -18,7 +18,10 @@
     "db:admin": "tsx scripts/set-admin.ts",
     "db:seed": "tsx scripts/seed.ts",
     "db:setup": "npm run db:up && npm run db:generate && npm run db:migrate && npm run db:auth && npm run db:seed",
-    "db:deploy": "drizzle-kit migrate && npm run db:auth"
+    "db:deploy": "drizzle-kit migrate && npm run db:auth",
+    "seo:sitemap": "tsx scripts/generate-sitemap.ts",
+    "prebuild": "npm run seo:sitemap",
+    "prebuild:dev": "npm run seo:sitemap"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

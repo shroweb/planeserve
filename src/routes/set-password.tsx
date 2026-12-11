@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, useNavigate, useSearch, Link } from "@tanstack/react-router";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import { Section, Eyebrow, H2 } from "@/components/site/Section";
@@ -7,6 +8,13 @@ import { authClient } from "@/lib/auth-client";
 import { z } from "zod";
 
 export const Route = createFileRoute("/set-password")({
+  head: () =>
+    pageHead({
+      title: "Set Your Password | Aircraft Program",
+      description: "Choose a new password for your Aircraft Program account.",
+      path: "/set-password",
+      noindex: true,
+    }),
   validateSearch: z.object({ token: z.string().optional() }),
   component: SetPassword,
 });

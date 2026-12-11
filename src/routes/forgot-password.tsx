@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import { Section, Eyebrow, H2 } from "@/components/site/Section";
@@ -5,6 +6,13 @@ import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
 export const Route = createFileRoute("/forgot-password")({
+  head: () =>
+    pageHead({
+      title: "Forgot Your Password | Aircraft Program",
+      description: "Request a password reset for your Aircraft Program account.",
+      path: "/forgot-password",
+      noindex: true,
+    }),
   component: ForgotPassword,
 });
 

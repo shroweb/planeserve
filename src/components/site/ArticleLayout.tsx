@@ -42,6 +42,44 @@ export function RelatedReading({ current }: { current: string }) {
   return (
     <section className="border-t border-border bg-card">
       <div className="mx-auto max-w-4xl px-6 py-16">
+        <p className="mb-6 text-sm text-muted-foreground">
+          By{" "}
+          <Link to="/about" className="font-semibold text-accent hover:underline">
+            Aircraft Program
+          </Link>
+        </p>
+        {[
+          "what-does-aog-mean-in-aviation",
+          "aog-response-checklist",
+          "easa-form-1-vs-faa-8130-3",
+        ].includes(current) && (
+          <div className="mb-10">
+            <h2 className="text-lg font-bold tracking-tight text-foreground">Primary references</h2>
+            <ul className="mt-4 space-y-2 text-sm text-accent">
+              <li>
+                <a
+                  href="https://www.faa.gov/forms/index.cfm/go/document.information/documentid/186171"
+                  className="hover:underline"
+                >
+                  FAA — Form 8130-3 authorised release certificate
+                </a>
+              </li>
+              <li>
+                <a href="https://www.easa.europa.eu/en/faq/66700" className="hover:underline">
+                  EASA — Acceptable component release documents
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.caa.co.uk/commercial-industry/aircraft/airworthiness/approval-information-and-guidance/guidance-on-acceptance-of-components/"
+                  className="hover:underline"
+                >
+                  UK CAA — Guidance on acceptance of components
+                </a>
+              </li>
+            </ul>
+          </div>
+        )}
         <h2 className="text-lg font-bold tracking-tight text-foreground">Related reading</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {others.map((p) => (
