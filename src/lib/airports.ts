@@ -33,6 +33,68 @@ const US_CUSTOMS =
 
 export const AIRPORTS: AirportPage[] = [
   {
+    slug: "london-heathrow-egll",
+    name: "London Heathrow Airport",
+    short: "Heathrow",
+    icao: "EGLL",
+    iata: "LHR",
+    city: "London",
+    country: "United Kingdom",
+    region: "UK",
+    intro:
+      "Heathrow is the UK's largest airport and its main air cargo gateway. Few business jets are based there, but most urgent parts coming into the south of England arrive through it, and aircraft grounded on a Heathrow visit need parts fast.",
+    cargoRoute:
+      "Parts arrive directly at Heathrow on the next flight out from the US, Europe, the Middle East and Asia, then clear customs at the cargo terminals on the airport.",
+    customs: UK_CUSTOMS,
+    airframes: ["gulfstream", "challenger", "falcon"],
+    localNotes: [
+      "Heathrow is the usual entry point for AOG parts going on to Farnborough, Oxford, Luton and Biggin Hill.",
+      "Cargo terminals have their own cut-offs and acceptance times; the desk books against them.",
+      "Airside delivery to a visiting aircraft needs the handling agent arranged in advance.",
+    ],
+    faqs: [
+      {
+        q: "How long does an AOG part take to clear at Heathrow?",
+        a: "It can be quick when the paperwork is ready before the flight lands. Missing invoices, vague descriptions or unplanned exchange cores are the usual causes of delay.",
+      },
+      {
+        q: "Can a part be collected from Heathrow cargo and driven to another airport?",
+        a: "Yes. Most London-area AOG deliveries work this way: the part lands at Heathrow and a courier takes it to the aircraft.",
+      },
+    ],
+  },
+  {
+    slug: "manchester-egcc",
+    name: "Manchester Airport",
+    short: "Manchester",
+    icao: "EGCC",
+    iata: "MAN",
+    city: "Manchester",
+    country: "United Kingdom",
+    region: "UK",
+    intro:
+      "Manchester is the largest airport in the north of England, with business aviation handling and direct long-haul flights. It is the natural AOG gateway for aircraft in the north of England.",
+    cargoRoute:
+      "Many parts can fly straight into Manchester on scheduled services. Others come through Heathrow and finish by road, typically three to four hours.",
+    customs: UK_CUSTOMS,
+    airframes: ["citation", "challenger", "phenom", "king-air"],
+    localNotes: [
+      "Direct flights from the US east coast and the Middle East can bring parts straight to Manchester.",
+      "For parts already in the UK, a same-day van is often quicker than flying.",
+      "Confirm the business aviation handler so the courier can deliver airside.",
+    ],
+    faqs: [
+      {
+        q: "Is it faster to fly an AOG part into Manchester or Heathrow?",
+        a: "It depends on where the part starts. The desk compares a direct flight to Manchester with a Heathrow arrival and road transfer, and picks the faster.",
+      },
+      {
+        q: "Can you support aircraft at smaller airports in the north of England?",
+        a: "Yes. Manchester is often the gateway, with a courier taking the part on to the aircraft wherever it is.",
+      },
+    ],
+  },
+  {
     slug: "farnborough-eglf",
     name: "Farnborough Airport",
     short: "Farnborough",

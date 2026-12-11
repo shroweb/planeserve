@@ -78,7 +78,10 @@ export function PartRequestForm({
   return (
     <>
       {/* ── Request Form ─────────────────────────────────────────────────── */}
-      <section className="py-20 bg-background border-b border-border">
+      <section
+        id="request-form"
+        className="scroll-mt-20 py-20 bg-background border-b border-border"
+      >
         <div className="mx-auto max-w-4xl px-6">
           <div className="text-center max-w-xl mx-auto">
             <Eyebrow>{eyebrow}</Eyebrow>
@@ -127,13 +130,36 @@ export function PartRequestForm({
                   </div>
                 )}
 
+                {/* Essentials only: what the desk needs to start sourcing. */}
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-medium text-foreground mb-1">
-                      {models ? `${info.name} Model *` : "Aircraft Type / Model *"}
+                    <label
+                      htmlFor="prf-pn"
+                      className="block text-xs font-medium text-foreground mb-1"
+                    >
+                      Part Number (P/N) *
+                    </label>
+                    <input
+                      id="prf-pn"
+                      type="text"
+                      required
+                      autoComplete="off"
+                      placeholder="Or describe the part if unknown"
+                      value={formData.partNumber}
+                      onChange={(e) => setFormData({ ...formData, partNumber: e.target.value })}
+                      className="w-full rounded-md border border-input bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="prf-aircraft"
+                      className="block text-xs font-medium text-foreground mb-1"
+                    >
+                      {models ? `${info.name} Model *` : "Aircraft Type or Tail Number *"}
                     </label>
                     {models ? (
                       <select
+                        id="prf-aircraft"
                         value={formData.aircraftType}
                         onChange={(e) => setFormData({ ...formData, aircraftType: e.target.value })}
                         className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
@@ -147,113 +173,47 @@ export function PartRequestForm({
                       </select>
                     ) : (
                       <input
+                        id="prf-aircraft"
                         type="text"
                         required
-                        placeholder="e.g. Citation XLS, King Air 350, Challenger 350"
+                        placeholder="e.g. Citation XLS or G-ABCD"
                         value={formData.aircraftType}
                         onChange={(e) => setFormData({ ...formData, aircraftType: e.target.value })}
                         className="w-full rounded-md border border-input bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
                       />
                     )}
                   </div>
-                  <div>
-                    <label className="block text-xs font-medium text-foreground mb-1">
-                      Tail / Registration Number
+                  <div className="sm:col-span-2">
+                    <label
+                      htmlFor="prf-delivery"
+                      className="block text-xs font-medium text-foreground mb-1"
+                    >
+                      Delivery Airport (ICAO / IATA) *
                     </label>
                     <input
-                      type="text"
-                      placeholder="e.g. N123XX or G-XXXX"
-                      value={formData.aircraftReg}
-                      onChange={(e) => setFormData({ ...formData, aircraftReg: e.target.value })}
-                      className="w-full rounded-md border border-input bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-foreground mb-1">
-                      Part Number (P/N) *
-                    </label>
-                    <input
+                      id="prf-delivery"
                       type="text"
                       required
-                      placeholder="e.g. 50-0123-45"
-                      value={formData.partNumber}
-                      onChange={(e) => setFormData({ ...formData, partNumber: e.target.value })}
-                      className="w-full rounded-md border border-input bg-background px-3.5 py-2 text-sm font-mono text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-foreground mb-1">
-                      Part Description / ATA System
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Starter Generator, Hydraulic Valve"
-                      value={formData.partDescription}
+                      placeholder="e.g. EGGW, LTN or hangar name"
+                      value={formData.deliveryLocation}
                       onChange={(e) =>
-                        setFormData({ ...formData, partDescription: e.target.value })
+                        setFormData({ ...formData, deliveryLocation: e.target.value })
                       }
                       className="w-full rounded-md border border-input bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
                     />
                   </div>
-
                   <div>
-                    <label className="block text-xs font-medium text-foreground mb-1">
-                      Condition Required *
-                    </label>
-                    <select
-                      value={formData.condition}
-                      onChange={(e) => setFormData({ ...formData, condition: e.target.value })}
-                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                    <label
+                      htmlFor="prf-name"
+                      className="block text-xs font-medium text-foreground mb-1"
                     >
-                      <option value="Any Certified (Fastest)">Any Certified (Fastest)</option>
-                      <option value="Factory New / New Surplus (FN/NS)">
-                        Factory New / New Surplus
-                      </option>
-                      <option value="Overhauled (OH)">Overhauled (OH)</option>
-                      <option value="Serviceable (SV)">Serviceable (SV)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-foreground mb-1">
-                      Urgency *
-                    </label>
-                    <select
-                      value={formData.urgency}
-                      onChange={(e) => setFormData({ ...formData, urgency: e.target.value })}
-                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-                    >
-                      <option value="AOG Grounded">🚨 Aircraft Grounded (AOG)</option>
-                      <option value="Dispatch Critical (Next 24-48h)">
-                        ⚠️ Dispatch Critical (24–48h)
-                      </option>
-                      <option value="Planned Maintenance / Stock">📦 Planned Maintenance</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-border">
-                  <label className="block text-xs font-medium text-foreground mb-1">
-                    Delivery Destination / Airport ICAO / MRO *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. EGGW (Luton), KTEB (Teterboro), or Hangar Name"
-                    value={formData.deliveryLocation}
-                    onChange={(e) => setFormData({ ...formData, deliveryLocation: e.target.value })}
-                    className="w-full rounded-md border border-input bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-                  />
-                </div>
-
-                <div className="pt-4 border-t border-border grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="block text-xs font-medium text-foreground mb-1">
-                      Full Name *
+                      Name *
                     </label>
                     <input
+                      id="prf-name"
                       type="text"
                       required
+                      autoComplete="name"
                       placeholder="Your name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -261,19 +221,142 @@ export function PartRequestForm({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-foreground mb-1">
-                      Business Email *
+                    <label
+                      htmlFor="prf-email"
+                      className="block text-xs font-medium text-foreground mb-1"
+                    >
+                      Email *
                     </label>
                     <input
+                      id="prf-email"
                       type="email"
                       required
+                      autoComplete="email"
                       placeholder="name@flightdept.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full rounded-md border border-input bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
                     />
                   </div>
+                  <div className="sm:col-span-2">
+                    <label
+                      htmlFor="prf-phone"
+                      className="block text-xs font-medium text-foreground mb-1"
+                    >
+                      Phone or WhatsApp (for a call back)
+                    </label>
+                    <input
+                      id="prf-phone"
+                      type="tel"
+                      autoComplete="tel"
+                      placeholder="+44 7700 900000"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      className="w-full rounded-md border border-input bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                    />
+                  </div>
                 </div>
+
+                <details className="group rounded-md border border-border px-4 py-3">
+                  <summary className="cursor-pointer text-sm font-medium text-foreground">
+                    Add more detail (optional)
+                  </summary>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="prf-reg"
+                        className="block text-xs font-medium text-foreground mb-1"
+                      >
+                        Tail / Registration Number
+                      </label>
+                      <input
+                        id="prf-reg"
+                        type="text"
+                        placeholder="e.g. N123XX or G-XXXX"
+                        value={formData.aircraftReg}
+                        onChange={(e) => setFormData({ ...formData, aircraftReg: e.target.value })}
+                        className="w-full rounded-md border border-input bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="prf-desc"
+                        className="block text-xs font-medium text-foreground mb-1"
+                      >
+                        Part Description / ATA System
+                      </label>
+                      <input
+                        id="prf-desc"
+                        type="text"
+                        placeholder="e.g. Starter Generator, Hydraulic Valve"
+                        value={formData.partDescription}
+                        onChange={(e) =>
+                          setFormData({ ...formData, partDescription: e.target.value })
+                        }
+                        className="w-full rounded-md border border-input bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="prf-cond"
+                        className="block text-xs font-medium text-foreground mb-1"
+                      >
+                        Condition Required
+                      </label>
+                      <select
+                        id="prf-cond"
+                        value={formData.condition}
+                        onChange={(e) => setFormData({ ...formData, condition: e.target.value })}
+                        className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                      >
+                        <option value="Any Certified (Fastest)">Any Certified (Fastest)</option>
+                        <option value="Factory New / New Surplus (FN/NS)">
+                          Factory New / New Surplus
+                        </option>
+                        <option value="Overhauled (OH)">Overhauled (OH)</option>
+                        <option value="Serviceable (SV)">Serviceable (SV)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="prf-urgency"
+                        className="block text-xs font-medium text-foreground mb-1"
+                      >
+                        Urgency
+                      </label>
+                      <select
+                        id="prf-urgency"
+                        value={formData.urgency}
+                        onChange={(e) => setFormData({ ...formData, urgency: e.target.value })}
+                        className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                      >
+                        <option value="AOG Grounded">🚨 Aircraft Grounded (AOG)</option>
+                        <option value="Dispatch Critical (Next 24-48h)">
+                          ⚠️ Dispatch Critical (24–48h)
+                        </option>
+                        <option value="Planned Maintenance / Stock">📦 Planned Maintenance</option>
+                      </select>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label
+                        htmlFor="prf-notes"
+                        className="block text-xs font-medium text-foreground mb-1"
+                      >
+                        Notes
+                      </label>
+                      <textarea
+                        id="prf-notes"
+                        rows={3}
+                        placeholder="Certificate needed, alternates, exchange or outright, departure time…"
+                        value={formData.additionalNotes}
+                        onChange={(e) =>
+                          setFormData({ ...formData, additionalNotes: e.target.value })
+                        }
+                        className="w-full rounded-md border border-input bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                      />
+                    </div>
+                  </div>
+                </details>
 
                 <div className="pt-4 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
                   <span className="text-xs text-muted-foreground">

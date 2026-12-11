@@ -78,6 +78,7 @@ import { Route as BlogAviationSpeedTapeRouteImport } from './routes/blog/aviatio
 import { Route as BlogChallengerAogPartsGuideRouteImport } from './routes/blog/challenger-aog-parts-guide'
 import { Route as BlogCitationAogPartsGuideRouteImport } from './routes/blog/citation-aog-parts-guide'
 import { Route as BlogCostOfAogRouteImport } from './routes/blog/cost-of-aog'
+import { Route as BlogDangerousGoodsAogShippingRouteImport } from './routes/blog/dangerous-goods-aog-shipping'
 import { Route as BlogDigitalPartsPassportResaleValueRouteImport } from './routes/blog/digital-parts-passport-resale-value'
 import { Route as BlogEasaForm1VsFaa81303RouteImport } from './routes/blog/easa-form-1-vs-faa-8130-3'
 import { Route as BlogFalconAogPartsGuideRouteImport } from './routes/blog/falcon-aog-parts-guide'
@@ -457,6 +458,12 @@ const BlogCostOfAogRoute = BlogCostOfAogRouteImport.update({
   path: '/blog/cost-of-aog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogDangerousGoodsAogShippingRoute =
+  BlogDangerousGoodsAogShippingRouteImport.update({
+    id: '/blog/dangerous-goods-aog-shipping',
+    path: '/blog/dangerous-goods-aog-shipping',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogDigitalPartsPassportResaleValueRoute =
   BlogDigitalPartsPassportResaleValueRouteImport.update({
     id: '/blog/digital-parts-passport-resale-value',
@@ -654,6 +661,7 @@ export interface FileRoutesByFullPath {
   '/blog/challenger-aog-parts-guide': typeof BlogChallengerAogPartsGuideRoute
   '/blog/citation-aog-parts-guide': typeof BlogCitationAogPartsGuideRoute
   '/blog/cost-of-aog': typeof BlogCostOfAogRoute
+  '/blog/dangerous-goods-aog-shipping': typeof BlogDangerousGoodsAogShippingRoute
   '/blog/digital-parts-passport-resale-value': typeof BlogDigitalPartsPassportResaleValueRoute
   '/blog/easa-form-1-vs-faa-8130-3': typeof BlogEasaForm1VsFaa81303Route
   '/blog/falcon-aog-parts-guide': typeof BlogFalconAogPartsGuideRoute
@@ -749,6 +757,7 @@ export interface FileRoutesByTo {
   '/blog/challenger-aog-parts-guide': typeof BlogChallengerAogPartsGuideRoute
   '/blog/citation-aog-parts-guide': typeof BlogCitationAogPartsGuideRoute
   '/blog/cost-of-aog': typeof BlogCostOfAogRoute
+  '/blog/dangerous-goods-aog-shipping': typeof BlogDangerousGoodsAogShippingRoute
   '/blog/digital-parts-passport-resale-value': typeof BlogDigitalPartsPassportResaleValueRoute
   '/blog/easa-form-1-vs-faa-8130-3': typeof BlogEasaForm1VsFaa81303Route
   '/blog/falcon-aog-parts-guide': typeof BlogFalconAogPartsGuideRoute
@@ -845,6 +854,7 @@ export interface FileRoutesById {
   '/blog/challenger-aog-parts-guide': typeof BlogChallengerAogPartsGuideRoute
   '/blog/citation-aog-parts-guide': typeof BlogCitationAogPartsGuideRoute
   '/blog/cost-of-aog': typeof BlogCostOfAogRoute
+  '/blog/dangerous-goods-aog-shipping': typeof BlogDangerousGoodsAogShippingRoute
   '/blog/digital-parts-passport-resale-value': typeof BlogDigitalPartsPassportResaleValueRoute
   '/blog/easa-form-1-vs-faa-8130-3': typeof BlogEasaForm1VsFaa81303Route
   '/blog/falcon-aog-parts-guide': typeof BlogFalconAogPartsGuideRoute
@@ -942,6 +952,7 @@ export interface FileRouteTypes {
     | '/blog/challenger-aog-parts-guide'
     | '/blog/citation-aog-parts-guide'
     | '/blog/cost-of-aog'
+    | '/blog/dangerous-goods-aog-shipping'
     | '/blog/digital-parts-passport-resale-value'
     | '/blog/easa-form-1-vs-faa-8130-3'
     | '/blog/falcon-aog-parts-guide'
@@ -1037,6 +1048,7 @@ export interface FileRouteTypes {
     | '/blog/challenger-aog-parts-guide'
     | '/blog/citation-aog-parts-guide'
     | '/blog/cost-of-aog'
+    | '/blog/dangerous-goods-aog-shipping'
     | '/blog/digital-parts-passport-resale-value'
     | '/blog/easa-form-1-vs-faa-8130-3'
     | '/blog/falcon-aog-parts-guide'
@@ -1132,6 +1144,7 @@ export interface FileRouteTypes {
     | '/blog/challenger-aog-parts-guide'
     | '/blog/citation-aog-parts-guide'
     | '/blog/cost-of-aog'
+    | '/blog/dangerous-goods-aog-shipping'
     | '/blog/digital-parts-passport-resale-value'
     | '/blog/easa-form-1-vs-faa-8130-3'
     | '/blog/falcon-aog-parts-guide'
@@ -1227,6 +1240,7 @@ export interface RootRouteChildren {
   BlogChallengerAogPartsGuideRoute: typeof BlogChallengerAogPartsGuideRoute
   BlogCitationAogPartsGuideRoute: typeof BlogCitationAogPartsGuideRoute
   BlogCostOfAogRoute: typeof BlogCostOfAogRoute
+  BlogDangerousGoodsAogShippingRoute: typeof BlogDangerousGoodsAogShippingRoute
   BlogDigitalPartsPassportResaleValueRoute: typeof BlogDigitalPartsPassportResaleValueRoute
   BlogEasaForm1VsFaa81303Route: typeof BlogEasaForm1VsFaa81303Route
   BlogFalconAogPartsGuideRoute: typeof BlogFalconAogPartsGuideRoute
@@ -1741,6 +1755,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogCostOfAogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/dangerous-goods-aog-shipping': {
+      id: '/blog/dangerous-goods-aog-shipping'
+      path: '/blog/dangerous-goods-aog-shipping'
+      fullPath: '/blog/dangerous-goods-aog-shipping'
+      preLoaderRoute: typeof BlogDangerousGoodsAogShippingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/digital-parts-passport-resale-value': {
       id: '/blog/digital-parts-passport-resale-value'
       path: '/blog/digital-parts-passport-resale-value'
@@ -1990,6 +2011,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogChallengerAogPartsGuideRoute: BlogChallengerAogPartsGuideRoute,
   BlogCitationAogPartsGuideRoute: BlogCitationAogPartsGuideRoute,
   BlogCostOfAogRoute: BlogCostOfAogRoute,
+  BlogDangerousGoodsAogShippingRoute: BlogDangerousGoodsAogShippingRoute,
   BlogDigitalPartsPassportResaleValueRoute:
     BlogDigitalPartsPassportResaleValueRoute,
   BlogEasaForm1VsFaa81303Route: BlogEasaForm1VsFaa81303Route,

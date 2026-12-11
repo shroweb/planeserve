@@ -83,7 +83,7 @@ function AirframePartsPage() {
   const info = AIRFRAME_DATABASE[airframeKey] ?? AIRFRAME_DATABASE.challenger;
 
   return (
-    <PublicLayout>
+    <PublicLayout aogBar>
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section className="brand-dark relative overflow-hidden bg-[#001b2e] text-white py-20 lg:py-24">
         <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:24px_24px] opacity-20" />

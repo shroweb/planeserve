@@ -11,16 +11,19 @@ export const AOG_EMAIL = "aog@aircraftprogram.com";
 export function AogProofStrip({
   className = "",
   wide = false,
+  hideOnMobile = false,
 }: {
   className?: string;
   /** Four across on large screens; use only in wide (max-w-7xl) heroes. */
   wide?: boolean;
+  /** Hide on phones, where the bottom contact bar already shows these. */
+  hideOnMobile?: boolean;
 }) {
   const item = "flex items-start gap-3 rounded-sm border border-white/10 bg-white/[0.04] p-4";
   const label = "text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50";
   return (
     <div
-      className={`grid gap-3 text-left sm:grid-cols-2 ${wide ? "lg:grid-cols-4" : ""} ${className}`}
+      className={`${hideOnMobile ? "hidden sm:grid" : "grid"} gap-3 text-left sm:grid-cols-2 ${wide ? "lg:grid-cols-4" : ""} ${className}`}
     >
       <div className={item}>
         <Phone className="mt-0.5 h-4 w-4 flex-none text-accent" />

@@ -47,7 +47,7 @@ function AirportPage() {
   const nearby = AIRPORTS.filter((x) => x.region === a.region && x.slug !== a.slug).slice(0, 4);
 
   return (
-    <PublicLayout>
+    <PublicLayout aogBar>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd([

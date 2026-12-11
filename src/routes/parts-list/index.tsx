@@ -34,7 +34,7 @@ function PartsListPage() {
   );
 
   return (
-    <PublicLayout>
+    <PublicLayout aogBar>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd([
