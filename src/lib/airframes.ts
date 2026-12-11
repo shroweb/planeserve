@@ -401,3 +401,73 @@ export const AIRFRAME_DATABASE: Record<string, AirframeData> = {
       "A procurement partner for operators and MROs: we source, verify and deliver the part while your approved maintenance organisation fits it.",
   },
 };
+
+/**
+ * Engine platforms by airframe family. Shown on each /parts/$airframe page so
+ * operators searching by engine type land on the right desk. Variants differ by
+ * serial number and modification status, so the page tells readers to confirm
+ * against their own records.
+ */
+export const AIRFRAME_ENGINES: Record<string, { models: string; engine: string }[]> = {
+  challenger: [
+    { models: "Challenger 300 / 350 / 3500", engine: "Honeywell HTF7000 series" },
+    { models: "Challenger 604 / 605 / 650", engine: "GE CF34-3 series" },
+    { models: "Global Express / XRS / 5000 / 6000", engine: "Rolls-Royce BR710" },
+    { models: "Global 7500", engine: "GE Passport" },
+  ],
+  citation: [
+    { models: "Citation Mustang", engine: "Pratt & Whitney Canada PW615F" },
+    { models: "Citation CJ1+ / CJ2+ / CJ3+ / CJ4", engine: "Williams International FJ44 series" },
+    { models: "Citation Excel / XLS / XLS+", engine: "Pratt & Whitney Canada PW545 series" },
+    { models: "Citation Sovereign / Latitude", engine: "Pratt & Whitney Canada PW306 series" },
+    { models: "Citation Longitude", engine: "Honeywell HTF7700L" },
+  ],
+  gulfstream: [
+    { models: "Gulfstream G200", engine: "Pratt & Whitney Canada PW306A" },
+    { models: "Gulfstream G280", engine: "Honeywell HTF7250G" },
+    { models: "Gulfstream GIV / GIV-SP / G450", engine: "Rolls-Royce Tay 611-8 series" },
+    { models: "Gulfstream GV / G550", engine: "Rolls-Royce BR710" },
+    { models: "Gulfstream G650 / G650ER", engine: "Rolls-Royce BR725" },
+    { models: "Gulfstream G500 / G600", engine: "Pratt & Whitney Canada PW800 series" },
+  ],
+  phenom: [
+    { models: "Phenom 100 / 100EV", engine: "Pratt & Whitney Canada PW617F series" },
+    { models: "Phenom 300 / 300E", engine: "Pratt & Whitney Canada PW535E series" },
+    { models: "Legacy 450 / 500, Praetor 500 / 600", engine: "Honeywell HTF7500E" },
+    { models: "Legacy 600 / 650", engine: "Rolls-Royce AE3007A series" },
+  ],
+  hawker: [
+    { models: "Hawker 750 / 800XP / 850XP / 900XP", engine: "Honeywell TFE731 series" },
+    { models: "Hawker 1000", engine: "Pratt & Whitney Canada PW305" },
+    { models: "Beechjet 400A / Hawker 400XP", engine: "Pratt & Whitney Canada JT15D-5" },
+    { models: "Premier I / IA", engine: "Williams International FJ44-2A" },
+  ],
+  "king-air": [
+    { models: "King Air C90 to King Air 360", engine: "Pratt & Whitney Canada PT6A series" },
+  ],
+  falcon: [
+    { models: "Falcon 50 / 50EX, 900 series", engine: "Honeywell TFE731 series" },
+    { models: "Falcon 2000", engine: "CFE738" },
+    { models: "Falcon 2000EX / LX", engine: "Pratt & Whitney Canada PW308C" },
+    { models: "Falcon 7X", engine: "Pratt & Whitney Canada PW307A" },
+    { models: "Falcon 8X", engine: "Pratt & Whitney Canada PW307D" },
+  ],
+  learjet: [
+    {
+      models: "Learjet 31A / 35A / 36A / 40 / 45 / 55 / 70 / 75",
+      engine: "Honeywell TFE731 series",
+    },
+    { models: "Learjet 60 / 60XR", engine: "Pratt & Whitney Canada PW305A" },
+  ],
+  helicopter: [
+    { models: "Airbus H125 / H130 / H145", engine: "Safran Arriel 2 series" },
+    { models: "Leonardo AW139", engine: "Pratt & Whitney Canada PT6C-67C" },
+    { models: "Leonardo AW109", engine: "Pratt & Whitney Canada PW206 / PW207 series" },
+    { models: "Bell 407", engine: "Rolls-Royce 250-C47 series" },
+    { models: "Bell 429", engine: "Pratt & Whitney Canada PW207D series" },
+    {
+      models: "Sikorsky S-76",
+      engine: "Safran Arriel 2S or Pratt & Whitney Canada PT6B, by variant",
+    },
+  ],
+};

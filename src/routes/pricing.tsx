@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SITE_URL, jsonLd, pageHead } from "@/lib/seo";
+import { SITE_URL, faqLd, jsonLd, pageHead } from "@/lib/seo";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import { Eyebrow } from "@/components/site/Section";
 import { ArrowRightIcon, ClearedIcon, CoverIcon, AogIcon } from "@/components/app/PlaneServeIcons";
@@ -16,45 +16,67 @@ export const Route = createFileRoute("/pricing")({
   component: Pricing,
 });
 
+const PRICING_FAQS = [
+  {
+    q: "Is there a per-request or per-case fee?",
+    a: "No. Your program fee covers unlimited AOG requests for each enrolled aircraft. We don't believe in charging you more when you need support the most.",
+  },
+  {
+    q: "How are part options priced?",
+    a: "Each option is presented before approval with the supplier route, documentation, lead time, and our fixed sourcing fee clearly included.",
+  },
+  {
+    q: "When does AOG cover become active?",
+    a: "Cover becomes active once we have verified your aircraft's Tier 2 details — engine, maintenance, and insurance contacts. This typically happens within 24 hours of enrolment.",
+  },
+  {
+    q: "Can I manage multiple aircraft?",
+    a: "Yes. Each aircraft is added to your dashboard separately. You can choose different billing cycles (monthly or annual) for each tail in your fleet.",
+  },
+];
+
 function Pricing() {
   return (
     <PublicLayout>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLd({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Retained AOG support",
-          provider: { "@id": `${SITE_URL}/#organization` },
-          offers: [
-            {
-              "@type": "Offer",
-              name: "Monthly cover",
-              price: "100",
-              priceCurrency: "USD",
-              url: `${SITE_URL}/pricing`,
-              priceSpecification: {
-                "@type": "UnitPriceSpecification",
+        dangerouslySetInnerHTML={jsonLd([
+          faqLd(PRICING_FAQS),
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: "Retained AOG support",
+            provider: { "@id": `${SITE_URL}/#organization` },
+            offers: [
+              {
+                "@type": "Offer",
+                name: "Monthly cover",
                 price: "100",
                 priceCurrency: "USD",
-                unitText: "per aircraft per month",
+                url: `${SITE_URL}/pricing`,
+                priceSpecification: {
+                  "@type": "UnitPriceSpecification",
+                  price: "100",
+                  priceCurrency: "USD",
+                  unitText: "per aircraft per month",
+                },
               },
-            },
-            {
-              "@type": "Offer",
-              name: "Annual program",
-              price: "1000",
-              priceCurrency: "USD",
-              url: `${SITE_URL}/pricing`,
-              priceSpecification: {
-                "@type": "UnitPriceSpecification",
+              {
+                "@type": "Offer",
+                name: "Annual program",
                 price: "1000",
                 priceCurrency: "USD",
-                unitText: "per aircraft per year",
+                url: `${SITE_URL}/pricing`,
+                priceSpecification: {
+                  "@type": "UnitPriceSpecification",
+                  price: "1000",
+                  priceCurrency: "USD",
+                  unitText: "per aircraft per year",
+                },
               },
-            },
-          ],
-        })}
+            ],
+          },
+        ])}
       />
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section className="brand-dark bg-[#001b2e] text-white">
@@ -200,24 +222,7 @@ function Pricing() {
           </div>
 
           <div className="space-y-8">
-            {[
-              {
-                q: "Is there a per-request or per-case fee?",
-                a: "No. Your program fee covers unlimited AOG requests for each enrolled aircraft. We don't believe in charging you more when you need support the most.",
-              },
-              {
-                q: "How are part options priced?",
-                a: "Each option is presented before approval with the supplier route, documentation, lead time, and our fixed sourcing fee clearly included.",
-              },
-              {
-                q: "When does AOG cover become active?",
-                a: "Cover becomes active once we have verified your aircraft's Tier 2 details — engine, maintenance, and insurance contacts. This typically happens within 24 hours of enrolment.",
-              },
-              {
-                q: "Can I manage multiple aircraft?",
-                a: "Yes. Each aircraft is added to your dashboard separately. You can choose different billing cycles (monthly or annual) for each tail in your fleet.",
-              },
-            ].map((faq) => (
+            {PRICING_FAQS.map((faq) => (
               <div key={faq.q}>
                 <h3 className="font-semibold text-base mb-3 tracking-tight">{faq.q}</h3>
                 <p className="text-sm leading-7 text-muted-foreground">{faq.a}</p>
