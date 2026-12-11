@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
-import { StatusPill } from "@/components/app/ui";
+import { StatusPill, PageHeader } from "@/components/app/ui";
 import {
   ensureAdminSession,
   getPartsRequests,
@@ -159,39 +159,49 @@ function AdminPartsRequests() {
     <AppShell variant="admin">
       <div className="max-w-6xl">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">Parts Sourcing Requests</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              One-off sourcing enquiries submitted by operators and aircraft buyers
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            {newCount > 0 && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/15 text-accent-foreground border border-accent/30 text-xs font-semibold">
-                <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
-                {newCount} New Request{newCount === 1 ? "" : "s"}
-              </span>
-            )}
-          </div>
-        </div>
+        <PageHeader
+          className="mb-6"
+          eyebrow="Ops desk"
+          title="Parts Sourcing Requests"
+          subtitle="One-off sourcing enquiries submitted by operators and aircraft buyers"
+          actions={
+            <>
+              <div className="flex items-center gap-3">
+                {newCount > 0 && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/15 text-accent-foreground border border-accent/30 text-xs font-semibold">
+                    <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
+                    {newCount} New Request{newCount === 1 ? "" : "s"}
+                  </span>
+                )}
+              </div>
+            </>
+          }
+        />
 
         {/* Overview Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
           <div className="rounded-lg border border-border bg-card p-4">
-            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Total Requests</div>
+            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+              Total Requests
+            </div>
             <div className="mt-1 text-2xl font-bold text-foreground">{totalCount}</div>
           </div>
           <div className="rounded-lg border border-border bg-card p-4">
-            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">New (Unprocessed)</div>
+            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+              New (Unprocessed)
+            </div>
             <div className="mt-1 text-2xl font-bold text-amber-500">{newCount}</div>
           </div>
           <div className="rounded-lg border border-border bg-card p-4">
-            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">In Sourcing</div>
+            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+              In Sourcing
+            </div>
             <div className="mt-1 text-2xl font-bold text-sky-500">{inSourcingCount}</div>
           </div>
           <div className="rounded-lg border border-border bg-card p-4">
-            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Quoted</div>
+            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+              Quoted
+            </div>
             <div className="mt-1 text-2xl font-bold text-emerald-500">{quotedCount}</div>
           </div>
         </div>
@@ -268,9 +278,7 @@ function AdminPartsRequests() {
                         <span className="text-[11px] font-medium text-muted-foreground bg-muted/60 px-2 py-0.5 rounded">
                           {req.condition}
                         </span>
-                        <span className="text-xs text-muted-foreground ml-auto">
-                          {createdDate}
-                        </span>
+                        <span className="text-xs text-muted-foreground ml-auto">{createdDate}</span>
                       </div>
 
                       {req.partDescription && (
@@ -288,7 +296,10 @@ function AdminPartsRequests() {
                         </div>
                         <div className="flex items-center gap-1.5">
                           <MapPin className="h-3.5 w-3.5 text-muted-foreground/70" />
-                          <span>Delivering to: <strong className="text-foreground">{req.deliveryLocation}</strong></span>
+                          <span>
+                            Delivering to:{" "}
+                            <strong className="text-foreground">{req.deliveryLocation}</strong>
+                          </span>
                         </div>
                         {req.company && (
                           <div className="flex items-center gap-1.5">
@@ -310,7 +321,12 @@ function AdminPartsRequests() {
                           <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
                             <div className="flex items-center gap-1.5 font-semibold text-emerald-600 dark:text-emerald-400">
                               <CheckCircle2 className="h-4 w-4" />
-                              <span>Quote Dispatched: <strong className="text-foreground text-sm font-bold">{req.quotedPrice}</strong></span>
+                              <span>
+                                Quote Dispatched:{" "}
+                                <strong className="text-foreground text-sm font-bold">
+                                  {req.quotedPrice}
+                                </strong>
+                              </span>
                             </div>
                             {quotedDate && (
                               <span className="text-[11px] text-muted-foreground">
@@ -319,9 +335,15 @@ function AdminPartsRequests() {
                             )}
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-muted-foreground pt-1 border-t border-emerald-500/15">
-                            <div><strong>Condition:</strong> {req.quotedCondition || "Certified"}</div>
-                            <div><strong>Lead Time:</strong> {req.quotedLeadTime || "Available"}</div>
-                            <div><strong>Docs:</strong> {req.quotedTraceDocs || "FAA 8130-3"}</div>
+                            <div>
+                              <strong>Condition:</strong> {req.quotedCondition || "Certified"}
+                            </div>
+                            <div>
+                              <strong>Lead Time:</strong> {req.quotedLeadTime || "Available"}
+                            </div>
+                            <div>
+                              <strong>Docs:</strong> {req.quotedTraceDocs || "FAA 8130-3"}
+                            </div>
                           </div>
                           {req.quotedNotes && (
                             <div className="mt-1.5 text-muted-foreground">
@@ -364,7 +386,9 @@ function AdminPartsRequests() {
                           className="w-full flex items-center justify-center gap-2 rounded-md bg-[#001b2e] hover:bg-[#002845] text-white px-3 py-2 text-xs font-semibold shadow-xs transition-colors"
                         >
                           <Send className="h-3.5 w-3.5" />
-                          <span>{req.quotedPrice ? "Update / Resend Quote" : "Reply with Quote"}</span>
+                          <span>
+                            {req.quotedPrice ? "Update / Resend Quote" : "Reply with Quote"}
+                          </span>
                         </button>
                       </div>
 
@@ -375,9 +399,7 @@ function AdminPartsRequests() {
                         </label>
                         <select
                           value={req.status}
-                          onChange={(e) =>
-                            mutation.mutate({ id: req.id, status: e.target.value })
-                          }
+                          onChange={(e) => mutation.mutate({ id: req.id, status: e.target.value })}
                           disabled={mutation.isPending}
                           className="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs font-medium text-foreground focus:outline-none focus:ring-1 focus:ring-accent"
                         >
@@ -410,7 +432,8 @@ function AdminPartsRequests() {
                     Send Official Parts Quotation
                   </h3>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Quoting <strong>{quoteTarget.partNumber}</strong> to <strong>{quoteTarget.name}</strong> ({quoteTarget.email})
+                    Quoting <strong>{quoteTarget.partNumber}</strong> to{" "}
+                    <strong>{quoteTarget.name}</strong> ({quoteTarget.email})
                   </p>
                 </div>
                 <button
@@ -453,7 +476,9 @@ function AdminPartsRequests() {
                       className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
                     >
                       {CONDITION_PRESETS.map((c) => (
-                        <option key={c} value={c}>{c}</option>
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
                       ))}
                     </select>
                   </div>
@@ -471,7 +496,9 @@ function AdminPartsRequests() {
                       className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
                     >
                       {LEAD_TIME_PRESETS.map((lt) => (
-                        <option key={lt} value={lt}>{lt}</option>
+                        <option key={lt} value={lt}>
+                          {lt}
+                        </option>
                       ))}
                     </select>
                   </div>
@@ -487,7 +514,9 @@ function AdminPartsRequests() {
                       className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
                     >
                       {TRACE_PRESETS.map((t) => (
-                        <option key={t} value={t}>{t}</option>
+                        <option key={t} value={t}>
+                          {t}
+                        </option>
                       ))}
                     </select>
                   </div>
@@ -506,7 +535,8 @@ function AdminPartsRequests() {
                     className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
                   />
                   <p className="text-[11px] text-muted-foreground mt-1">
-                    Standard non-enrolled fee is US$150–$250. Can be marked as "Included in Price" or itemized.
+                    Standard non-enrolled fee is US$150–$250. Can be marked as "Included in Price"
+                    or itemized.
                   </p>
                 </div>
 
@@ -528,7 +558,10 @@ function AdminPartsRequests() {
                 <div className="rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground flex items-start gap-2">
                   <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
                   <span>
-                    Sending this quote will automatically email the client with an official quotation from <strong>ops@aircraftprogram.com</strong> and set the status to <strong>Quoted</strong>. A copy will also be sent to <strong>jmoon@moonjetgroup.com</strong>.
+                    Sending this quote will automatically email the client with an official
+                    quotation from <strong>ops@aircraftprogram.com</strong> and set the status to{" "}
+                    <strong>Quoted</strong>. A copy will also be sent to{" "}
+                    <strong>jmoon@moonjetgroup.com</strong>.
                   </span>
                 </div>
 

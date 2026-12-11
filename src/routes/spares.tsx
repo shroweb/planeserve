@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app/AppShell";
-import { StatusPill } from "@/components/app/ui";
+import { StatusPill, LoadingRows, PageHeader } from "@/components/app/ui";
 import { ensureSession } from "@/lib/app.functions";
 import {
   addSpareEvent,
@@ -30,7 +30,13 @@ type Status = (typeof SPARE_STATUSES)[number];
 const inputCls =
   "h-9 w-full rounded-sm border border-border bg-background px-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-primary";
 const toneFor = (s: string) =>
-  s === "Serviceable" ? "green" : s === "Unserviceable" ? "red" : s === "In repair" ? "gold" : "neutral";
+  s === "Serviceable"
+    ? "green"
+    : s === "Unserviceable"
+      ? "red"
+      : s === "In repair"
+        ? "gold"
+        : "neutral";
 
 type Draft = {
   id?: string;
@@ -56,7 +62,10 @@ const blank: Draft = {
 
 function SparesPage() {
   const qc = useQueryClient();
-  const { data: spares = [], isLoading } = useQuery({ queryKey: ["spares"], queryFn: () => getSpares() });
+  const { data: spares = [], isLoading } = useQuery({
+    queryKey: ["spares"],
+    queryFn: () => getSpares(),
+  });
   const [draft, setDraft] = useState<Draft | null>(null);
   const [q, setQ] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
@@ -93,24 +102,29 @@ function SparesPage() {
 
   return (
     <AppShell>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Spare components</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+      <PageHeader
+        eyebrow="Operations"
+        title="Spare components"
+        subtitle={
+          <>
             Your spares, where they are, their status and history. Used by{" "}
             <Link to="/pre-positioning" className="underline">
               Pre-positioning
             </Link>
             .
-          </p>
-        </div>
-        <button
-          onClick={() => setDraft(blank)}
-          className="rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
-        >
-          Add component
-        </button>
-      </div>
+          </>
+        }
+        actions={
+          <>
+            <button
+              onClick={() => setDraft(blank)}
+              className="rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
+            >
+              Add component
+            </button>
+          </>
+        }
+      />
 
       {draft && (
         <form
@@ -120,23 +134,67 @@ function SparesPage() {
             save.mutate(draft);
           }}
         >
-          <input required autoFocus placeholder="Part number" className={inputCls} value={draft.partNumber} onChange={set("partNumber")} />
-          <input placeholder="Serial number" className={inputCls} value={draft.serialNumber} onChange={set("serialNumber")} />
-          <input placeholder="Description" className={`${inputCls} sm:col-span-2`} value={draft.description} onChange={set("description")} />
-          <input placeholder="Aircraft type(s)" className={inputCls} value={draft.aircraftType} onChange={set("aircraftType")} />
-          <input placeholder="Location, e.g. EGKB hangar 3" className={inputCls} value={draft.location} onChange={set("location")} />
+          <input
+            required
+            autoFocus
+            placeholder="Part number"
+            className={inputCls}
+            value={draft.partNumber}
+            onChange={set("partNumber")}
+          />
+          <input
+            placeholder="Serial number"
+            className={inputCls}
+            value={draft.serialNumber}
+            onChange={set("serialNumber")}
+          />
+          <input
+            placeholder="Description"
+            className={`${inputCls} sm:col-span-2`}
+            value={draft.description}
+            onChange={set("description")}
+          />
+          <input
+            placeholder="Aircraft type(s)"
+            className={inputCls}
+            value={draft.aircraftType}
+            onChange={set("aircraftType")}
+          />
+          <input
+            placeholder="Location, e.g. EGKB hangar 3"
+            className={inputCls}
+            value={draft.location}
+            onChange={set("location")}
+          />
           <select className={inputCls} value={draft.status} onChange={set("status")}>
             {SPARE_STATUSES.map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
-          <input placeholder="Certificate, e.g. EASA Form 1" className={inputCls} value={draft.traceDocs} onChange={set("traceDocs")} />
-          <input placeholder="Notes" className={`${inputCls} sm:col-span-3`} value={draft.notes} onChange={set("notes")} />
+          <input
+            placeholder="Certificate, e.g. EASA Form 1"
+            className={inputCls}
+            value={draft.traceDocs}
+            onChange={set("traceDocs")}
+          />
+          <input
+            placeholder="Notes"
+            className={`${inputCls} sm:col-span-3`}
+            value={draft.notes}
+            onChange={set("notes")}
+          />
           <div className="flex gap-2">
-            <button type="button" onClick={() => setDraft(null)} className="h-9 flex-1 rounded-sm border border-border text-xs">
+            <button
+              type="button"
+              onClick={() => setDraft(null)}
+              className="h-9 flex-1 rounded-sm border border-border text-xs"
+            >
               Cancel
             </button>
-            <button disabled={save.isPending} className="h-9 flex-1 rounded-sm bg-primary text-xs font-semibold text-primary-foreground disabled:opacity-60">
+            <button
+              disabled={save.isPending}
+              className="h-9 flex-1 rounded-sm bg-primary text-xs font-semibold text-primary-foreground disabled:opacity-60"
+            >
               Save
             </button>
           </div>
@@ -151,9 +209,11 @@ function SparesPage() {
       />
 
       <div className="mt-3 divide-y divide-border rounded-md border border-border bg-card">
-        {isLoading && <div className="p-6 text-sm text-muted-foreground">Loading…</div>}
+        {isLoading && <LoadingRows rows={4} className="p-5" />}
         {!isLoading && shown.length === 0 && (
-          <div className="p-8 text-center text-sm text-muted-foreground">No components recorded.</div>
+          <div className="p-8 text-center text-sm text-muted-foreground">
+            No components recorded.
+          </div>
         )}
         {shown.map((s) => (
           <SpareRow
@@ -201,21 +261,34 @@ function SpareRow({
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-sm font-semibold">{spare.partNumber}</span>
             {spare.serialNumber && (
-              <span className="font-mono text-xs text-muted-foreground">S/N {spare.serialNumber}</span>
+              <span className="font-mono text-xs text-muted-foreground">
+                S/N {spare.serialNumber}
+              </span>
             )}
             <StatusPill tone={toneFor(spare.status)}>{spare.status}</StatusPill>
           </div>
           <div className="mt-0.5 text-xs text-muted-foreground">
-            {[spare.description, spare.aircraftType, spare.location || "No location", spare.traceDocs]
+            {[
+              spare.description,
+              spare.aircraftType,
+              spare.location || "No location",
+              spare.traceDocs,
+            ]
               .filter(Boolean)
               .join(" · ")}
           </div>
         </button>
         <div className="flex shrink-0 gap-2 text-xs">
-          <button onClick={onToggle} className="rounded-sm border border-border px-2.5 py-1 hover:bg-muted">
+          <button
+            onClick={onToggle}
+            className="rounded-sm border border-border px-2.5 py-1 hover:bg-muted"
+          >
             History ({spare.events.length})
           </button>
-          <button onClick={onEdit} className="rounded-sm border border-border px-2.5 py-1 hover:bg-muted">
+          <button
+            onClick={onEdit}
+            className="rounded-sm border border-border px-2.5 py-1 hover:bg-muted"
+          >
             Edit
           </button>
           <button onClick={onDelete} className="text-muted-foreground hover:text-destructive">
@@ -250,7 +323,9 @@ function SpareRow({
               placeholder="Add history, e.g. Sent for overhaul to …"
               className="h-8 flex-1 rounded-sm border border-border bg-background px-2 text-xs"
             />
-            <button className="h-8 rounded-sm border border-border px-3 text-xs hover:bg-muted">Add</button>
+            <button className="h-8 rounded-sm border border-border px-3 text-xs hover:bg-muted">
+              Add
+            </button>
           </form>
         </div>
       )}

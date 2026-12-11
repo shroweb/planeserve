@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { PageLoading } from "@/components/app/ui";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { SupplierAppShell } from "@/components/app/SupplierAppShell";
 import {
@@ -41,7 +42,7 @@ function SupplierQuoteHistoryPage() {
   if (!data)
     return (
       <SupplierAppShell>
-        <p className="text-sm text-muted-foreground">Loading…</p>
+        <PageLoading />
       </SupplierAppShell>
     );
 

@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { LoadingRows, PageHeader } from "@/components/app/ui";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
 import {
@@ -69,21 +70,23 @@ function TeamPage() {
   return (
     <AppShell>
       <div className="max-w-2xl">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Team</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Add team members who can be contacted during an AOG situation.
-            </p>
-          </div>
-          <button
-            onClick={() => setShowForm(!showForm)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90"
-          >
-            <UserPlus className="h-4 w-4" />
-            Add member
-          </button>
-        </div>
+        <PageHeader
+          className="mb-6"
+          eyebrow="Account"
+          title="Team"
+          subtitle="Add team members who can be contacted during an AOG situation."
+          actions={
+            <>
+              <button
+                onClick={() => setShowForm(!showForm)}
+                className="flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90"
+              >
+                <UserPlus className="h-4 w-4" />
+                Add member
+              </button>
+            </>
+          }
+        />
 
         {showForm && (
           <div className="bg-card border border-border rounded-xl p-6 mb-6">
@@ -142,7 +145,7 @@ function TeamPage() {
         )}
 
         {isLoading ? (
-          <div className="text-sm text-muted-foreground">Loading…</div>
+          <LoadingRows rows={3} className="rounded-xl border border-border/60 bg-card p-5" />
         ) : (members as any[]).length === 0 ? (
           <div className="py-16 text-center border border-dashed border-border rounded-xl text-sm text-muted-foreground">
             <Users className="h-8 w-8 mx-auto mb-3 opacity-40" />

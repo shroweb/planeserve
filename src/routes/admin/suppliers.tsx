@@ -10,6 +10,7 @@ import {
   getSupplierComplianceDocs,
 } from "@/lib/app.functions";
 import { AppShell } from "@/components/app/AppShell";
+import { PageHeader } from "@/components/app/ui";
 import { Plus, Building2, CheckCircle2, XCircle, ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
 
@@ -101,18 +102,23 @@ function AdminSuppliersPage() {
   return (
     <AppShell variant="admin">
       <div className="max-w-4xl">
-        <div className="flex items-center justify-between mb-6">
-          <h1 className="text-xl font-semibold">Suppliers</h1>
-          {tab === "approved" && (
-            <button
-              onClick={() => setShowForm(!showForm)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90"
-            >
-              <Plus className="h-4 w-4" />
-              Add supplier
-            </button>
-          )}
-        </div>
+        <PageHeader
+          className="mb-6"
+          eyebrow="Accounts"
+          title="Suppliers"
+          subtitle="Review applications and manage the approved supplier network."
+          actions={
+            tab === "approved" && (
+              <button
+                onClick={() => setShowForm(!showForm)}
+                className="flex items-center gap-2 px-3 py-1.5 rounded bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90"
+              >
+                <Plus className="h-4 w-4" />
+                Add supplier
+              </button>
+            )
+          }
+        />
 
         {/* Tabs */}
         <div className="flex gap-1 mb-6 border-b border-border">

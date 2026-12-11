@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { PageHeader } from "@/components/app/ui";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
 import { ensureSession, getSessionUser, updateProfile, changePassword } from "@/lib/app.functions";
@@ -100,7 +101,12 @@ function Account() {
   return (
     <AppShell variant={user.isAdmin ? "admin" : "member"}>
       <div className="max-w-2xl">
-        <h1 className="text-2xl font-semibold tracking-tight mb-6">Account</h1>
+        <PageHeader
+          className="mb-6"
+          eyebrow="Account"
+          title="Account"
+          subtitle="Your profile, contact details and password."
+        />
 
         {/* Profile section */}
         <div className="rounded-xl border border-border bg-card mb-6">

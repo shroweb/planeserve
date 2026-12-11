@@ -264,3 +264,84 @@ export function RoleChip({ children }: { children: React.ReactNode }) {
     </span>
   );
 }
+
+// Standard page header for app screens: small eyebrow, title, optional
+// subtitle and right-aligned actions. Keeps every page the same size and rhythm.
+export function PageHeader({
+  eyebrow,
+  title,
+  subtitle,
+  actions,
+  className = "",
+}: {
+  eyebrow?: React.ReactNode;
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  actions?: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={`flex flex-wrap items-end justify-between gap-4 ${className}`}>
+      <div className="min-w-0">
+        {eyebrow && (
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            <span className="h-1.5 w-1.5 rounded-full bg-[oklch(0.6_0.12_235)]" />
+            {eyebrow}
+          </div>
+        )}
+        <h1
+          className={`${eyebrow ? "mt-1.5" : ""} text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-[1.75rem]`}
+        >
+          {title}
+        </h1>
+        {subtitle && (
+          <div className="mt-1.5 max-w-2xl text-sm text-muted-foreground">{subtitle}</div>
+        )}
+      </div>
+      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+    </div>
+  );
+}
+
+// Shimmering placeholder rows shown while a list or panel is loading.
+export function LoadingRows({ rows = 4, className = "" }: { rows?: number; className?: string }) {
+  return (
+    <div className={`space-y-3 ${className}`} role="status" aria-label="Loading">
+      {Array.from({ length: rows }).map((_, i) => (
+        <div key={i} className="flex items-center gap-3">
+          <div className="h-8 w-8 shrink-0 animate-pulse rounded-lg bg-muted" />
+          <div className="flex-1 space-y-2">
+            <div
+              className="h-3 animate-pulse rounded bg-muted"
+              style={{ width: `${70 - ((i * 13) % 30)}%` }}
+            />
+            <div
+              className="h-2.5 animate-pulse rounded bg-muted/70"
+              style={{ width: `${45 - ((i * 7) % 20)}%` }}
+            />
+          </div>
+        </div>
+      ))}
+      <span className="sr-only">Loading…</span>
+    </div>
+  );
+}
+
+// Full-page skeleton: header, stat tiles and a panel, used while page data loads.
+export function PageLoading() {
+  return (
+    <div role="status" aria-label="Loading page">
+      <div className="h-3 w-28 animate-pulse rounded bg-muted" />
+      <div className="mt-3 h-7 w-64 max-w-full animate-pulse rounded bg-muted" />
+      <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div key={i} className="h-28 animate-pulse rounded-xl border border-border/60 bg-card" />
+        ))}
+      </div>
+      <div className="mt-6 rounded-xl border border-border/60 bg-card p-5">
+        <LoadingRows rows={5} />
+      </div>
+      <span className="sr-only">Loading…</span>
+    </div>
+  );
+}

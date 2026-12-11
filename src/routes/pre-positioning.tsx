@@ -4,7 +4,7 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
-import { StatCard, StatusPill } from "@/components/app/ui";
+import { StatCard, StatusPill, LoadingRows, PageHeader } from "@/components/app/ui";
 import { ensureSession } from "@/lib/app.functions";
 import { getPrePositioning } from "@/lib/planning.functions";
 
@@ -32,21 +32,21 @@ function PrePositioningPage() {
 
   return (
     <AppShell>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Pre-positioning</h1>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            Where your aircraft have gone AOG, which systems failed there, and which serviceable
-            spares you hold nearby. Use it to decide where holding a spare would cut downtime.
-          </p>
-        </div>
-        <Link
-          to="/spares"
-          className="rounded-md border border-border bg-card px-4 py-2.5 text-sm font-semibold hover:bg-muted"
-        >
-          Manage spares
-        </Link>
-      </div>
+      <PageHeader
+        eyebrow="Operations"
+        title="Pre-positioning"
+        subtitle="Where your aircraft have gone AOG, which systems failed there, and which serviceable spares you hold nearby. Use it to decide where holding a spare would cut downtime."
+        actions={
+          <>
+            <Link
+              to="/spares"
+              className="rounded-md border border-border bg-card px-4 py-2.5 text-sm font-semibold hover:bg-muted"
+            >
+              Manage spares
+            </Link>
+          </>
+        }
+      />
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         <StatCard label="AOG cases on record" value={String(totalCases)} />
@@ -58,7 +58,9 @@ function PrePositioningPage() {
         />
       </div>
 
-      {isLoading && <div className="mt-6 text-sm text-muted-foreground">Loading…</div>}
+      {isLoading && (
+        <LoadingRows rows={4} className="mt-6 rounded-xl border border-border/60 bg-card p-5" />
+      )}
       {!isLoading && rows.length === 0 && (
         <div className="mt-6 rounded-md border border-dashed border-border bg-card p-10 text-center text-sm text-muted-foreground">
           No cases or spares yet. This fills in as AOG cases are logged and spares are added.
@@ -73,7 +75,9 @@ function PrePositioningPage() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-semibold">{r.location}</div>
                 <div className="flex gap-1.5">
-                  {r.based.length > 0 && <StatusPill tone="navy">Base: {r.based.join(", ")}</StatusPill>}
+                  {r.based.length > 0 && (
+                    <StatusPill tone="navy">Base: {r.based.join(", ")}</StatusPill>
+                  )}
                   {gap && <StatusPill tone="red">No spares held</StatusPill>}
                 </div>
               </div>
@@ -88,7 +92,9 @@ function PrePositioningPage() {
                     Systems failed here
                   </div>
                   <ul className="mt-1.5 space-y-1 text-sm">
-                    {r.topSystems.length === 0 && <li className="text-xs text-muted-foreground">None</li>}
+                    {r.topSystems.length === 0 && (
+                      <li className="text-xs text-muted-foreground">None</li>
+                    )}
                     {r.topSystems.map((s) => (
                       <li key={s.system} className="flex justify-between gap-2">
                         <span className="truncate">{s.system}</span>
@@ -102,12 +108,13 @@ function PrePositioningPage() {
                     Spares held here
                   </div>
                   <ul className="mt-1.5 space-y-1 text-sm">
-                    {r.spares.length === 0 && <li className="text-xs text-muted-foreground">None</li>}
+                    {r.spares.length === 0 && (
+                      <li className="text-xs text-muted-foreground">None</li>
+                    )}
                     {r.spares.slice(0, 6).map((s, i) => (
                       <li key={i} className="flex justify-between gap-2">
                         <span className="truncate">
-                          <span className="font-mono text-xs">{s.partNumber}</span>{" "}
-                          {s.description}
+                          <span className="font-mono text-xs">{s.partNumber}</span> {s.description}
                         </span>
                         <span className="shrink-0 text-xs text-muted-foreground">{s.status}</span>
                       </li>
