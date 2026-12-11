@@ -283,6 +283,46 @@ export const BLOG_POSTS = [
     displayDate: "11 December 2026",
     icon: "truck",
   },
+  {
+    slug: "how-much-does-aog-support-cost",
+    title: "How Much Does AOG Support Cost? Retained vs One-Off",
+    cardTitle: "How Much Does AOG Support Cost?",
+    description:
+      "What AOG support costs: retained cover at US$100 a month or US$1,000 a year per aircraft, one-off request fees, and the part, freight and paperwork costs on top.",
+    published: "2026-12-11",
+    displayDate: "11 December 2026",
+    icon: "cost",
+  },
+  {
+    slug: "starter-generator-aog",
+    title: "Starter Generator AOG: Exchange, Overhaul or Buy Outright",
+    cardTitle: "Starter Generator AOG",
+    description:
+      "A failed starter generator grounds the aircraft. How to source a replacement fast: exchange vs outright, core charges, paperwork and what to send the desk.",
+    published: "2026-12-11",
+    displayDate: "11 December 2026",
+    icon: "wrench",
+  },
+  {
+    slug: "bleed-air-valve-aog",
+    title: "Bleed Air Valve AOG: Sourcing Valves and Controllers Fast",
+    cardTitle: "Bleed Air Valve AOG",
+    description:
+      "Bleed air valve and controller failures: MEL relief, why part number and modification status matter, exchange options and how to get a valve moving fast.",
+    published: "2026-12-11",
+    displayDate: "11 December 2026",
+    icon: "wrench",
+  },
+  {
+    slug: "aircraft-windshield-aog",
+    title: "Aircraft Windshield AOG: Cracks, Delamination and Sourcing",
+    cardTitle: "Aircraft Windshield AOG",
+    description:
+      "Cracked, delaminated or heater-failed windshields: what to check, why lead times are long, how to ship a large fragile part and what the desk needs from you.",
+    published: "2026-12-11",
+    displayDate: "11 December 2026",
+    icon: "truck",
+  },
 ] as const satisfies readonly BlogPost[];
 
 export function getPost(slug: string): BlogPost | undefined {

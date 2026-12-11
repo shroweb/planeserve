@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, redirect, useParams } from "@tanstack/react-router";
-import { pageHead } from "@/lib/seo";
+import { SITE_URL, breadcrumbLd, jsonLd, pageHead } from "@/lib/seo";
 import { PartRequestForm } from "@/components/site/PartRequestForm";
-import { AIRFRAME_DATABASE } from "@/lib/airframes";
+import { AIRFRAME_DATABASE, AIRFRAME_ENGINES } from "@/lib/airframes";
 import { AogProofStrip } from "@/components/site/AogProofStrip";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import {
@@ -81,9 +81,40 @@ function AirframePartsPage() {
   const { airframe } = useParams({ from: "/parts/$airframe" });
   const airframeKey = airframe.toLowerCase();
   const info = AIRFRAME_DATABASE[airframeKey] ?? AIRFRAME_DATABASE.challenger;
+  const engines = AIRFRAME_ENGINES[airframeKey] ?? [];
+  const h1 = SEO[airframeKey]?.h1 ?? `${info.name} Parts Sourcing & AOG Desk`;
 
   return (
     <PublicLayout aogBar>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd([
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: h1,
+            serviceType: "AOG parts sourcing",
+            description: info.description,
+            url: `${SITE_URL}/parts/${airframeKey}`,
+            provider: { "@id": `${SITE_URL}/#organization` },
+            areaServed: "Worldwide",
+            availableChannel: {
+              "@type": "ServiceChannel",
+              serviceUrl: `${SITE_URL}/aog-request`,
+              availableLanguage: "English",
+            },
+            audience: {
+              "@type": "BusinessAudience",
+              audienceType: `${info.name} operators, owners and maintenance teams`,
+            },
+          },
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Parts Sourcing", path: "/parts-sourcing" },
+            { name: info.name, path: `/parts/${airframeKey}` },
+          ]),
+        ])}
+      />
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section className="brand-dark relative overflow-hidden bg-[#001b2e] text-white py-20 lg:py-24">
         <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:24px_24px] opacity-20" />
@@ -101,7 +132,7 @@ function AirframePartsPage() {
               {info.category}
             </div>
             <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl lg:text-6xl">
-              {SEO[airframeKey]?.h1 ?? `${info.name} Parts Sourcing & AOG Desk`}
+              {h1}
             </h1>
             <p className="mt-6 text-base leading-relaxed text-white/75 md:text-lg">
               {info.description}
@@ -187,6 +218,84 @@ function AirframePartsPage() {
           </div>
         </div>
       </section>
+
+      {/* ── Engines & Release Paperwork ─────────────────────────────────── */}
+      {engines.length > 0 && (
+        <section className="py-16 bg-background border-b border-border">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="grid gap-12 lg:grid-cols-2">
+              <div>
+                <h2 className="text-2xl font-bold text-foreground">{info.name} engine platforms</h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Engine-driven accessories, starter generators, fuel controls and bleed valves are
+                  quoted against the engine fitted. Variants differ by serial number and
+                  modification status, so give us the engine model and serial with your request.
+                </p>
+                <div className="mt-6 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-muted/40 text-xs uppercase tracking-wider text-muted-foreground">
+                      <tr>
+                        <th className="px-4 py-3 font-semibold">Models</th>
+                        <th className="px-4 py-3 font-semibold">Engine</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {engines.map((e) => (
+                        <tr key={e.models} className="border-t border-border align-top">
+                          <td className="px-4 py-3 font-medium text-foreground">{e.models}</td>
+                          <td className="px-4 py-3 text-muted-foreground">{e.engine}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div>
+                <h2 className="text-2xl font-bold text-foreground">
+                  Release paperwork by registry
+                </h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Every option we send shows the release certificate offered, so your maintenance
+                  organisation can check it before you approve.
+                </p>
+                <ul className="mt-6 space-y-3 text-sm">
+                  {[
+                    {
+                      t: "N-registered aircraft",
+                      d: "Typically an FAA Form 8130-3, or a dual release that includes it.",
+                    },
+                    {
+                      t: "EASA-registered aircraft",
+                      d: "Typically an EASA Form 1, or a dual release that includes it.",
+                    },
+                    {
+                      t: "G-registered aircraft",
+                      d: "Typically a UK CAA Form 1, or a release your CAMO accepts under UK rules.",
+                    },
+                    {
+                      t: "Other registries",
+                      d: "Tell us the state of registry and we confirm what your authority accepts before quoting.",
+                    },
+                  ].map((r) => (
+                    <li key={r.t} className="rounded-xl border border-border bg-card p-4 shadow-sm">
+                      <div className="flex items-center gap-2 font-semibold text-foreground">
+                        <FileCheck2 className="h-4 w-4 text-accent shrink-0" /> {r.t}
+                      </div>
+                      <p className="mt-1.5 text-muted-foreground leading-relaxed">{r.d}</p>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs text-muted-foreground">
+                  Acceptance is always your maintenance organisation&apos;s decision. Aircraft
+                  Program sources and documents parts as your disclosed agent; it does not certify
+                  or release parts itself.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       <PartRequestForm
         label={info.name}

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { pageHead } from "@/lib/seo";
+import { faqLd, jsonLd, pageHead } from "@/lib/seo";
 import challengerHangar from "@/assets/challenger-mro-hangar.jpeg";
 import sourcingRamp from "@/assets/WhatsApp Image 2026-06-03 at 17.11.43.jpeg";
 import { PublicLayout } from "@/components/site/PublicLayout";
@@ -27,9 +27,40 @@ export const Route = createFileRoute("/how-it-works")({
   component: HowItWorks,
 });
 
+const HOW_IT_WORKS_FAQS = [
+  {
+    q: "What happens when I raise an AOG request?",
+    a: "The desk acknowledges it, checks the part number against your aircraft profile, and goes to suppliers straight away. You get options showing the supplier route, release paperwork, lead time and our fee, and nothing is ordered until you approve one.",
+  },
+  {
+    q: "Do I have to enrol my aircraft first?",
+    a: "No. Anyone can send a one-off request, which carries a US$150 to US$250 handling fee per request on top of the part cost and sourcing commission. Enrolled aircraft (US$100 a month or US$1,000 a year) pay no per-request fee and the desk already holds the aircraft's details.",
+  },
+  {
+    q: "Why does an aircraft profile save time?",
+    a: "Most of the first hour of an AOG event goes on gathering serial numbers, configuration and registry details. When that is already on file, the desk can go to suppliers as soon as you send the part number.",
+  },
+  {
+    q: "What is a Parts Passport?",
+    a: "It is the record we keep for every part sourced through the desk: the release certificate, trace documents, supplier and shipping details. It stays on file for future inspections, audits or a pre-purchase review.",
+  },
+  {
+    q: "Are you an MRO or a parts broker?",
+    a: "Neither. Aircraft Program acts as your disclosed agent. We source and compare options from suppliers and show you who they are, but we do not hold approvals, certify parts or carry out maintenance. Your maintenance organisation decides what is fitted.",
+  },
+  {
+    q: "How do I reach the desk out of hours?",
+    a: "The AOG desk is staffed 24/7. Call or WhatsApp +44 7402 465 194, email aog@aircraftprogram.com, or use the AOG request form.",
+  },
+];
+
 function HowItWorks() {
   return (
     <PublicLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(faqLd(HOW_IT_WORKS_FAQS))}
+      />
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section className="brand-dark bg-[#041c2c] text-white">
         <div className="mx-auto max-w-7xl px-6 py-24">
@@ -352,6 +383,24 @@ function HowItWorks() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── FAQ ───────────────────────────────────────────────────────────── */}
+      <section className="bg-background border-b border-border">
+        <div className="mx-auto max-w-3xl px-6 py-24">
+          <Eyebrow>Questions</Eyebrow>
+          <h2 className="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">
+            How it works: common questions
+          </h2>
+          <div className="mt-10 space-y-8">
+            {HOW_IT_WORKS_FAQS.map((faq) => (
+              <div key={faq.q}>
+                <h3 className="font-semibold text-base mb-3 tracking-tight">{faq.q}</h3>
+                <p className="text-sm leading-7 text-muted-foreground">{faq.a}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
