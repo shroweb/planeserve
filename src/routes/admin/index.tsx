@@ -2,7 +2,14 @@ import { createFileRoute, redirect, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import { AppShell } from "@/components/app/AppShell";
-import { StatCard, StatusPill, RoleChip, BarMeter, statusTone } from "@/components/app/ui";
+import {
+  StatCard,
+  StatusPill,
+  BarMeter,
+  statusTone,
+  DashboardHero,
+  HeroMetric,
+} from "@/components/app/ui";
 import {
   ensureAdminSession,
   getAdminOverview,
@@ -167,21 +174,52 @@ function AdminOverview() {
 
   return (
     <AppShell variant="admin">
-      {/* Page header */}
-      <div className="flex flex-wrap items-center gap-2.5">
-        <h1 className="text-2xl font-semibold tracking-tight">Operations overview</h1>
-        <RoleChip>Admin</RoleChip>
-        <div className="ml-auto flex items-center gap-2">
-          <span className="text-xs text-muted-foreground">Refreshed {refreshedLabel()}</span>
-          <button
-            type="button"
-            onClick={() => setAutoRefresh((r) => !r)}
-            className={`rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-wider transition-colors ${autoRefresh ? "bg-accent/15 text-accent" : "bg-muted text-muted-foreground"}`}
-          >
-            Auto {autoRefresh ? "on" : "off"}
-          </button>
+      <DashboardHero
+        eyebrow={
+          <>
+            <span>Aircraft Program · Ops desk</span>
+            <span className="rounded-full border border-white/15 px-2 py-0.5 text-[9px] tracking-[0.2em] text-white/70">
+              Admin
+            </span>
+          </>
+        }
+        title="Operations overview"
+        subtitle={
+          openRequests.length === 0
+            ? "Desk is clear · 24/7 standby"
+            : `${openRequests.length} active case${openRequests.length > 1 ? "s" : ""}${slaBreached.length ? ` · ${slaBreached.length} past first-response window` : ""}`
+        }
+        actions={
+          <>
+            <span className="text-xs text-white/55">Refreshed {refreshedLabel()}</span>
+            <button
+              type="button"
+              onClick={() => setAutoRefresh((r) => !r)}
+              className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-wider transition-colors ${autoRefresh ? "border-[oklch(0.8_0.13_162/0.4)] bg-[oklch(0.8_0.13_162/0.12)] text-[oklch(0.85_0.12_162)]" : "border-white/15 text-white/60"}`}
+            >
+              Auto {autoRefresh ? "on" : "off"}
+            </button>
+          </>
+        }
+      >
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <HeroMetric
+            label="Open AOG"
+            value={String(openRequests.length)}
+            tone={openRequests.length > 0 ? "alert" : "ok"}
+          />
+          <HeroMetric
+            label="Avg first response"
+            value={metrics?.avgFirstResponseMins != null ? `${metrics.avgFirstResponseMins}m` : "—"}
+          />
+          <HeroMetric
+            label="SLA breaches"
+            value={String(slaBreached.length)}
+            tone={slaBreached.length > 0 ? "alert" : "ok"}
+          />
+          <HeroMetric label="MRR (est)" value={`$${metrics?.mrrUsd?.toLocaleString() ?? "0"}`} />
         </div>
-      </div>
+      </DashboardHero>
 
       {/* SLA breach banner */}
       {topBreached && (
@@ -225,34 +263,6 @@ function AdminOverview() {
         </div>
       )}
 
-      {/* Primary ops metrics — operationally critical, given visual priority */}
-      <div className="mt-6 grid grid-cols-2 gap-4">
-        <div className="rounded-lg border border-border bg-[oklch(0.13_0.025_250)] px-6 py-5 text-white">
-          <div className="text-[11px] font-semibold uppercase tracking-widest text-white/45">
-            Open AOG
-          </div>
-          <div
-            className={`mt-3 text-5xl font-semibold tracking-tight ${
-              openRequests.length > 0 ? "text-amber-400 font-bold" : "text-white"
-            }`}
-          >
-            {openRequests.length}
-          </div>
-          <div className="mt-2 text-xs text-white/50">
-            {openRequests.length === 0 ? "Desk is clear · 24/7 standby" : `${openRequests.length} active grounding event${openRequests.length > 1 ? "s" : ""}`}
-          </div>
-        </div>
-        <div className="rounded-lg border border-border bg-[oklch(0.13_0.025_250)] px-6 py-5 text-white">
-          <div className="text-[11px] font-semibold uppercase tracking-widest text-white/45">
-            Avg first response
-          </div>
-          <div className="mt-3 text-5xl font-semibold tracking-tight text-blue-400">
-            {metrics?.avgFirstResponseMins != null ? `${metrics.avgFirstResponseMins}m` : "—"}
-          </div>
-          <div className="mt-2 text-xs text-white/40">across open cases this period</div>
-        </div>
-      </div>
-
       {/* Secondary metrics */}
       {(() => {
         const casesThisWeek = requests.filter(
@@ -262,7 +272,7 @@ function AdminOverview() {
           (r: any) => r.status === "New" || r.status === "In Review",
         ).length;
         return (
-          <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
             <StatCard label="Cases this week" value={String(casesThisWeek)} icon={ClearedIcon} />
             <StatCard
               label="Suppliers live"
@@ -287,8 +297,8 @@ function AdminOverview() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
         {/* Open AOG queue */}
-        <div className="rounded-lg border border-border bg-card">
-          <div className="flex items-center justify-between border-b border-border px-5 py-3">
+        <div className="overflow-hidden rounded-xl border border-border/80 bg-card shadow-[0_1px_2px_oklch(0.17_0.045_245/0.04),0_8px_24px_-12px_oklch(0.17_0.045_245/0.12)]">
+          <div className="flex items-center justify-between border-b border-border/70 bg-gradient-to-b from-muted/40 to-transparent px-5 py-3.5">
             <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               Open AOG queue · sorted by priority
             </span>
@@ -381,8 +391,8 @@ function AdminOverview() {
 
         {/* Right rail */}
         <div className="space-y-6">
-          <div className="rounded-lg border border-border bg-card">
-            <div className="flex items-center justify-between border-b border-border px-5 py-3">
+          <div className="overflow-hidden rounded-xl border border-border/80 bg-card shadow-[0_1px_2px_oklch(0.17_0.045_245/0.04),0_8px_24px_-12px_oklch(0.17_0.045_245/0.12)]">
+            <div className="flex items-center justify-between border-b border-border/70 bg-gradient-to-b from-muted/40 to-transparent px-5 py-3.5">
               <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 Enrolments · pending review
               </span>
@@ -424,12 +434,15 @@ function AdminOverview() {
           </div>
 
           {/* Parts Sourcing Desk Queue */}
-          <div className="rounded-lg border border-border bg-card">
-            <div className="flex items-center justify-between border-b border-border px-5 py-3">
+          <div className="overflow-hidden rounded-xl border border-border/80 bg-card shadow-[0_1px_2px_oklch(0.17_0.045_245/0.04),0_8px_24px_-12px_oklch(0.17_0.045_245/0.12)]">
+            <div className="flex items-center justify-between border-b border-border/70 bg-gradient-to-b from-muted/40 to-transparent px-5 py-3.5">
               <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 Parts desk · Recent requests
               </span>
-              <Link to="/admin/parts-requests" className="text-xs text-muted-foreground hover:text-foreground">
+              <Link
+                to="/admin/parts-requests"
+                className="text-xs text-muted-foreground hover:text-foreground"
+              >
                 View all ({partsRequests.length}) →
               </Link>
             </div>
@@ -438,13 +451,14 @@ function AdminOverview() {
                 <div key={pr.id} className="flex items-center justify-between p-4">
                   <div className="min-w-0 pr-3">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-foreground">{pr.reference}</span>
-                      <StatusPill tone={statusTone(pr.status)}>
-                        {pr.status}
-                      </StatusPill>
+                      <span className="font-mono text-xs font-bold text-foreground">
+                        {pr.reference}
+                      </span>
+                      <StatusPill tone={statusTone(pr.status)}>{pr.status}</StatusPill>
                     </div>
                     <div className="mt-1 truncate text-xs text-muted-foreground">
-                      <span className="font-semibold text-foreground">{pr.partNumber}</span> · {pr.aircraftType} {pr.aircraftReg ? `(${pr.aircraftReg})` : ""}
+                      <span className="font-semibold text-foreground">{pr.partNumber}</span> ·{" "}
+                      {pr.aircraftType} {pr.aircraftReg ? `(${pr.aircraftReg})` : ""}
                     </div>
                   </div>
                   <Link
@@ -463,7 +477,7 @@ function AdminOverview() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-border bg-card p-5">
+          <div className="overflow-hidden rounded-xl border border-border/80 bg-card shadow-[0_1px_2px_oklch(0.17_0.045_245/0.04),0_8px_24px_-12px_oklch(0.17_0.045_245/0.12)] p-5">
             <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4">
               Fleet & desk
             </div>

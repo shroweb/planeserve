@@ -1,10 +1,35 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "@/components/app/AppShell";
-import { StatCard, StatusPill, RoleChip, BarMeter, statusTone } from "@/components/app/ui";
+import {
+  StatCard,
+  StatusPill,
+  BarMeter,
+  statusTone,
+  DashboardHero,
+  HeroMetric,
+  Panel,
+} from "@/components/app/ui";
 import { ensureSession, getDashboardData, type AogRecord } from "@/lib/app.functions";
-import { AogIcon, ArrowRightIcon, AircraftIcon } from "@/components/app/PlaneServeIcons";
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  AogIcon,
+  ArrowRightIcon,
+  AircraftIcon,
+  CoverIcon,
+  FleetIcon,
+  GaugeIcon,
+  LiveIcon,
+} from "@/components/app/PlaneServeIcons";
+import {
+  Bar,
+  BarChart,
+  Cell,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 
 export const Route = createFileRoute("/dashboard")({
   beforeLoad: async () => {
@@ -103,30 +128,54 @@ function Dashboard() {
 
   return (
     <AppShell>
-      {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+      <DashboardHero
+        eyebrow={
+          <>
             <span>
               {dateLine} · {timeLine}
             </span>
-            <RoleChip>Owner / operator</RoleChip>
-          </div>
-          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight">
-            {greeting}, {user?.name?.split(" ")[0] ?? "there"}.
-          </h1>
+            <span className="rounded-full border border-white/15 px-2 py-0.5 text-[9px] tracking-[0.2em] text-white/70">
+              Owner / operator
+            </span>
+          </>
+        }
+        title={`${greeting}, ${user?.name?.split(" ")[0] ?? "there"}.`}
+        subtitle={
+          grounded.length > 0
+            ? "The desk is working your grounded aircraft right now."
+            : activeCases.length > 0
+              ? "Your open cases are moving. Here's where everything stands."
+              : "All quiet. Your fleet is covered around the clock."
+        }
+        actions={
+          <Link
+            to={aircraft.length > 0 ? "/submit-aog" : "/enrol"}
+            className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[oklch(0.17_0.045_245)] shadow-sm transition hover:bg-white/90"
+          >
+            {aircraft.length > 0 ? "Submit AOG" : "Enrol aircraft"}
+            <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+        }
+      >
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <HeroMetric
+            label="Grounded"
+            value={String(grounded.length)}
+            tone={grounded.length > 0 ? "alert" : "ok"}
+          />
+          <HeroMetric label="Open cases" value={String(activeCases.length)} />
+          <HeroMetric label="Aircraft" value={String(aircraft.length)} />
+          <HeroMetric
+            label="Cover"
+            value={coverLabel}
+            tone={coverLabel === "Active" ? "ok" : undefined}
+          />
         </div>
-        <Link
-          to={aircraft.length > 0 ? "/submit-aog" : "/enrol"}
-          className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent/90"
-        >
-          {aircraft.length > 0 ? "Submit AOG" : "Enrol aircraft"}
-        </Link>
-      </div>
+      </DashboardHero>
 
       {/* Grounded / action alert */}
       {grounded.length > 0 && (
-        <div className="mt-6 rounded-md border border-destructive/25 bg-destructive/5 px-4 py-4 sm:px-5">
+        <div className="mt-6 rounded-xl border border-destructive/25 bg-gradient-to-r from-destructive/[0.08] to-destructive/[0.02] px-4 py-4 shadow-sm sm:px-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-destructive text-white">
               <AogIcon className="h-5 w-5" strokeWidth={1.8} />
@@ -171,31 +220,34 @@ function Dashboard() {
         </div>
       )}
 
-      {/* Stat cards */}
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Active cases" value={String(activeCases.length)} />
-        <StatCard label="Aircraft enrolled" value={String(aircraft.length)} />
+        <StatCard label="Active cases" value={String(activeCases.length)} icon={LiveIcon} />
+        <StatCard
+          label="Aircraft enrolled"
+          value={String(aircraft.length)}
+          icon={FleetIcon}
+          hint={`${verified.length} verified`}
+        />
         <StatCard
           label="Median first response"
           value={medianFirstResponseMins != null ? `${medianFirstResponseMins} min` : "—"}
           tone="blue"
+          icon={GaugeIcon}
         />
         <StatCard
           label="Cover"
           value={coverLabel}
           tone={coverLabel === "Active" ? "green" : coverLabel === "Pending" ? "gold" : "default"}
+          icon={CoverIcon}
         />
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         {/* Active AOG live timeline */}
-        <div className="rounded-lg border border-border bg-card">
-          <div className="flex items-center justify-between border-b border-border px-5 py-3">
-            <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              Active AOG · Live
-            </span>
-            {featured && <StatusPill tone="gold">Updating</StatusPill>}
-          </div>
+        <Panel
+          title="Active AOG · Live"
+          action={featured && <StatusPill tone="gold">Updating</StatusPill>}
+        >
           <div className="p-5">
             {featured ? (
               <CaseTimeline request={featured} events={eventsByRequest[featured.id] ?? []} />
@@ -218,18 +270,19 @@ function Dashboard() {
               </div>
             )}
           </div>
-        </div>
+        </Panel>
 
-        {/* Fleet status */}
-        <div className="rounded-lg border border-border bg-card">
-          <div className="flex items-center justify-between border-b border-border px-5 py-3">
-            <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              Fleet status
-            </span>
-            <Link to="/aircraft" className="text-xs text-muted-foreground hover:text-foreground">
+        <Panel
+          title="Fleet status"
+          action={
+            <Link
+              to="/aircraft"
+              className="text-xs font-medium text-muted-foreground hover:text-foreground"
+            >
               {aircraft.length} enrolled →
             </Link>
-          </div>
+          }
+        >
           <div className="divide-y divide-border">
             {aircraft.map((a) => {
               const ac = activeCases.find((r) => r.aircraftId === a.id);
@@ -239,8 +292,11 @@ function Dashboard() {
                   : { tone: "blue" as const, label: "Sourcing" }
                 : { tone: "green" as const, label: "Operational" };
               return (
-                <div key={a.id} className="flex items-center gap-3 px-5 py-3.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[oklch(0.14_0.02_250)] text-accent">
+                <div
+                  key={a.id}
+                  className="flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-muted/30"
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[oklch(0.24_0.05_245)] to-[oklch(0.15_0.04_245)] text-[oklch(0.88_0.02_245)] shadow-sm">
                     <AircraftIcon className="h-4 w-4" strokeWidth={1.5} />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -268,7 +324,7 @@ function Dashboard() {
               </div>
             )}
           </div>
-        </div>
+        </Panel>
       </div>
 
       {requests.length > 0 && (
@@ -326,19 +382,24 @@ function CaseActivity({
 
   return (
     <div className="mt-6 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-      <div className="rounded-lg border border-border bg-card">
-        <div className="flex items-center justify-between border-b border-border px-5 py-3">
-          <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            AOG cases · last 6 months
-          </span>
+      <Panel
+        title="AOG cases · last 6 months"
+        action={
           <span className="text-xs text-muted-foreground">
             Median time to resolve{" "}
             <span className="font-semibold text-foreground">{medianLabel}</span>
           </span>
-        </div>
+        }
+      >
         <div className="h-56 px-2 py-4">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={months} margin={{ top: 4, right: 12, left: -16, bottom: 0 }}>
+              <defs>
+                <linearGradient id="caseBar" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="oklch(0.42 0.09 240)" />
+                  <stop offset="100%" stopColor="oklch(0.17 0.045 245)" />
+                </linearGradient>
+              </defs>
               <CartesianGrid vertical={false} stroke="var(--border)" />
               <XAxis
                 dataKey="label"
@@ -355,20 +416,28 @@ function CaseActivity({
               <Tooltip
                 cursor={{ fill: "var(--muted)" }}
                 formatter={(v: number) => [v, "Cases"]}
-                contentStyle={{ fontSize: 12, borderRadius: 6, border: "1px solid var(--border)" }}
+                contentStyle={{
+                  fontSize: 12,
+                  borderRadius: 10,
+                  border: "none",
+                  background: "oklch(0.17 0.045 245)",
+                  color: "white",
+                  boxShadow: "0 12px 30px -12px oklch(0.17 0.045 245 / 0.5)",
+                }}
+                itemStyle={{ color: "white" }}
+                labelStyle={{ color: "oklch(0.88 0.02 245 / 0.7)" }}
               />
-              <Bar dataKey="cases" fill="var(--accent)" radius={[3, 3, 0, 0]} maxBarSize={36} />
+              <Bar dataKey="cases" fill="url(#caseBar)" radius={[6, 6, 0, 0]} maxBarSize={36}>
+                {months.map((m, i) => (
+                  <Cell key={m.key} fillOpacity={i === months.length - 1 ? 1 : 0.78} />
+                ))}
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
-      </div>
+      </Panel>
 
-      <div className="rounded-lg border border-border bg-card">
-        <div className="border-b border-border px-5 py-3">
-          <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            Most requested systems
-          </span>
-        </div>
+      <Panel title="Most requested systems">
         <ul className="space-y-3 p-5">
           {topSystems.map(([system, count]) => (
             <li key={system}>
@@ -378,13 +447,13 @@ function CaseActivity({
               </div>
               <BarMeter
                 value={Math.round((count / maxSystem) * 100)}
-                tone="gold"
+                tone="blue"
                 className="mt-1.5"
               />
             </li>
           ))}
         </ul>
-      </div>
+      </Panel>
     </div>
   );
 }

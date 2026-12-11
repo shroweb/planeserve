@@ -92,26 +92,166 @@ export function StatCard({
   tone?: "default" | "gold" | "green" | "red" | "blue";
   hint?: string;
 }) {
-  const valueColor =
-    tone === "gold"
-      ? "text-accent"
-      : tone === "green"
-        ? "text-success"
-        : tone === "red"
-          ? "text-destructive"
-          : tone === "blue"
-            ? "text-blue-700"
-            : "text-foreground";
+  const t = {
+    default: {
+      value: "text-foreground",
+      bar: "from-primary/70 to-primary/0",
+      tile: "bg-primary/[0.06] text-primary",
+    },
+    gold: {
+      value: "text-[oklch(0.5_0.11_75)]",
+      bar: "from-[oklch(0.75_0.12_80)] to-transparent",
+      tile: "bg-[oklch(0.75_0.12_80/0.14)] text-[oklch(0.5_0.11_75)]",
+    },
+    green: {
+      value: "text-success",
+      bar: "from-success/80 to-transparent",
+      tile: "bg-success/10 text-success",
+    },
+    red: {
+      value: "text-destructive",
+      bar: "from-destructive/80 to-transparent",
+      tile: "bg-destructive/10 text-destructive",
+    },
+    blue: {
+      value: "text-[oklch(0.45_0.12_240)]",
+      bar: "from-[oklch(0.6_0.12_235)] to-transparent",
+      tile: "bg-[oklch(0.6_0.12_235/0.12)] text-[oklch(0.45_0.12_240)]",
+    },
+  }[tone];
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
-      <div className="flex items-center justify-between">
-        <div className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+    <div className="group relative overflow-hidden rounded-xl border border-border/80 bg-card p-5 shadow-[0_1px_2px_oklch(0.17_0.045_245/0.04),0_8px_24px_-12px_oklch(0.17_0.045_245/0.12)] transition-shadow hover:shadow-[0_1px_2px_oklch(0.17_0.045_245/0.06),0_14px_32px_-14px_oklch(0.17_0.045_245/0.22)]">
+      <div className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${t.bar}`} />
+      <div className="flex items-start justify-between gap-3">
+        <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           {label}
         </div>
-        {Icon && <Icon className="h-4 w-4 text-muted-foreground/70" strokeWidth={1.8} />}
+        {Icon && (
+          <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${t.tile}`}>
+            <Icon className="h-4 w-4" strokeWidth={1.8} />
+          </div>
+        )}
       </div>
-      <div className={`mt-2 text-3xl font-semibold tracking-tight ${valueColor}`}>{value}</div>
-      {hint && <div className="mt-1 text-xs text-muted-foreground">{hint}</div>}
+      <div
+        className={`mt-3 text-[2rem] font-semibold leading-none tracking-tight tabular-nums ${t.value}`}
+      >
+        {value}
+      </div>
+      {hint && <div className="mt-2 text-xs text-muted-foreground">{hint}</div>}
+    </div>
+  );
+}
+
+// Branded navy header band used at the top of dashboards.
+export function DashboardHero({
+  eyebrow,
+  title,
+  subtitle,
+  actions,
+  children,
+}: {
+  eyebrow?: React.ReactNode;
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  actions?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className="relative overflow-hidden rounded-2xl bg-[oklch(0.17_0.045_245)] text-white shadow-[0_20px_50px_-24px_oklch(0.17_0.045_245/0.7)]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
+          backgroundSize: "44px 44px",
+          maskImage: "radial-gradient(ellipse at 80% 0%, black 20%, transparent 70%)",
+          WebkitMaskImage: "radial-gradient(ellipse at 80% 0%, black 20%, transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-[oklch(0.6_0.12_235)] opacity-25 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+      />
+      <div className="relative px-6 py-7 sm:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div className="min-w-0">
+            {eyebrow && (
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[oklch(0.88_0.02_245/0.7)]">
+                {eyebrow}
+              </div>
+            )}
+            <h1 className="mt-2 text-[1.75rem] font-semibold leading-tight tracking-tight sm:text-3xl">
+              {title}
+            </h1>
+            {subtitle && <p className="mt-1.5 text-sm text-white/60">{subtitle}</p>}
+          </div>
+          {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+        </div>
+        {children && <div className="mt-6">{children}</div>}
+      </div>
+    </div>
+  );
+}
+
+// Small metric shown inside the hero band.
+export function HeroMetric({
+  label,
+  value,
+  tone,
+}: {
+  label: string;
+  value: string;
+  tone?: "alert" | "ok";
+}) {
+  return (
+    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 backdrop-blur-sm">
+      <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
+        {label}
+      </div>
+      <div
+        className={`mt-1.5 text-2xl font-semibold tabular-nums tracking-tight ${
+          tone === "alert"
+            ? "text-[oklch(0.8_0.14_75)]"
+            : tone === "ok"
+              ? "text-[oklch(0.8_0.13_162)]"
+              : "text-white"
+        }`}
+      >
+        {value}
+      </div>
+    </div>
+  );
+}
+
+// Card panel with a consistent branded header.
+export function Panel({
+  title,
+  action,
+  children,
+  className = "",
+}: {
+  title: React.ReactNode;
+  action?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`overflow-hidden rounded-xl border border-border/80 bg-card shadow-[0_1px_2px_oklch(0.17_0.045_245/0.04),0_8px_24px_-12px_oklch(0.17_0.045_245/0.12)] ${className}`}
+    >
+      <div className="flex items-center justify-between gap-3 border-b border-border/70 bg-gradient-to-b from-muted/40 to-transparent px-5 py-3.5">
+        <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/70">
+          <span className="h-1.5 w-1.5 rounded-full bg-[oklch(0.6_0.12_235)]" />
+          {title}
+        </span>
+        {action}
+      </div>
+      {children}
     </div>
   );
 }
