@@ -55,6 +55,14 @@ const SEO: Record<string, { title: string; h1: string }> = {
 
 const REDIRECTS: Record<string, string> = { bombardier: "challenger", embraer: "phenom" };
 
+const AIRFRAME_GUIDES: Record<string, { slug: string; label: string }> = {
+  "king-air": { slug: "king-air-aog-parts-guide", label: "King Air AOG parts guide" },
+  citation: { slug: "citation-aog-parts-guide", label: "Citation AOG parts guide" },
+  challenger: { slug: "challenger-aog-parts-guide", label: "Challenger AOG parts guide" },
+  falcon: { slug: "falcon-aog-parts-guide", label: "Falcon AOG parts guide" },
+  helicopter: { slug: "helicopter-aog-parts-support", label: "Helicopter AOG parts support guide" },
+};
+
 export const Route = createFileRoute("/parts/$airframe")({
   beforeLoad: ({ params }) => {
     const target = REDIRECTS[params.airframe.toLowerCase()];
@@ -153,6 +161,20 @@ function AirframePartsPage() {
           <AogProofStrip className="mt-10" wide />
         </div>
       </section>
+
+      {AIRFRAME_GUIDES[airframeKey] && (
+        <section className="border-b border-border bg-background py-8">
+          <div className="mx-auto max-w-7xl px-6 text-sm text-muted-foreground">
+            Read the full guide:{" "}
+            <Link
+              to={`/blog/${AIRFRAME_GUIDES[airframeKey].slug}` as "/blog"}
+              className="font-semibold text-accent hover:underline"
+            >
+              {AIRFRAME_GUIDES[airframeKey].label}
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* ── Fleet Coverage & ATA Breakdown ──────────────────────────────── */}
       <section className="py-16 bg-slate-50 border-b border-border">

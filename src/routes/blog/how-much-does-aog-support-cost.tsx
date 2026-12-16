@@ -33,6 +33,7 @@ export const Route = createFileRoute("/blog/how-much-does-aog-support-cost")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: Article,
 });

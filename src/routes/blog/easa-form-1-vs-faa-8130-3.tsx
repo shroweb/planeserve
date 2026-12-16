@@ -17,6 +17,7 @@ export const Route = createFileRoute("/blog/easa-form-1-vs-faa-8130-3")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: ReleaseCertificates,
 });

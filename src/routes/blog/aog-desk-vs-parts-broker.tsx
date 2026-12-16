@@ -17,6 +17,7 @@ export const Route = createFileRoute("/blog/aog-desk-vs-parts-broker")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: DeskVsBroker,
 });

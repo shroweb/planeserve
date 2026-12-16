@@ -17,6 +17,7 @@ export const Route = createFileRoute("/blog/private-jet-aog-prevention")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: AogPrevention,
 });

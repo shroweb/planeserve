@@ -29,6 +29,7 @@ export const Route = createFileRoute("/blog/aircraft-windshield-aog")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: Article,
 });

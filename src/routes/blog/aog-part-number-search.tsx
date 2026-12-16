@@ -37,6 +37,7 @@ export const Route = createFileRoute("/blog/aog-part-number-search")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: PartNumberSearchPost,
 });

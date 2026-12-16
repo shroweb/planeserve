@@ -37,6 +37,7 @@ export const Route = createFileRoute("/blog/how-to-submit-an-aog-request")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: SubmitAogRequestPost,
 });

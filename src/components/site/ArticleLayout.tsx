@@ -40,10 +40,20 @@ export function ArticleSchema({ slug }: { slug: string }) {
 
 export function RelatedReading({ current }: { current: string }) {
   // Newest first, so new articles pick up internal links from every post.
-  const others = [...BLOG_POSTS]
-    .reverse()
-    .filter((p) => p.slug !== current)
-    .slice(0, 3);
+  // Plus the two posts either side of this one, so older posts keep links too.
+  const i = BLOG_POSTS.findIndex((p) => p.slug === current);
+  const n = BLOG_POSTS.length;
+  const picks = new Set<string>();
+  if (i >= 0) {
+    picks.add(BLOG_POSTS[(i + 1) % n].slug);
+    picks.add(BLOG_POSTS[(i - 1 + n) % n].slug);
+  }
+  for (const p of [...BLOG_POSTS].reverse()) {
+    if (picks.size >= 4) break;
+    if (p.slug !== current) picks.add(p.slug);
+  }
+  picks.delete(current);
+  const others = BLOG_POSTS.filter((p) => picks.has(p.slug));
   return (
     <section className="border-t border-border bg-card">
       <div className="mx-auto max-w-4xl px-6 py-16">
@@ -86,7 +96,7 @@ export function RelatedReading({ current }: { current: string }) {
           </div>
         )}
         <h2 className="text-lg font-bold tracking-tight text-foreground">Related reading</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {others.map((p) => (
             <Link
               key={p.slug}
@@ -153,7 +163,24 @@ export function ArticleLayout({
           </h1>
           <p className="mt-8 max-w-3xl text-base leading-8 text-white/70 md:text-lg">{intro}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/45">
-            <span>Published {post?.displayDate}</span>
+            <span>
+              Published <time dateTime={post?.published}>{post?.displayDate}</time>
+            </span>
+            {post?.modified && post.modified !== post.published && (
+              <>
+                <span>·</span>
+                <span>
+                  Updated{" "}
+                  <time dateTime={post.modified}>
+                    {new Date(post.modified).toLocaleDateString("en-GB", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </time>
+                </span>
+              </>
+            )}
             <span>·</span>
             <span>{readTime}</span>
             <span>·</span>

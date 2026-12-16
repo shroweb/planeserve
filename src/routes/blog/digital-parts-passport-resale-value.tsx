@@ -13,6 +13,7 @@ export const Route = createFileRoute("/blog/digital-parts-passport-resale-value"
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: Article,
 });

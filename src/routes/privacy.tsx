@@ -8,7 +8,7 @@ export const Route = createFileRoute("/privacy")({
     pageHead({
       title: "Privacy Policy — Aircraft Program",
       description:
-        "Aircraft Program Privacy Policy. Learn how we handle your personal and aircraft data under UK GDPR.",
+        "Aircraft Program Privacy Policy: what personal and aircraft data we collect, how we use and protect it under UK GDPR, and your rights.",
       path: "/privacy",
     }),
   component: PrivacyPage,

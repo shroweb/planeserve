@@ -17,6 +17,7 @@ export const Route = createFileRoute("/blog/pma-vs-oem-aircraft-parts")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: PmaVsOem,
 });

@@ -37,6 +37,7 @@ export const Route = createFileRoute("/blog/dangerous-goods-aog-shipping")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: DangerousGoodsPost,
 });

@@ -13,6 +13,7 @@ export const Route = createFileRoute("/blog/aircraft-battery-aog-sourcing")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: Article,
 });

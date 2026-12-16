@@ -13,6 +13,7 @@ export const Route = createFileRoute("/blog/aviation-sealants-guide")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: Article,
 });
@@ -94,6 +95,13 @@ function Article() {
             className="font-semibold text-accent hover:underline"
           >
             private jet AOG prevention
+          </Link>
+          . For temporary aerodynamic repairs, see{" "}
+          <Link
+            to="/blog/aviation-speed-tape"
+            className="font-semibold text-accent hover:underline"
+          >
+            aviation speed tape
           </Link>
           , or send a request to the{" "}
           <Link to="/aog-request" className="font-semibold text-accent hover:underline">

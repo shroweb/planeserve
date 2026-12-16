@@ -17,6 +17,7 @@ export const Route = createFileRoute("/blog/aog-logistics")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: AogLogistics,
 });
@@ -71,9 +72,15 @@ function AogLogistics() {
         </p>
         <p>
           Batteries, fluids and other regulated items fall under dangerous goods rules, which can
-          limit which carriers and routes are available. Plan for them early. Finally, arrange
-          airside access with the handler so the part reaches the engineers directly, not the
-          terminal.
+          limit which carriers and routes are available. Plan for them early (see{" "}
+          <Link
+            to="/blog/dangerous-goods-aog-shipping"
+            className="font-semibold text-accent hover:underline"
+          >
+            shipping dangerous goods for an AOG
+          </Link>
+          ). Finally, arrange airside access with the handler so the part reaches the engineers
+          directly, not the terminal.
         </p>
       </Section>
 

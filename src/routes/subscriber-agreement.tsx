@@ -8,7 +8,7 @@ export const Route = createFileRoute("/subscriber-agreement")({
     pageHead({
       title: "Subscriber Agreement — Aircraft Program",
       description:
-        "The terms and conditions for Aircraft Program subscription and 24/7 AOG parts desk support.",
+        "Aircraft Program Subscriber Agreement: the terms for your subscription, 24/7 AOG parts desk support, fees, cover and cancellation.",
       path: "/subscriber-agreement",
     }),
   component: SubscriberAgreementPage,

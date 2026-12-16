@@ -38,6 +38,7 @@ export const Route = createFileRoute("/blog/24-7-aog-desk-first-hour")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: AogDeskFirstHourPost,
 });

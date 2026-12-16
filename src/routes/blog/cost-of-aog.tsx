@@ -17,6 +17,7 @@ export const Route = createFileRoute("/blog/cost-of-aog")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: CostOfAog,
 });

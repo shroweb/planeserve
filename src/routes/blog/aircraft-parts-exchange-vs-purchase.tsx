@@ -12,11 +12,12 @@ const post = getPost("aircraft-parts-exchange-vs-purchase")!;
 export const Route = createFileRoute("/blog/aircraft-parts-exchange-vs-purchase")({
   head: () =>
     pageHead({
-      title: "Aircraft Parts Exchange vs Purchase vs Loan Explained",
+      title: "Aircraft Parts Exchange, Outright Purchase or Loan?",
       description: post.description,
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: ExchangeVsPurchase,
 });

@@ -12,11 +12,12 @@ const post = getPost("aviation-speed-tape")!;
 export const Route = createFileRoute("/blog/aviation-speed-tape")({
   head: () =>
     pageHead({
-      title: "Aviation Speed Tape: What It Is and When It Is Used",
+      title: "Aviation Speed Tape: Uses, Limits and Approved Repairs",
       description: post.description,
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: SpeedTape,
 });

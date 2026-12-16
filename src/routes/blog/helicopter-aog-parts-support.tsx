@@ -13,6 +13,7 @@ export const Route = createFileRoute("/blog/helicopter-aog-parts-support")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: Article,
 });

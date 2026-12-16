@@ -13,6 +13,7 @@ export const Route = createFileRoute("/blog/mel-deferral-and-aog")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: Article,
 });

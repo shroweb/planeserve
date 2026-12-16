@@ -17,6 +17,7 @@ export const Route = createFileRoute("/blog/aircraft-parts-traceability")({
       path: `/blog/${post.slug}`,
       type: "article",
       published: post.published,
+      modified: post.modified,
     }),
   component: PartsTraceability,
 });
