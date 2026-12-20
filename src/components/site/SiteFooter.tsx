@@ -29,6 +29,7 @@ export function SiteFooter() {
               { to: "/parts-passport", label: "Parts Passport" },
               { to: "/parts-list", label: "Parts in stock" },
               { to: "/aog-support", label: "AOG support by airport" },
+              { to: "/aog-faq", label: "AOG FAQ" },
               { to: "/parts-sourcing", label: "Surplus Inventory Purchasing" },
               { to: "/pricing", label: "Pricing" },
               { to: "/enrol", label: "Enrol aircraft" },

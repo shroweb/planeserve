@@ -15,6 +15,7 @@ import { Route as AccountRouteImport } from './routes/account'
 import { Route as AircraftRouteImport } from './routes/aircraft'
 import { Route as AogRouteImport } from './routes/aog'
 import { Route as AogCasesRouteImport } from './routes/aog-cases'
+import { Route as AogFaqRouteImport } from './routes/aog-faq'
 import { Route as AogRequestRouteImport } from './routes/aog-request'
 import { Route as AogRiskIndexRouteImport } from './routes/aog-risk-index'
 import { Route as BillingRouteImport } from './routes/billing'
@@ -136,6 +137,11 @@ const AogRoute = AogRouteImport.update({
 const AogCasesRoute = AogCasesRouteImport.update({
   id: '/aog-cases',
   path: '/aog-cases',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AogFaqRoute = AogFaqRouteImport.update({
+  id: '/aog-faq',
+  path: '/aog-faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AogRequestRoute = AogRequestRouteImport.update({
@@ -627,6 +633,7 @@ export interface FileRoutesByFullPath {
   '/aircraft': typeof AircraftRoute
   '/aog': typeof AogRouteWithChildren
   '/aog-cases': typeof AogCasesRoute
+  '/aog-faq': typeof AogFaqRoute
   '/aog-request': typeof AogRequestRoute
   '/aog-risk-index': typeof AogRiskIndexRoute
   '/billing': typeof BillingRoute
@@ -727,6 +734,7 @@ export interface FileRoutesByTo {
   '/aircraft': typeof AircraftRoute
   '/aog': typeof AogRouteWithChildren
   '/aog-cases': typeof AogCasesRoute
+  '/aog-faq': typeof AogFaqRoute
   '/aog-request': typeof AogRequestRoute
   '/aog-risk-index': typeof AogRiskIndexRoute
   '/billing': typeof BillingRoute
@@ -828,6 +836,7 @@ export interface FileRoutesById {
   '/aircraft': typeof AircraftRoute
   '/aog': typeof AogRouteWithChildren
   '/aog-cases': typeof AogCasesRoute
+  '/aog-faq': typeof AogFaqRoute
   '/aog-request': typeof AogRequestRoute
   '/aog-risk-index': typeof AogRiskIndexRoute
   '/billing': typeof BillingRoute
@@ -930,6 +939,7 @@ export interface FileRouteTypes {
     | '/aircraft'
     | '/aog'
     | '/aog-cases'
+    | '/aog-faq'
     | '/aog-request'
     | '/aog-risk-index'
     | '/billing'
@@ -1030,6 +1040,7 @@ export interface FileRouteTypes {
     | '/aircraft'
     | '/aog'
     | '/aog-cases'
+    | '/aog-faq'
     | '/aog-request'
     | '/aog-risk-index'
     | '/billing'
@@ -1130,6 +1141,7 @@ export interface FileRouteTypes {
     | '/aircraft'
     | '/aog'
     | '/aog-cases'
+    | '/aog-faq'
     | '/aog-request'
     | '/aog-risk-index'
     | '/billing'
@@ -1231,6 +1243,7 @@ export interface RootRouteChildren {
   AircraftRoute: typeof AircraftRoute
   AogRoute: typeof AogRouteWithChildren
   AogCasesRoute: typeof AogCasesRoute
+  AogFaqRoute: typeof AogFaqRoute
   AogRequestRoute: typeof AogRequestRoute
   AogRiskIndexRoute: typeof AogRiskIndexRoute
   BillingRoute: typeof BillingRoute
@@ -1366,6 +1379,13 @@ declare module '@tanstack/react-router' {
       path: '/aog-cases'
       fullPath: '/aog-cases'
       preLoaderRoute: typeof AogCasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aog-faq': {
+      id: '/aog-faq'
+      path: '/aog-faq'
+      fullPath: '/aog-faq'
+      preLoaderRoute: typeof AogFaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aog-request': {
@@ -2032,6 +2052,7 @@ const rootRouteChildren: RootRouteChildren = {
   AircraftRoute: AircraftRoute,
   AogRoute: AogRouteWithChildren,
   AogCasesRoute: AogCasesRoute,
+  AogFaqRoute: AogFaqRoute,
   AogRequestRoute: AogRequestRoute,
   AogRiskIndexRoute: AogRiskIndexRoute,
   BillingRoute: BillingRoute,

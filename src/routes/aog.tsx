@@ -210,7 +210,12 @@ function AogPage() {
               className="font-semibold text-accent hover:underline"
             >
               What does AOG mean in aviation?
+            </Link>{" "}
+            and the{" "}
+            <Link to="/aog-faq" className="font-semibold text-accent hover:underline">
+              full AOG FAQ
             </Link>
+            .
           </p>
         </div>
       </section>

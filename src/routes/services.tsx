@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { pageHead } from "@/lib/seo";
+import { SITE_URL, breadcrumbLd, jsonLd, pageHead } from "@/lib/seo";
 import jetEngineDetail from "@/assets/jet-engine-detail-sunset.jpeg";
 import supplierNetworkImage from "@/assets/WhatsApp Image 2026-06-03 at 17.09.58 (3).jpeg";
 import { PublicLayout } from "@/components/site/PublicLayout";
@@ -26,9 +26,65 @@ export const Route = createFileRoute("/services")({
   component: ServicesPage,
 });
 
+const SERVICES_LD = [
+  {
+    name: "24/7 AOG desk",
+    description:
+      "Round-the-clock desk that takes AOG requests by phone, WhatsApp, email or web form and starts supplier outreach within minutes.",
+    path: "/aog",
+  },
+  {
+    name: "AOG parts procurement",
+    description:
+      "Sourcing, comparing and buying urgent aircraft parts as the operator's disclosed agent, with the supplier, price and fee shown before approval.",
+    path: "/parts-sourcing",
+  },
+  {
+    name: "Trace and release certificate verification",
+    description:
+      "EASA Form 1, FAA 8130-3 and UK CAA Form 1 checks and trace review on every part option before it is presented.",
+    path: "/services",
+  },
+  {
+    name: "AOG dispatch and logistics coordination",
+    description:
+      "Courier, next-flight-out and on-board courier planning, including dangerous goods and customs, to get the part to the grounded aircraft.",
+    path: "/aog-support",
+  },
+  {
+    name: "Parts Passport",
+    description:
+      "A permanent record of every sourced part's paperwork, trace, supplier and shipping details for audits and resale.",
+    path: "/parts-passport",
+  },
+];
+
 function ServicesPage() {
   return (
     <PublicLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd([
+          ...SERVICES_LD.map((svc) => ({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: svc.name,
+            description: svc.description,
+            serviceType: "Aircraft on ground (AOG) support",
+            url: `${SITE_URL}${svc.path}`,
+            provider: { "@id": `${SITE_URL}/#organization` },
+            areaServed: "Worldwide",
+            audience: {
+              "@type": "BusinessAudience",
+              audienceType: "Business aircraft owners, operators, flight departments and MROs",
+            },
+          })),
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+        ])}
+      />
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section className="brand-dark bg-[#001b2e] text-white">
         <div className="mx-auto max-w-7xl px-6 py-24">
