@@ -71,8 +71,67 @@ export const ORGANIZATION_LD = {
   name: SITE_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
+  alternateName: ["Aircraft Program AOG Desk", "aircraftprogram.com"],
   description:
     "Retained AOG support for business jets and turboprops: a 24/7 AOG desk, AOG parts procurement and a digital Parts Passport.",
+  slogan: "AOG cover in place before you are grounded",
+  areaServed: "Worldwide",
+  knowsAbout: [
+    "Aircraft on ground (AOG) support",
+    "AOG parts procurement",
+    "Business jet parts sourcing",
+    "Turboprop parts sourcing",
+    "Helicopter parts sourcing",
+    "Rotable and expendable aircraft parts",
+    "EASA Form 1 and FAA 8130-3 release certificates",
+    "Aircraft parts traceability",
+    "Dangerous goods shipping for aircraft parts",
+    "Customs clearance for AOG parts",
+    "Legacy and out-of-production aircraft support",
+  ],
+  parentOrganization: {
+    "@type": "Organization",
+    name: "Moon Jet Group",
+    url: "https://moonjetgroup.com",
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "AOG services",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "24/7 AOG desk",
+          url: `${SITE_URL}/aog`,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "AOG parts procurement",
+          url: `${SITE_URL}/parts-sourcing`,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Retained AOG cover for enrolled aircraft",
+          url: `${SITE_URL}/pricing`,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Parts Passport",
+          url: `${SITE_URL}/parts-passport`,
+        },
+      },
+    ],
+  },
   email: "ops@aircraftprogram.com",
   telephone: "+44 7402 465 194",
   contactPoint: [
@@ -149,5 +208,63 @@ export function faqLd(items: { q: string; a: string }[]) {
       name: i.q,
       acceptedAnswer: { "@type": "Answer", text: i.a },
     })),
+  };
+}
+
+/**
+ * Product markup for a part number page. There is no public price, so the
+ * offer carries availability and condition only; Google may list the page
+ * as "missing price" for product rich results, which does not affect ranking.
+ */
+export function partProductLd(opts: {
+  partNumber: string;
+  description: string;
+  path: string;
+  aircraftTypes?: string;
+  /** Condition as shown, e.g. "Overhauled (OH)". */
+  condition?: string;
+  /** Raw condition code from the parts list, e.g. "OH". */
+  conditionCode?: string;
+  certStatus?: string;
+  inStock: boolean;
+}) {
+  const url = `${SITE_URL}${opts.path}`;
+  const condition = opts.conditionCode?.trim().toUpperCase();
+  const itemCondition =
+    condition === "NE" || condition === "NS"
+      ? "https://schema.org/NewCondition"
+      : condition === "OH" || condition === "RP"
+        ? "https://schema.org/RefurbishedCondition"
+        : condition
+          ? "https://schema.org/UsedCondition"
+          : undefined;
+  const props: { "@type": "PropertyValue"; name: string; value: string }[] = [];
+  if (opts.aircraftTypes)
+    props.push({ "@type": "PropertyValue", name: "Aircraft", value: opts.aircraftTypes });
+  if (opts.condition)
+    props.push({ "@type": "PropertyValue", name: "Condition", value: opts.condition });
+  if (opts.certStatus)
+    props.push({ "@type": "PropertyValue", name: "Release certificate", value: opts.certStatus });
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${url}#product`,
+    name: `${opts.partNumber} ${opts.description}`.trim(),
+    mpn: opts.partNumber,
+    sku: opts.partNumber,
+    category: "Aircraft parts",
+    description: `${opts.partNumber}${opts.description ? ` ${opts.description}` : ""}${
+      opts.aircraftTypes ? ` for ${opts.aircraftTypes}` : ""
+    }. Sourced and dispatched by the Aircraft Program 24/7 AOG desk.`,
+    url,
+    additionalProperty: props.length ? props : undefined,
+    offers: {
+      "@type": "Offer",
+      url,
+      availability: opts.inStock ? "https://schema.org/InStock" : "https://schema.org/BackOrder",
+      itemCondition,
+      seller: { "@id": `${SITE_URL}/#organization` },
+      areaServed: "Worldwide",
+    },
   };
 }

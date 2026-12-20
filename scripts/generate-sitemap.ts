@@ -19,6 +19,7 @@ const staticPaths = [
   "/suppliers/apply",
   "/blog",
   "/aog-support",
+  "/aog-faq",
   "/subscriber-agreement",
   "/supplier-terms",
   "/privacy",

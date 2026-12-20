@@ -4,7 +4,7 @@ import { PartRequestForm } from "@/components/site/PartRequestForm";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import { Eyebrow } from "@/components/site/Section";
 import { getPublishedPart } from "@/lib/planning.functions";
-import { SITE_URL, breadcrumbLd, jsonLd, pageHead } from "@/lib/seo";
+import { SITE_URL, breadcrumbLd, jsonLd, pageHead, partProductLd } from "@/lib/seo";
 import { conditionLabel, matchAirframes, partSlug } from "@/lib/website-parts";
 
 function partTitle(partNumber: string, description: string) {
@@ -79,7 +79,18 @@ function PartPage() {
             name: `${part.partNumber} ${part.description}`.trim(),
             dateModified: part.updatedAt ?? undefined,
             publisher: { "@id": `${SITE_URL}/#organization` },
+            mainEntity: { "@id": `${SITE_URL}/parts-list/${slug}#product` },
           },
+          partProductLd({
+            partNumber: part.partNumber,
+            description: part.description,
+            path: `/parts-list/${slug}`,
+            aircraftTypes: part.aircraftTypes,
+            condition: part.condition ? conditionLabel(part.condition) : undefined,
+            conditionCode: part.condition,
+            certStatus: part.certStatus,
+            inStock,
+          }),
         ])}
       />
 

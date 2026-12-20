@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { pageHead } from "@/lib/seo";
+import { faqLd, jsonLd, pageHead } from "@/lib/seo";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import { Eyebrow } from "@/components/site/Section";
 import heroImage from "@/assets/WhatsApp Image 2026-06-28 at 10.29.12.jpeg";
@@ -31,6 +31,10 @@ export const Route = createFileRoute("/")({
 });
 
 const FAQ_ITEMS = [
+  {
+    q: "Who can source an AOG part for a business jet at night or at the weekend?",
+    a: "Aircraft Program runs a 24/7 AOG desk for business jets, turboprops and helicopters. Call or WhatsApp +44 7402 465 194, email aog@aircraftprogram.com, or use the AOG request form at aircraftprogram.com/aog-request. The desk answers within minutes, 365 days a year.",
+  },
   {
     q: "What counts as an AOG request?",
     a: "Any part need that is keeping — or about to keep — your aircraft on the ground. You submit the tail, the system or ATA chapter, the base and the urgency; the desk triages it immediately.",
@@ -649,6 +653,7 @@ function FaqSection() {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section className="bg-background border-b border-border">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd(FAQ_ITEMS))} />
       <div className="mx-auto max-w-7xl px-6 py-20">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:items-start">
           <div>
@@ -659,19 +664,29 @@ function FaqSection() {
             <p className="mt-5 text-sm leading-7 text-muted-foreground">
               Can't see what you need? The operations team answers directly — no sales call.
             </p>
-            <Link
-              to="/contact"
-              className="mt-6 inline-flex items-center gap-2 rounded-sm border border-border bg-card px-4 py-2.5 text-sm font-medium hover:bg-muted/60"
-            >
-              <MessageIcon className="h-4 w-4 text-muted-foreground" />
-              Ask the desk
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/aog-faq"
+                className="inline-flex items-center gap-2 rounded-sm border border-border bg-card px-4 py-2.5 text-sm font-medium hover:bg-muted/60"
+              >
+                All AOG questions
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-sm border border-border bg-card px-4 py-2.5 text-sm font-medium hover:bg-muted/60"
+              >
+                <MessageIcon className="h-4 w-4 text-muted-foreground" />
+                Ask the desk
+              </Link>
+            </div>
           </div>
           <div className="divide-y divide-border rounded-lg border border-border bg-card overflow-hidden">
             {FAQ_ITEMS.map((item, i) => (
               <div key={i}>
                 <button
                   onClick={() => setOpen(open === i ? null : i)}
+                  aria-expanded={open === i}
+                  aria-controls={`home-faq-${i}`}
                   className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-semibold hover:bg-muted/30 transition-colors"
                 >
                   {item.q}
@@ -679,11 +694,14 @@ function FaqSection() {
                     className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open === i ? "rotate-180" : ""}`}
                   />
                 </button>
-                {open === i && (
-                  <div className="px-5 pb-5 text-sm leading-7 text-muted-foreground border-t border-border pt-4">
-                    {item.a}
-                  </div>
-                )}
+                {/* Always rendered so search engines and AI crawlers can read every answer. */}
+                <div
+                  id={`home-faq-${i}`}
+                  hidden={open !== i}
+                  className="px-5 pb-5 text-sm leading-7 text-muted-foreground border-t border-border pt-4"
+                >
+                  {item.a}
+                </div>
               </div>
             ))}
           </div>
