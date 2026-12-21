@@ -44,7 +44,10 @@ export const Route = createFileRoute("/aog-support/$airport")({
 function AirportPage() {
   const { airport: slug } = Route.useParams();
   const a = getAirport(slug)!;
-  const nearby = AIRPORTS.filter((x) => x.region === a.region && x.slug !== a.slug).slice(0, 4);
+  // Every airport in the same region, topped up from other regions so each page links on.
+  const sameRegion = AIRPORTS.filter((x) => x.region === a.region && x.slug !== a.slug);
+  const others = AIRPORTS.filter((x) => x.region !== a.region);
+  const nearby = [...sameRegion, ...others.slice(0, Math.max(0, 4 - sameRegion.length))];
 
   return (
     <PublicLayout aogBar>
@@ -190,7 +193,11 @@ function AirportPage() {
       {nearby.length > 0 && (
         <section className="bg-background">
           <div className="mx-auto max-w-5xl px-6 py-14">
-            <h2 className="text-lg font-bold tracking-tight">More AOG support in {a.region}</h2>
+            <h2 className="text-lg font-bold tracking-tight">
+              {sameRegion.length > 0
+                ? `More AOG support in ${a.region}`
+                : "More AOG support locations"}
+            </h2>
             <div className="mt-5 flex flex-wrap gap-3">
               {nearby.map((x) => (
                 <Link
