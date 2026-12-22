@@ -113,18 +113,6 @@ function Home() {
               >
                 Request a Part
               </Link>
-              <Link
-                to="/parts-list"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-white/25 bg-white/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur hover:bg-white/20 transition-colors"
-              >
-                Browse Parts List
-              </Link>
-              <Link
-                to="/how-it-works"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm px-4 py-4 text-sm font-medium text-white/70 hover:text-white transition-colors"
-              >
-                See how it works <ArrowRightIcon className="h-4 w-4" />
-              </Link>
             </div>
             <p className="mt-5 text-xs text-white/35">
               Takes 5 minutes to enrol · No contract · Cancel any time
