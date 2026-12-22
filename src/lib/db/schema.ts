@@ -712,3 +712,19 @@ export const websiteParts = pgTable("website_parts", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+// Messages sent through the public contact page.
+export const contactEnquiries = pgTable(
+  "contact_enquiries",
+  {
+    id: text("id").primaryKey(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    company: text("company").notNull().default(""),
+    aircraftType: text("aircraft_type").notNull().default(""),
+    subject: text("subject").notNull().default(""),
+    message: text("message").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("contact_enquiries_created_at_idx").on(table.createdAt)],
+);

@@ -6,6 +6,8 @@ import { ArrowRightIcon, AircraftIcon, SlaIcon } from "@/components/app/PlaneSer
 import contactAircraft from "@/assets/gulfstream-dusk-ramp.jpeg";
 import { Mail } from "lucide-react";
 import { useState } from "react";
+import { submitContactEnquiry } from "@/lib/contacts.functions";
+import { ENQUIRY_SUBJECTS } from "@/lib/contacts";
 
 export const Route = createFileRoute("/contact")({
   head: () =>
@@ -20,19 +22,29 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
   const [form, setForm] = useState({
     name: "",
     company: "",
     email: "",
     aircraftType: "",
-    subject: "enrolment",
+    subject: "enrolment" as keyof typeof ENQUIRY_SUBJECTS,
     message: "",
   });
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // In production this would POST to a server function
-    setSent(true);
+    setError(false);
+    setSending(true);
+    try {
+      await submitContactEnquiry({ data: form });
+      setSent(true);
+    } catch {
+      setError(true);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -253,14 +265,19 @@ function ContactPage() {
                     </label>
                     <select
                       value={form.subject}
-                      onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                      onChange={(e) =>
+                        setForm({
+                          ...form,
+                          subject: e.target.value as keyof typeof ENQUIRY_SUBJECTS,
+                        })
+                      }
                       className="w-full rounded-sm border border-border bg-background px-3 py-2.5 text-sm focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
                     >
-                      <option value="enrolment">New enrolment enquiry</option>
-                      <option value="supplier">Supplier network application</option>
-                      <option value="amo">AMO partnership</option>
-                      <option value="media">Media & press</option>
-                      <option value="other">General question</option>
+                      {Object.entries(ENQUIRY_SUBJECTS).map(([value, label]) => (
+                        <option key={value} value={value}>
+                          {label}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
@@ -278,11 +295,22 @@ function ContactPage() {
                     />
                   </div>
 
+                  {error && (
+                    <p role="alert" className="text-sm text-destructive">
+                      Your message could not be sent. Please try again, or email{" "}
+                      <a href="mailto:desk@aircraftprogram.com" className="font-semibold underline">
+                        desk@aircraftprogram.com
+                      </a>
+                      .
+                    </p>
+                  )}
+
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-accent py-3.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+                    disabled={sending}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-accent py-3.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity disabled:opacity-60"
                   >
-                    Send message <ArrowRightIcon className="h-4 w-4" />
+                    {sending ? "Sending…" : "Send message"} <ArrowRightIcon className="h-4 w-4" />
                   </button>
 
                   <p className="text-center text-xs text-muted-foreground">

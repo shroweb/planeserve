@@ -51,6 +51,7 @@ import { Route as AdminAircraftRouteImport } from './routes/admin/aircraft'
 import { Route as AdminAmoRouteImport } from './routes/admin/amo'
 import { Route as AdminAogRouteImport } from './routes/admin/aog'
 import { Route as AdminCommsRouteImport } from './routes/admin/comms'
+import { Route as AdminContactsRouteImport } from './routes/admin/contacts'
 import { Route as AdminCustomersRouteImport } from './routes/admin/customers'
 import { Route as AdminDataRouteImport } from './routes/admin/data'
 import { Route as AdminDocumentsRouteImport } from './routes/admin/documents'
@@ -317,6 +318,11 @@ const AdminAogRoute = AdminAogRouteImport.update({
 const AdminCommsRoute = AdminCommsRouteImport.update({
   id: '/admin/comms',
   path: '/admin/comms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminContactsRoute = AdminContactsRouteImport.update({
+  id: '/admin/contacts',
+  path: '/admin/contacts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminCustomersRoute = AdminCustomersRouteImport.update({
@@ -668,6 +674,7 @@ export interface FileRoutesByFullPath {
   '/admin/amo': typeof AdminAmoRoute
   '/admin/aog': typeof AdminAogRoute
   '/admin/comms': typeof AdminCommsRoute
+  '/admin/contacts': typeof AdminContactsRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/data': typeof AdminDataRoute
   '/admin/documents': typeof AdminDocumentsRoute
@@ -769,6 +776,7 @@ export interface FileRoutesByTo {
   '/admin/amo': typeof AdminAmoRoute
   '/admin/aog': typeof AdminAogRoute
   '/admin/comms': typeof AdminCommsRoute
+  '/admin/contacts': typeof AdminContactsRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/data': typeof AdminDataRoute
   '/admin/documents': typeof AdminDocumentsRoute
@@ -871,6 +879,7 @@ export interface FileRoutesById {
   '/admin/amo': typeof AdminAmoRoute
   '/admin/aog': typeof AdminAogRoute
   '/admin/comms': typeof AdminCommsRoute
+  '/admin/contacts': typeof AdminContactsRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/data': typeof AdminDataRoute
   '/admin/documents': typeof AdminDocumentsRoute
@@ -974,6 +983,7 @@ export interface FileRouteTypes {
     | '/admin/amo'
     | '/admin/aog'
     | '/admin/comms'
+    | '/admin/contacts'
     | '/admin/customers'
     | '/admin/data'
     | '/admin/documents'
@@ -1075,6 +1085,7 @@ export interface FileRouteTypes {
     | '/admin/amo'
     | '/admin/aog'
     | '/admin/comms'
+    | '/admin/contacts'
     | '/admin/customers'
     | '/admin/data'
     | '/admin/documents'
@@ -1176,6 +1187,7 @@ export interface FileRouteTypes {
     | '/admin/amo'
     | '/admin/aog'
     | '/admin/comms'
+    | '/admin/contacts'
     | '/admin/customers'
     | '/admin/data'
     | '/admin/documents'
@@ -1278,6 +1290,7 @@ export interface RootRouteChildren {
   AdminAmoRoute: typeof AdminAmoRoute
   AdminAogRoute: typeof AdminAogRoute
   AdminCommsRoute: typeof AdminCommsRoute
+  AdminContactsRoute: typeof AdminContactsRoute
   AdminCustomersRoute: typeof AdminCustomersRoute
   AdminDataRoute: typeof AdminDataRoute
   AdminDocumentsRoute: typeof AdminDocumentsRoute
@@ -1631,6 +1644,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/comms'
       fullPath: '/admin/comms'
       preLoaderRoute: typeof AdminCommsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/contacts': {
+      id: '/admin/contacts'
+      path: '/admin/contacts'
+      fullPath: '/admin/contacts'
+      preLoaderRoute: typeof AdminContactsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/customers': {
@@ -2087,6 +2107,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminAmoRoute: AdminAmoRoute,
   AdminAogRoute: AdminAogRoute,
   AdminCommsRoute: AdminCommsRoute,
+  AdminContactsRoute: AdminContactsRoute,
   AdminCustomersRoute: AdminCustomersRoute,
   AdminDataRoute: AdminDataRoute,
   AdminDocumentsRoute: AdminDocumentsRoute,
