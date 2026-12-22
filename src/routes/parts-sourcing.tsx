@@ -203,6 +203,13 @@ function PartsSourcingPage() {
               airworthiness documentation — direct to your base or MRO.
             </p>
 
+            <Link
+              to="/parts-list"
+              className="mt-8 inline-flex items-center justify-center gap-2 rounded-sm border border-white/25 bg-white/10 px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+            >
+              Browse Parts List <ArrowRight className="h-4 w-4" />
+            </Link>
+
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-white/60">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-accent" /> FAA 8130-3 & EASA Form 1

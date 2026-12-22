@@ -5219,4 +5219,12 @@ export const sendPartsRequestQuote = createServerFn({ method: "POST" })
   });
 
 // Shared with planning.functions.ts (server-only helpers).
-export { loadServerAuth, currentUser, currentAdmin, assertOwnsAircraft, escapeHtml };
+export {
+  loadServerAuth,
+  currentUser,
+  currentAdmin,
+  assertOwnsAircraft,
+  escapeHtml,
+  sendJourneyEmail,
+  sendAdminJourneyEmail,
+};

@@ -114,6 +114,12 @@ function Home() {
                 Request a Part
               </Link>
               <Link
+                to="/parts-list"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-white/25 bg-white/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur hover:bg-white/20 transition-colors"
+              >
+                Browse Parts List
+              </Link>
+              <Link
                 to="/how-it-works"
                 className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm px-4 py-4 text-sm font-medium text-white/70 hover:text-white transition-colors"
               >
@@ -138,6 +144,9 @@ function Home() {
           </Link>
           <Link to="/aog-request" className="font-medium text-foreground hover:text-accent">
             Submit an AOG request
+          </Link>
+          <Link to="/parts-list" className="font-medium text-foreground hover:text-accent">
+            Parts list
           </Link>
           <Link to="/parts-passport" className="font-medium text-foreground hover:text-accent">
             Parts Passport

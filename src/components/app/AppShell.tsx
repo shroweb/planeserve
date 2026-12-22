@@ -99,6 +99,7 @@ const adminSections: { title: string; items: NavItem[] }[] = [
     title: "Accounts",
     items: [
       { to: "/admin/customers", label: "Customers", icon: TeamIcon },
+      { to: "/admin/contacts", label: "Contacts", icon: MemberIcon },
       { to: "/admin/suppliers", label: "Suppliers", icon: SupplierIcon },
       { to: "/admin/revenue", label: "Revenue", icon: RevenueIcon },
     ],

@@ -9,6 +9,7 @@ const publicLinks = [
   { to: "/aog", label: "AOG Service" },
   { to: "/services", label: "Services" },
   { to: "/parts-sourcing", label: "Parts Desk" },
+  { to: "/parts-list", label: "Parts List" },
   { to: "/pricing", label: "Pricing" },
   { to: "/blog", label: "Insights" },
   { to: "/contact", label: "Contact" },
